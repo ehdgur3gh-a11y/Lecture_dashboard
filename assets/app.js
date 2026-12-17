@@ -27,6 +27,17 @@
       return ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
   }
+  function dateOf(n) { var r = (COURSE.schedule || []).find(function (x) { return x[3] === n; }); return r ? r[1] + '(' + r[2] + ')' : ''; }
+  function weekOf(n) { var r = (COURSE.schedule || []).find(function (x) { return x[3] === n; }); return r ? r[0] : 0; }
+  function nextClass() { // 오늘 또는 그 이후 첫 수업 (학기 시작 2주 전부터 학기 끝까지)
+    if (!COURSE.year || !COURSE.schedule) return null;
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var rows = COURSE.schedule.filter(function (r) { return typeof r[3] === 'number'; });
+    var first = rows[0][1].split('/'), start = new Date(COURSE.year, first[0] - 1, first[1] - 14);
+    if (today < start) return null;
+    for (var i = 0; i < rows.length; i++) { var d = rows[i][1].split('/'); if (new Date(COURSE.year, d[0] - 1, d[1]) >= today) return rows[i]; }
+    return null;
+  }
   function partOf(id) { return (COURSE.parts || []).find(function (p) { return p.id === id; }) || {}; }
 
   /* =========================================================
@@ -596,7 +607,7 @@
     var keys = Object.keys(w.examples);
     box.innerHTML = '<div class="btn-row" data-tap="예시 고르기">' + keys.map(function (k, i) { return '<button type="button" class="chip-btn" data-ex="' + k + '">' + k + '</button>'; }).join('') +
       '<button type="button" class="btn sm" data-act="run" data-tap="고친 뒤 실행">▶ 실행</button></div>' +
-      '<div class="ed-grid"><textarea spellcheck="false" aria-label="HTML 코드"></textarea><iframe title="미리보기" sandbox="allow-scripts"></iframe></div>';
+      '<div class="ed-grid"><textarea spellcheck="false" aria-label="HTML 코드"></textarea><iframe title="미리보기" sandbox="allow-scripts allow-modals"></iframe></div>';
     var ta = box.querySelector('textarea'), fr = box.querySelector('iframe');
     function run() { fr.srcdoc = ta.value; }
     function load(k) { ta.value = w.examples[k]; qsa('[data-ex]', box).forEach(function (b) { b.classList.toggle('on', b.dataset.ex === k); }); run(); }
@@ -828,7 +839,7 @@
 
     // 상단 바
     var top = el('header', 'topbar');
-    top.innerHTML = '<a class="tb-btn" href="index.html" title="전체 회차">🏠<span class="t"> 전체 회차</span></a><div class="brand"><span class="pill-no">' + L.n + '회차</span><b>' + L.title + '</b></div>' +
+    top.innerHTML = '<a class="tb-btn" href="index.html" title="전체 회차">🏠<span class="t"> 전체 회차</span></a><div class="brand"><span class="pill-no">' + L.n + '회차' + (dateOf(L.n) ? ' · ' + dateOf(L.n) : '') + '</span><b>' + L.title + '</b></div>' +
       '<button type="button" class="tb-btn' + (guideOn ? ' on' : '') + '" data-act="guide" title="누르는 곳에 번호 표시 (단축키 G)">' + guideLabel(guideOn) + '</button>' +
       '<button type="button" class="tb-btn primary" data-act="present" title="한 장씩 크게 보기 (단축키 P)">▶ 수업 모드</button>' +
       '<a class="tb-btn" title="이전 회차" ' + (prev ? 'href="lesson.html?n=' + prev.n + '"' : 'aria-disabled="true"') + '>‹<span class="t"> 이전 회차</span></a>' +
@@ -851,6 +862,19 @@
     root.appendChild(pctl);
 
     var wraps = qsa('.slide-wrap', deck), cur = 0;
+    // 16:9 화면에서 내용이 넘치면 글자를 조금(최대 18%) 줄여 한 화면에 맞추기
+    function fitSlide(sec, floor) {
+      var body = sec.querySelector('.slide-body'); if (!body) return;
+      sec.style.removeProperty('--fit');
+      if (getComputedStyle(sec).aspectRatio === 'auto') return;
+      var step = 50, min = Math.round((floor || 0.82) * 50);   // 2%씩 줄이기
+      while (step > min && body.scrollHeight > body.clientHeight + 1) { step--; sec.style.setProperty('--fit', (step / 50).toFixed(2)); }
+    }
+    function fitAll() { qsa('.slide', deck).forEach(function (s) { fitSlide(s); }); }
+    fitAll();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitAll, 150); });
+    deck.addEventListener('click', function (e) { var sec = e.target.closest('.slide'); if (sec) setTimeout(function () { fitSlide(sec, 0.78); }, 30); });
     function go(i) {
       cur = Math.max(0, Math.min(total - 1, i));
       wraps.forEach(function (w, j) { w.classList.toggle('active', j === cur); });
@@ -955,10 +979,10 @@
     if (s.type === 'cover') {
       sec.innerHTML = '<div class="slide-body split-l center" style="flex:1">' +
         '<div class="cover-l"><div class="tags"><span class="tag">파트 ' + part.id + ' · ' + part.name + '</span>' + (L.tags || []).map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
-        '<div class="cover-no">' + COURSE.title + ' · ' + L.n + '회차</div><h1 class="cover-title">' + L.title + '</h1>' + (L.subtitle ? '<p class="cover-sub">' + L.subtitle + '</p>' : '') +
+        '<div class="cover-no">' + COURSE.title + ' · ' + L.n + '회차' + (dateOf(L.n) ? ' · ' + weekOf(L.n) + '주차 ' + dateOf(L.n) : '') + '</div><h1 class="cover-title">' + L.title + '</h1>' + (L.subtitle ? '<p class="cover-sub">' + L.subtitle + '</p>' : '') +
         (L.hook ? '<div class="big-q">💭 ' + L.hook + '</div>' : '') + '</div>' +
         '<div class="col"><div class="panel"><h3>🎯 오늘의 학습 목표</h3><ol>' + (L.goals || []).map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ol></div>' +
-        '<div class="panel"><h3>🧭 오늘의 흐름 <span class="agenda-total">⏱ 총 약 ' + lessonMinutes(L) + '분</span></h3><ul class="agenda">' + slides.slice(1).map(function (x, j) {
+        '<div class="panel"><h3>🧭 오늘의 흐름 <span class="agenda-total">⏱ 총 약 ' + lessonMinutes(L) + '분' + (COURSE.classMin ? ' / 수업 ' + COURSE.classMin + '분' : '') + '</span></h3><ul class="agenda">' + slides.slice(1).map(function (x, j) {
           return '<li><span class="an">' + L.n + '-' + (j + 2) + '</span><a href="#s' + (j + 2) + '" data-goto="' + (j + 1) + '">' + (x.type === 'end' ? '오늘의 정리' : x.title) + '</a>' +
             (x.optional ? '<span class="opt-tag">선택</span>' : '') + '<span class="am">' + minText(x, L) + '</span></li>';
         }).join('') + '</ul>' + (slides.some(function (x) { return x.optional; }) ? '<p class="small muted" style="margin:.4em 0 0">‘선택’ 슬라이드는 시간이 부족하면 건너뛰어도 됩니다. (총 시간에서 제외)</p>' : '') + '</div></div></div>';
@@ -1015,8 +1039,24 @@
     document.title = COURSE.title;
     var hero = el('header', 'hero');
     hero.innerHTML = '<span class="tag" style="justify-self:start;background:#fff;color:var(--primary)">' + (COURSE.badge || '15회차 강의') + '</span><h1>' + COURSE.title + '</h1><p>' + (COURSE.subtitle || '') + '</p>' +
+      (COURSE.info ? '<dl class="class-info">' + COURSE.info.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' : '') +
       '<div class="how"><span>📖 카드를 누르면 수업 페이지가 열려요</span><span>▶ 수업 모드: 한 장씩 크게 (←/→ 키)</span><span>👆 분홍 번호 = 직접 눌러 볼 곳</span></div>';
     root.appendChild(hero);
+    if (COURSE.schedule) {
+      var weeks = [];
+      COURSE.schedule.forEach(function (r) { (weeks[r[0]] = weeks[r[0]] || []).push(r); });
+      var nx = nextClass();
+      var sch = el('section', 'sched');
+      sch.innerHTML = '<details' + (window.innerWidth >= 860 ? ' open' : '') + '><summary>📅 학기 일정 (' + LESSONS.length + '회차 · 화·목)' + (nx ? ' <a class="nx-link" href="lesson.html?n=' + nx[3] + '">다음 수업: ' + nx[1] + '(' + nx[2] + ') ' + nx[3] + '회차 →</a>' : '') + '</summary><div class="sched-grid">' +
+        weeks.filter(Boolean).map(function (rows) {
+          return '<div class="sw"><span class="wk">' + rows[0][0] + '주</span>' + rows.map(function (r) {
+            if (typeof r[3] !== 'number') return '<span class="sd off"><b>' + r[1] + '(' + r[2] + ')</b> ' + r[3] + '</span>';
+            var l = LESSONS.find(function (x) { return x.n === r[3]; });
+            return '<a class="sd' + (nx && nx[3] === r[3] ? ' next' : '') + '" href="lesson.html?n=' + r[3] + '" style="--c:var(--p' + (l ? partOf(l.part).num : 1) + ')"><b>' + r[1] + '(' + r[2] + ')</b> <i>' + r[3] + '회차</i> ' + (l ? l.title : '') + '</a>';
+          }).join('') + '</div>';
+        }).join('') + '</div></details>';
+      root.appendChild(sch);
+    }
     var wrap = el('main', 'parts');
     (COURSE.parts || []).forEach(function (p) {
       var sec = el('section', 'part-sec');
@@ -1024,7 +1064,7 @@
       var ls = LESSONS.filter(function (l) { return l.part === p.id; });
       sec.innerHTML = '<div class="part-h"><span class="pn">파트 ' + p.id + '</span><h2>' + p.name + '</h2><p>' + (p.desc || '') + '</p></div><div class="l-grid">' +
         ls.map(function (l) {
-          return '<article class="l-card"><a class="stretch" href="lesson.html?n=' + l.n + '" aria-label="' + l.n + '회차 ' + l.title + ' 열기"></a><span class="no">' + l.n + '회차</span><h3>' + l.title + '</h3><p>' + (l.subtitle || '') + '</p>' +
+          return '<article class="l-card"><a class="stretch" href="lesson.html?n=' + l.n + '" aria-label="' + l.n + '회차 ' + l.title + ' 열기"></a><span class="no">' + l.n + '회차' + (dateOf(l.n) ? ' <small>· ' + dateOf(l.n) + '</small>' : '') + '</span><h3>' + l.title + '</h3><p>' + (l.subtitle || '') + '</p>' +
             '<div class="tags">' + (l.tags || []).map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '<span class="tag">⏱ 약 ' + lessonMinutes(l) + '분</span></div>' +
             '<div class="go"><span class="main">📖 수업 열기</span><a href="lesson.html?n=' + l.n + '&mode=present">▶ 수업 모드</a></div></article>';
         }).join('') + '</div>';

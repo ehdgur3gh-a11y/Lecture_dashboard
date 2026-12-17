@@ -1,20 +1,20 @@
 # 인공지능의 이해와 활용 — 수업 페이지
 
-15회차 AI 수업용 인터랙티브 슬라이드 사이트입니다. 서버나 빌드 없이 **정적 파일만으로** 동작하므로 GitHub Pages에 그대로 올리면 됩니다.
+27회차 AI 수업용 (2027-1학기 응용해석학 · 화·목 75분, 회차당 활동 약 60분) 인터랙티브 슬라이드 사이트입니다. 서버나 빌드 없이 **정적 파일만으로** 동작하므로 GitHub Pages에 그대로 올리면 됩니다.
 
 ## 파일 구성
 
 ```
 index.html            전체 회차 대시보드 (첫 화면)
-lesson.html           수업 페이지 (lesson.html?n=1 ~ 15)
+lesson.html           수업 페이지 (lesson.html?n=1 ~ 27)
 assets/style.css      디자인 (PC·태블릿·모바일 대응)
 assets/app.js         슬라이드 엔진 + 실습 위젯
 assets/data/
   course.js           강의 제목, 파트 설명
-  part1.js            Ⅰ 개요   1~3회차
-  part2.js            Ⅱ 모델   4~6회차
-  part3.js            Ⅲ 적용   7~10회차
-  part4.js            Ⅳ 응용   11~15회차
+  part1.js            Ⅰ 개요   1~5회차
+  part2.js            Ⅱ 모델   6~11회차
+  part3.js            Ⅲ 적용   12~19회차
+  part4.js            Ⅳ 응용   20~27회차
 ```
 
 ## 수업할 때
@@ -34,8 +34,9 @@ assets/data/
 
 ## 내용 고치기
 
+- 수업 시간·강의실·학기 날짜(공휴일·중간고사 제외)는 `assets/data/course.js`의 `info`, `schedule`에서 고칩니다.
 - 각 회차의 글·퀴즈·카드는 `assets/data/partX.js`에 있습니다. 작은따옴표(`'`) 안의 글자만 바꾸면 됩니다.
-- 영상: 1회차는 `part1.js`, 6회차는 `part2.js`의 `type: 'video', url: '...'` 부분의 유튜브 주소를 바꾸면 됩니다.
+- 영상: 1회차는 `part1.js`, 10회차는 `part2.js`의 `type: 'video', url: '...'` 부분의 유튜브 주소를 바꾸면 됩니다.
 - 발표 조 이름: `part4.js`의 `type: 'picker', names: [...]`.
 - **파일을 고친 뒤 다시 올릴 때**는 `index.html`, `lesson.html`의 `?v=1`을 `?v=2`처럼 숫자를 올려 주세요. 학생 브라우저에 예전 파일이 남아 있는 것을 막아 줍니다.
 
