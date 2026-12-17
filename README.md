@@ -36,7 +36,7 @@ assets/data/
 
 - 수업 시간·강의실·학기 날짜(공휴일·중간고사 제외)는 `assets/data/course.js`의 `info`, `schedule`에서 고칩니다.
 - 각 회차의 글·퀴즈·카드는 `assets/data/partX.js`에 있습니다. 작은따옴표(`'`) 안의 글자만 바꾸면 됩니다.
-- 영상: 1회차는 `part1.js`, 10회차는 `part2.js`의 `type: 'video', url: '...'` 부분의 유튜브 주소를 바꾸면 됩니다.
+- 영상: 2회차는 `part1.js`, 10회차는 `part2.js`의 `type: 'video', url: '...'` 부분의 유튜브 주소를 바꾸면 됩니다.
 - 발표 조 이름: `part4.js`의 `type: 'picker', names: [...]`.
 - **파일을 고친 뒤 다시 올릴 때**는 `index.html`, `lesson.html`의 `?v=1`을 `?v=2`처럼 숫자를 올려 주세요. 학생 브라우저에 예전 파일이 남아 있는 것을 막아 줍니다.
 

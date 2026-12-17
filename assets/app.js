@@ -223,7 +223,7 @@
       '<button class="btn ghost" type="button" data-act="ten">10번 학습</button><button class="btn ghost" type="button" data-act="reset">초기화</button></div>' +
       '<div class="nn-read"><div class="formula" data-o="formula"></div>' +
       '<div><b>손실(오차)</b> <span data-o="loss"></span><div class="lossbar"><i data-o="lossbar"></i></div></div>' +
-      '<div class="small muted">손실 기록 (학습할수록 낮아지면 성공!)</div><div class="spark" data-o="spark"></div></div>' +
+      '<div class="small muted">손실 기록 (반복할수록 감소하면 학습이 수렴하는 중)</div><div class="spark" data-o="spark"></div></div>' +
       '</div><div><svg class="nn-svg" viewBox="0 0 400 230" data-o="svg"></svg><div class="result" data-o="msg" style="margin-top:.6em"></div></div></div>';
 
     function sig(z) { return 1 / (1 + Math.exp(-z)); }
@@ -306,9 +306,9 @@
       return train[train.length - 1][1];
     }
     var models = {
-      under: { name: '📏 직선 (너무 단순)', fn: polyfit(train, 1), col: '#e98a00', v: '과소적합 — 학습 데이터조차 잘 못 맞혀요. 공부를 너무 적게 한 상태!', vc: 'var(--warn-soft)' },
-      good: { name: '〰️ 부드러운 곡선 (적당)', fn: polyfit(train, 3), col: '#0f9d58', v: '적정 — 학습·시험 오차가 둘 다 낮아요. 원리를 이해한 상태!', vc: 'var(--ok-soft)' },
-      over: { name: '⚡ 모든 점 통과 (외우기)', fn: interp, col: '#e0434a', v: '과적합 — 학습 오차는 0인데 새 데이터(시험)에선 틀려요. 답만 외운 상태!', vc: 'var(--no-soft)' }
+      under: { name: '📏 직선 (너무 단순)', fn: polyfit(train, 1), col: '#e98a00', v: '과소적합(underfitting) — 모델이 너무 단순해 학습 데이터조차 잘 맞히지 못해요(높은 편향).', vc: 'var(--warn-soft)' },
+      good: { name: '〰️ 부드러운 곡선 (적당)', fn: polyfit(train, 3), col: '#0f9d58', v: '적정 — 학습·검증 오차가 모두 낮아요. 데이터의 일반적인 경향을 학습한 상태예요.', vc: 'var(--ok-soft)' },
+      over: { name: '⚡ 모든 점 통과 (외우기)', fn: interp, col: '#e0434a', v: '과적합(overfitting) — 학습 오차는 거의 0이지만 새 데이터 오차가 커요. 잡음까지 외운 상태(높은 분산).', vc: 'var(--no-soft)' }
     };
     var cur = 'under', showTest = false;
     var box = el('div', 'w');
@@ -562,7 +562,7 @@
       box.querySelector('[data-o=main]').innerHTML = frame(cur);
       qsa('[data-f]', box).forEach(function (s) { s.classList.toggle('on', +s.dataset.f === cur); });
       qsa('[data-fps]', box).forEach(function (b) { b.classList.toggle('on', +b.dataset.fps === fps); });
-      box.querySelector('[data-o=read]').innerHTML = '프레임 ' + (cur + 1) + ' / ' + F + ' · 1초에 <b>' + fps + '장</b> 넘기는 중 ' + (fps <= 2 ? '→ 뚝뚝 끊겨 보여요' : fps >= 12 ? '→ 부드러운 영상처럼 보여요!' : '→ 조금씩 자연스러워져요');
+      box.querySelector('[data-o=read]').innerHTML = '프레임 ' + (cur + 1) + ' / ' + F + ' · 1초에 <b>' + fps + '장</b> 넘기는 중 ' + (fps <= 2 ? '→ 뚝뚝 끊겨 보여요' : fps >= 12 ? '→ 초당 프레임 수가 충분하면 연속 동작으로 지각돼요.' : '→ 조금씩 자연스러워져요');
     }
     function play() {
       clearInterval(timer);
@@ -1003,11 +1003,16 @@
       '<h2>' + s.title + '</h2></div>' + (s.optional ? '<span class="opt-tag head">⏭ 선택</span>' : '') +
       (minText(s, L) ? '<span class="min-tag">⏱ ' + minText(s, L) + '</span>' : '') + '<span class="pgn">' + (i + 1) + ' / ' + total + '</span></header>';
     var widgets = s.widget ? (Array.isArray(s.widget) ? s.widget : [s.widget]) : [];
+    var leftW = s.html ? widgets.filter(function (w) { return w.left; }) : [];   // left: true → 왼쪽 열에 배치
+    widgets = widgets.filter(function (w) { return leftW.indexOf(w) < 0; });
     var hasRight = widgets.length || s.side;
     var wide = widgets.some(function (w) { return w.type === 'prompt' || w.type === 'rubric'; });
     var layout = s.layout || (s.html && hasRight ? (wide ? 'split-r' : 'split') : 'stack');
     body = el('div', 'slide-body ' + layout);
-    if (s.html) body.appendChild(el('div', 'col prose', s.html));
+    if (s.html) {
+      var lcol = body.appendChild(el('div', 'col prose', s.html));
+      leftW.forEach(function (w) { if (W[w.type]) lcol.appendChild(W[w.type](w)); });
+    }
     if (hasRight) {
       var col = el('div', 'col');
       if (s.side) col.appendChild(el('div', 'col prose', s.side));
