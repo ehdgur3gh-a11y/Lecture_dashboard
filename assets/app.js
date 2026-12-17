@@ -242,11 +242,11 @@
         '<line x1="250" y1="115" x2="330" y2="115" stroke="#7a8296" stroke-width="3"/>' +
         '<circle cx="60" cy="60" r="30" fill="#ffe3e3" stroke="#e0434a" stroke-width="2"/><text x="60" y="56" text-anchor="middle" font-size="13" font-weight="800">x₁</text><text x="60" y="73" text-anchor="middle" font-size="13">' + f2(s.x1) + '</text>' +
         '<circle cx="60" cy="170" r="30" fill="#e3f7ea" stroke="#0f9d58" stroke-width="2"/><text x="60" y="166" text-anchor="middle" font-size="13" font-weight="800">x₂</text><text x="60" y="183" text-anchor="middle" font-size="13">' + f2(s.x2) + '</text>' +
-        '<circle cx="235" cy="115" r="34" fill="#efe9ff" stroke="#7a4dff" stroke-width="2.5"/><text x="235" y="110" text-anchor="middle" font-size="14" font-weight="800">Σ → σ</text><text x="235" y="128" text-anchor="middle" font-size="11">b=' + f2(s.b) + '</text>' +
+        '<circle cx="235" cy="115" r="34" fill="#efe9ff" stroke="#7a4dff" stroke-width="2.5"/><text x="235" y="110" text-anchor="middle" font-size="14" font-weight="800">합 → 0~1</text><text x="235" y="128" text-anchor="middle" font-size="11">b=' + f2(s.b) + '</text>' +
         '<circle cx="355" cy="115" r="32" fill="' + (r.y >= 0.5 ? '#ffe3e3' : '#eef1f8') + '" stroke="#172033" stroke-width="2"/><text x="355" y="111" text-anchor="middle" font-size="13" font-weight="800">y</text><text x="355" y="128" text-anchor="middle" font-size="14" font-weight="800">' + f2(r.y) + '</text>' +
-        '<text x="355" y="168" text-anchor="middle" font-size="12" fill="#6a7389">' + (r.y >= 0.5 ? '🍎 사과!' : '🤔 아닌 듯') + '</text>' +
+        '<text x="355" y="168" text-anchor="middle" font-size="12" fill="#6a7389">' + (r.y >= 0.5 ? '🍎 사과' : '🤔 사과 아님') + '</text>' +
         '<text x="200" y="222" text-anchor="middle" font-size="11" fill="#6a7389">선 두께 = 가중치 크기 · 파랑(+) 빨강(−)</text>';
-      box.querySelector('[data-o=formula]').innerHTML = 'z = ' + f2(s.w1) + '×' + f2(s.x1) + ' + ' + f2(s.w2) + '×' + f2(s.x2) + ' + (' + f2(s.b) + ') = ' + f2(r.z) + '<br>y = σ(z) = ' + f2(r.y) + '  (정답 t = ' + s.t + ')';
+      box.querySelector('[data-o=formula]').innerHTML = 'z = ' + f2(s.w1) + '×' + f2(s.x1) + ' + ' + f2(s.w2) + '×' + f2(s.x2) + ' + (' + f2(s.b) + ') = ' + f2(r.z) + '<br>y = f(z) = ' + f2(r.y) + ' (0~1로 변환)' + '  (정답 t = ' + s.t + ')';
       box.querySelector('[data-o=loss]').textContent = '(y − t)² = ' + r.L.toFixed(3);
       box.querySelector('[data-o=lossbar]').style.width = Math.min(100, r.L * 100) + '%';
       box.querySelector('[data-o=spark]').innerHTML = s.hist.slice(-30).map(function (L) { return '<i style="height:' + Math.max(3, L * 100) + '%"></i>'; }).join('');
@@ -265,7 +265,7 @@
     qsa('[data-t]', box).forEach(function (b) { b.addEventListener('click', function () { s.t = +b.dataset.t; draw('정답을 <b>' + (s.t ? '사과(1)' : '사과 아님(0)') + '</b>으로 바꿨어요. 손실이 어떻게 변했나요?'); }); });
     box.querySelector('[data-act=fwd]').addEventListener('click', function () {
       var r = calc(); s.hist.push(r.L);
-      draw('➡️ <b>순전파</b>: 입력 × 가중치를 더하고(Σ) σ 함수로 0~1 사이 값으로 바꿨어요. 예측 y = <b>' + f2(r.y) + '</b>, 정답과의 차이(손실) = <b>' + r.L.toFixed(3) + '</b>');
+      draw('➡️ <b>순전파</b>: 입력 × 가중치를 모두 더한 뒤(가중합) 0~1 사이 값으로 바꿨어요. 예측 y = <b>' + f2(r.y) + '</b>, 정답과의 차이(손실) = <b>' + r.L.toFixed(3) + '</b>');
     });
     box.querySelector('[data-act=back]').addEventListener('click', function () {
       var before = calc().L; step(); var after = calc().L;
@@ -273,7 +273,7 @@
     });
     box.querySelector('[data-act=ten]').addEventListener('click', function () {
       var before = calc().L; for (var i = 0; i < 10; i++) step();
-      draw('🔁 10번 반복 학습! 손실 ' + before.toFixed(3) + ' → <b>' + calc().L.toFixed(3) + '</b> — 이것이 바로 “학습(training)”입니다.');
+      draw('🔁 10번 반복 학습: 손실 ' + before.toFixed(3) + ' → <b>' + calc().L.toFixed(3) + '</b> — 이것이 바로 “학습(training)”입니다.');
     });
     box.querySelector('[data-act=reset]').addEventListener('click', function () {
       s = { x1: 0.9, x2: 0.8, w1: 0.2, w2: -0.6, b: -0.3, t: 1, hist: [] }; draw('처음 상태로 돌아왔어요. 아직 학습 전이라 엉뚱한 예측을 해요.');
@@ -306,9 +306,9 @@
       return train[train.length - 1][1];
     }
     var models = {
-      under: { name: '📏 직선 (너무 단순)', fn: polyfit(train, 1), col: '#e98a00', v: '과소적합(underfitting) — 모델이 너무 단순해 학습 데이터조차 잘 맞히지 못해요(높은 편향).', vc: 'var(--warn-soft)' },
+      under: { name: '📏 직선 (너무 단순)', fn: polyfit(train, 1), col: '#e98a00', v: '과소적합(underfitting) — 모델이 너무 단순해 학습 데이터조차 잘 맞히지 못해요.', vc: 'var(--warn-soft)' },
       good: { name: '〰️ 부드러운 곡선 (적당)', fn: polyfit(train, 3), col: '#0f9d58', v: '적정 — 학습·검증 오차가 모두 낮아요. 데이터의 일반적인 경향을 학습한 상태예요.', vc: 'var(--ok-soft)' },
-      over: { name: '⚡ 모든 점 통과 (외우기)', fn: interp, col: '#e0434a', v: '과적합(overfitting) — 학습 오차는 거의 0이지만 새 데이터 오차가 커요. 잡음까지 외운 상태(높은 분산).', vc: 'var(--no-soft)' }
+      over: { name: '⚡ 모든 점 통과 (외우기)', fn: interp, col: '#e0434a', v: '과적합(overfitting) — 학습 오차는 거의 0이지만 새 데이터 오차가 커요. 잡음까지 외운 상태예요.', vc: 'var(--no-soft)' }
     };
     var cur = 'under', showTest = false;
     var box = el('div', 'w');
@@ -316,7 +316,7 @@
       '<div class="nn-grid" style="grid-template-columns:1.4fr 1fr"><svg class="fit-svg" viewBox="0 0 400 230"></svg><div class="ctrl-list">' +
       '<button type="button" class="btn" data-act="test" data-tap="시험 데이터 보기">🧪 새 데이터(시험) 보기</button>' +
       '<div class="err-bars"><div class="err-row"><span>● 학습 오차</span><span class="bar"><i data-o="tr"></i></span><b data-o="trv"></b></div>' +
-      '<div class="err-row"><span>◆ 시험 오차</span><span class="bar"><i data-o="te"></i></span><b data-o="tev"></b></div></div>' +
+      '<div class="err-row"><span>◆ 새 데이터 오차</span><span class="bar"><i data-o="te"></i></span><b data-o="tev"></b></div></div>' +
       '<div class="verdict" data-o="v"></div></div></div>';
     var X = function (x) { return 20 + x * 360; }, Y = function (y) { return 215 - y * 200; };
     function mse(P, fn) { return P.reduce(function (s, p) { var d = fn(p[0]) - p[1]; return s + d * d; }, 0) / P.length * 1000; }
@@ -336,7 +336,7 @@
       box.querySelector('[data-o=te]').style.cssText = 'width:' + (showTest ? Math.min(100, te / mx * 100) : 0) + '%;background:#ff3f74';
       box.querySelector('[data-o=tev]').textContent = showTest ? te.toFixed(1) : '?';
       var v = box.querySelector('[data-o=v]');
-      v.innerHTML = showTest ? m.v : '먼저 학습 오차를 보고, <b>🧪 새 데이터</b>를 눌러 시험 오차도 확인하세요.';
+      v.innerHTML = showTest ? m.v : '먼저 학습 오차를 보고, <b>🧪 새 데이터</b>를 눌러 새 데이터 오차도 확인하세요.';
       v.style.background = showTest ? m.vc : 'var(--surface)';
       qsa('[data-m]', box).forEach(function (b) { b.classList.toggle('on', b.dataset.m === cur); });
       box.querySelector('[data-act=test]').textContent = showTest ? '🙈 시험 데이터 숨기기' : '🧪 새 데이터(시험) 보기';
@@ -784,12 +784,12 @@
   W.rubric = function (w) {
     var sc = w.items.map(function () { return 0; });
     var box = el('div', 'w');
-    box.innerHTML = '<div class="btn-row"><b>평가할 조</b><input class="team-in" type="text" placeholder="예: 3조" aria-label="평가할 조"></div><div class="col" style="gap:.4em">' +
+    box.innerHTML = '<div class="btn-row"><b>발표자</b><input class="team-in" type="text" placeholder="예: 7번 또는 이름" aria-label="평가할 발표자"></div><div class="col" style="gap:.4em">' +
       w.items.map(function (it, i) {
         return '<div class="rub-row"' + (i === 0 ? ' data-tap="별 눌러 점수 주기"' : '') + '><p>' + it.t + (it.d ? '<small>' + it.d + '</small>' : '') + '</p><div class="stars" data-i="' + i + '">' +
           [1, 2, 3, 4, 5].map(function (v) { return '<button type="button" data-v="' + v + '" aria-label="' + v + '점">★</button>'; }).join('') + '</div></div>';
       }).join('') + '</div><div class="rub-total"><span>총점</span><span><b data-o="sum">0</b> / ' + w.items.length * 5 + '</span></div>' +
-      '<div class="btn-row"><button class="btn ghost sm" type="button" data-act="reset">다음 조 평가 (초기화)</button></div>';
+      '<div class="btn-row"><button class="btn ghost sm" type="button" data-act="reset">다음 발표자 평가 (초기화)</button></div>';
     function render() {
       qsa('.stars', box).forEach(function (s) { var i = +s.dataset.i; qsa('button', s).forEach(function (b) { b.classList.toggle('on', +b.dataset.v <= sc[i]); }); });
       box.querySelector('[data-o=sum]').textContent = sc.reduce(function (a, b) { return a + b; }, 0);
