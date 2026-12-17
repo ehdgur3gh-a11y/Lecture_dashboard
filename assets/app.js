@@ -770,7 +770,7 @@
   /* --- 발표 순서 뽑기 --- */
   W.picker = function (w) {
     var box = el('div', 'w');
-    box.innerHTML = '<div class="w-title">🎲 발표 순서 정하기 (한 줄에 한 조씩)</div><textarea class="pick-in" aria-label="조 목록">' + (w.names || ['1조', '2조', '3조', '4조', '5조', '6조']).join('\n') + '</textarea>' +
+    box.innerHTML = '<div class="w-title">🎲 발표 순서 정하기 (한 줄에 한 명씩)</div><textarea class="pick-in" aria-label="발표자 목록">' + (w.names || ['1번', '2번', '3번', '4번', '5번', '6번']).join('\n') + '</textarea>' +
       '<div class="btn-row"><button class="btn" type="button" data-act="go" data-tap="순서 섞기">🔀 순서 섞기</button></div><ol class="pick-list"></ol>';
     box.querySelector('[data-act=go]').addEventListener('click', function () {
       var a = box.querySelector('textarea').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);

@@ -8,7 +8,7 @@ window.LESSONS.push(
   coverMin: 2, endMin: 3,
   hook: 'AI를 만드는 전문가들은 왜 “속도를 늦추자”고 말할까?',
   goals: [
-    '이번 학기 수업 흐름과 종합 프로젝트(조별 웹사이트)를 안다.',
+    '이번 학기 수업 흐름과 개인 프로젝트(AI로 만드는 나만의 웹사이트)를 안다.',
     '영상을 보고 AI의 가능성과 위험을 한 가지씩 말할 수 있다.',
     'AI 개발 속도에 대한 나의 생각을 이유와 함께 말할 수 있다.'
   ],
@@ -24,28 +24,28 @@ window.LESSONS.push(
         '<div class="cards c3">' +
         '<div class="card"><span class="ic">👀</span><h4>보고 이해하기</h4><p>그림·영상·예시로 개념을 먼저 잡아요.</p></div>' +
         '<div class="card"><span class="ic">👆</span><h4>눌러 보며 배우기</h4><p>분홍 번호가 붙은 곳을 직접 눌러 실습해요.</p></div>' +
-        '<div class="card"><span class="ic">🌐</span><h4>만들고 발표하기</h4><p>AI로 <b>조별 웹사이트</b>를 만들어 26·27회차에 발표해요.</p></div></div>' +
+        '<div class="card"><span class="ic">🌐</span><h4>만들고 발표하기</h4><p>AI로 <b>나만의 웹사이트</b>를 만들어 26·27회차에 발표해요.</p></div></div>' +
         '<div class="callout"><b>페이지 보는 법</b> — 슬라이드 아래 <b style="color:var(--tap)">👉 따라 해보기</b> 줄의 번호 순서대로 누르면 돼요. 화면의 <span class="tapn">1</span> <span class="tapn">2</span> 표시가 누를 위치예요.<br>🗓️ 수업: <b>화 12:00–13:15 / 목 09:00–10:15 · 농2-306</b></div>',
       layout: 'stack'
     },
     {
-      kicker: 'FINAL PROJECT', title: '종합 프로젝트: AI로 우리 조 웹사이트 만들기', min: 8,
+      kicker: 'FINAL PROJECT', title: '개인 프로젝트: AI로 만드는 나만의 웹사이트', min: 8,
       html:
-        '<p class="lead">학기말까지 조별로 <span class="hl">AI의 도움을 받아 웹사이트</span>를 만들어 인터넷에 공개하고 발표해요. 코딩을 몰라도 괜찮아요!</p>' +
+        '<p class="lead">학기말까지 각자 <span class="hl">AI의 도움을 받아 내 웹사이트</span>를 만들어 인터넷에 공개하고 발표해요. 코딩을 몰라도 괜찮아요!</p>' +
         '<div class="cards c3">' +
         '<div class="card"><span class="ic">❓</span><h4>주제</h4><p>생활·학교·농업의 <b>작은 문제 하나</b> + AI로 해결하는 아이디어</p></div>' +
-        '<div class="card"><span class="ic">🌐</span><h4>결과물</h4><p>웹사이트 1개 (GitHub Pages로 공개) + <b>AI로 만든 결과물</b> 1개 이상</p></div>' +
-        '<div class="card"><span class="ic">👥</span><h4>조 구성</h4><p>3~4명 · 역할: 기획 · 자료 · 웹 제작 · 발표</p></div></div>' +
+        '<div class="card"><span class="ic">🌐</span><h4>결과물</h4><p>내 계정의 웹사이트 1개 (GitHub Pages) + <b>AI로 만든 결과물</b> 1개 이상</p></div>' +
+        '<div class="card"><span class="ic">🙋</span><h4>혼자서도 OK</h4><p>1인 1사이트 · 막히면 AI와 짝에게 물어보며 완성해요</p></div></div>' +
         '<div class="callout ok">💡 <b>예시</b>: 지금 보고 있는 이 수업 사이트도 HTML + GitHub Pages로 만든 웹사이트예요. 20~21회차에 만드는 방법을 배워요.</div>',
       widget: {
         type: 'timeline', tap: '회차 누르기', intro: '회차를 눌러 그때 무엇을 하는지 확인하세요.',
         items: [
-          { year: '1회차 (3/2)', title: '안내', icon: '📢', body: '오늘! 프로젝트가 무엇인지 알고, 수업마다 “우리 웹사이트에 넣을 만한 것”을 모아 두기 시작해요.' },
+          { year: '1회차 (3/2)', title: '안내', icon: '📢', body: '오늘! 프로젝트가 무엇인지 알고, 수업마다 “내 웹사이트에 넣을 만한 것”을 모아 두기 시작해요.' },
           { year: '12~19회차', title: '재료 모으기', icon: '🧺', body: '데이터 분석 그래프 · AI 이미지 · 영상 · 자동화 아이디어 등 웹사이트에 넣을 AI 결과물을 실습하며 만들어요.' },
-          { year: '17~19회차 (5/4~5/11)', title: '조·주제 확정', icon: '👥', body: '17회차에 주제 후보를 내고, 19회차까지 조와 주제를 하나로 정해요.' },
-          { year: '20~21회차 (5/18·5/20)', title: '웹사이트 초안', icon: '🛠️', body: 'AI에게 HTML을 만들어 달라고 해 초안을 만들고 GitHub Pages로 공개해요.' },
-          { year: '22~25회차', title: '완성·점검', icon: '🔍', body: '농업 AI 내용을 더하고, 저작권·개인정보·사실 확인 기준으로 스스로 점검해요.' },
-          { year: '26~27회차 (6/8·6/10)', title: '발표', icon: '🎤', body: '웹사이트를 직접 열어 보여 주며 발표하고, 서로 평가해요.' }
+          { year: '17~19회차 (5/4~5/11)', title: '주제 확정', icon: '🎯', body: '17회차에 주제 후보를 내고, 19회차에 짝의 피드백을 받아 내 주제를 정해요.' },
+          { year: '20~21회차 (5/18·5/20)', title: '웹사이트 초안', icon: '🛠️', body: 'AI에게 HTML을 만들어 달라고 해 내 사이트 초안을 만들고, 내 GitHub Pages로 공개해요.' },
+          { year: '22~25회차', title: '완성·점검', icon: '🔍', body: '농업 AI 내용을 더하고, 저작권·개인정보·사실 확인 기준으로 스스로 점검한 뒤 짝과 서로 확인해요.' },
+          { year: '26~27회차 (6/8·6/10)', title: '개인 발표', icon: '🎤', body: '각자 내 웹사이트를 직접 열어 보여 주며 발표하고, 서로 평가해요.' }
         ]
       }
     },
@@ -78,7 +78,7 @@ window.LESSONS.push(
     }
   ],
   summary: [
-    '이번 학기: <b>개요 → 모델 → 적용 → 응용</b>, 마지막에 조별 웹사이트 발표',
+    '이번 학기: <b>개요 → 모델 → 적용 → 응용</b>, 마지막에 개인 웹사이트 발표',
     'AI는 빠르게 발전하며 큰 <b>가능성</b>과 함께 <b>위험</b>도 안고 있다',
     'AI의 <b>강점과 한계</b>를 함께 알아야 똑똑하게 쓸 수 있다'
   ],
@@ -140,7 +140,7 @@ window.LESSONS.push(
         '<p class="lead">농업에서도 AI는 크게 <span class="hl">알아보기(인식) · 앞일 내다보기(예측) · 새로 만들기(생성)</span> 일을 해요.</p>' +
         '<ul><li><b>혼자 1분</b>: 오른쪽 6가지 사례를 분류해 보세요.</li>' +
         '<li><b>짝 3분</b>: 고향·실습장·뉴스에서 본 농업 AI를 하나씩 말하고, 어느 쪽인지 정해 보세요.</li>' +
-        '<li><b>발표 2분</b>: 짝 2~3팀이 공유해요.</li></ul>' +
+        '<li><b>발표 2분</b>: 짝 2~3쌍이 공유해요.</li></ul>' +
         '<div class="callout">💡 인식·예측은 4회차에 배울 <b>판단 모델</b>, 생성은 <b>생성 모델</b>로 이어져요.</div>',
       widget: {
         type: 'sort', bins: ['인식', '예측', '생성'],
@@ -224,13 +224,13 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'PROJECT', title: '🌐 우리 조 웹사이트 — 아이디어 노트 ①', min: 8,
+      kicker: 'PROJECT', title: '🌐 내 웹사이트 — 아이디어 노트 ①', min: 8,
       html:
         '<p class="lead">학기말 웹사이트의 씨앗을 심어요. 주변의 <span class="hl">작은 문제</span>를 찾고, <b>규칙으로 충분한지, AI(데이터 학습)가 필요한지</b> 따져 봐요.</p>' +
         '<ul><li><b>3~4명이 모여 3분</b>: 생활·학교·농업에서 불편했던 일 3개 적기</li>' +
         '<li><b>2분</b>: 각 문제가 “규칙 / AI” 중 어느 쪽인지 정하기</li>' +
-        '<li>적은 내용은 휴대폰 메모에 저장 → 17회차 주제 후보를 낼 때 사용해요.</li></ul>' +
-        '<p class="small muted">조는 19회차까지 확정하면 되니, 오늘은 옆자리 친구들과 연습 삼아 해 봐도 좋아요.</p>',
+        '<li>적은 내용은 각자 휴대폰 메모에 저장 → 17회차 주제 후보를 낼 때 사용해요.</li></ul>' +
+        '<p class="small muted">웹사이트는 1인 1개! 주제는 19회차까지 정하면 되니, 오늘은 친구들과 아이디어를 넓혀 봐요.</p>',
       widget: {
         type: 'sort', q: '먼저 예시로 연습: 이 문제, 규칙이면 충분할까?', bins: ['규칙이면 충분', 'AI가 필요'],
         items: [
@@ -389,8 +389,8 @@ window.LESSONS.push(
       kicker: 'DISCUSSION', title: '10년 뒤 농업 현장의 AI는?', min: 8,
       html:
         '<div class="big-q">10년 뒤, 우리 학과 졸업생이 일하는 현장에서<br>AI는 무엇을 하고 있을까?</div>' +
-        '<ul><li><b>조별 4분</b>: 한 장면을 골라 “AI가 하는 일 / 사람이 하는 일”로 나눠 적기</li>' +
-        '<li><b>발표 3분</b>: 조마다 한 문장으로 공유</li>' +
+        '<ul><li><b>모둠별 4분</b>: 한 장면을 골라 “AI가 하는 일 / 사람이 하는 일”로 나눠 적기</li>' +
+        '<li><b>발표 3분</b>: 모둠마다 한 문장으로 공유</li>' +
         '<li>또 한 번 “AI 겨울”이 올 수 있을지도 함께 생각해 봐요.</li></ul>',
       widget: {
         type: 'reveal', cols: 3, hint: '생각 거리 👆',
@@ -524,7 +524,7 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'PROJECT', title: '🌐 우리 조 웹사이트 — 소개 문구 만들어 보기', min: 10,
+      kicker: 'PROJECT', title: '🌐 내 웹사이트 — 소개 문구 만들어 보기', min: 10,
       html:
         '<p class="lead">요청(프롬프트)을 <span class="hl">구체적으로</span> 쓸수록 원하는 결과에 가까워져요. 웹사이트 첫 화면 소개 문구로 연습해 봐요.</p>' +
         '<ul><li><b>① 짧게</b>: “딸기 농장 소개 글 써 줘”만 보내 보기</li>' +
@@ -581,7 +581,7 @@ window.LESSONS.push(
     '좋은 데이터의 조건과 나쁜 데이터가 만드는 문제를 말할 수 있다.',
     '정답 이름표(라벨)에 기준이 왜 필요한지 설명할 수 있다.',
     'Teachable Machine으로 간단한 판단 모델을 만들고, 데이터를 바꿔 결과를 비교한다.',
-    '우리 조 프로젝트를 위한 데이터 수집 계획을 세울 수 있다.'
+    '내 웹사이트 프로젝트를 위한 데이터 수집 계획을 세울 수 있다.'
   ],
   slides: [
     {
@@ -658,12 +658,12 @@ window.LESSONS.push(
     {
       kicker: 'DEBRIEF', title: '실험 결과 나누기: 데이터가 바꾼 것', min: 7,
       html:
-        '<p class="lead">조별로 실험 결과를 공유해요. <b>무엇을 바꿨더니, 결과가 어떻게 달라졌나요?</b></p>' +
-        '<table class="simple"><tr><th>바꾼 것</th><th>우리 조 결과</th></tr>' +
+        '<p class="lead">모둠별로 실험 결과를 공유해요. <b>무엇을 바꿨더니, 결과가 어떻게 달라졌나요?</b></p>' +
+        '<table class="simple"><tr><th>바꾼 것</th><th>우리 모둠 결과</th></tr>' +
         '<tr><td>📉 사진 수 (10장 vs 50장)</td><td>__________</td></tr>' +
         '<tr><td>🖼️ 배경·조명</td><td>__________</td></tr>' +
         '<tr><td>❓ 처음 보는 물건</td><td>__________</td></tr></table>' +
-        '<p class="small muted">발표: 조마다 가장 놀라웠던 결과 한 가지 (조당 30초)</p>',
+        '<p class="small muted">발표: 모둠마다 가장 놀라웠던 결과 한 가지 (30초씩)</p>',
       widget: {
         type: 'reveal', cols: 1, hint: '발표 후 눌러서 원리 확인 👆',
         items: [
@@ -676,7 +676,7 @@ window.LESSONS.push(
     {
       kicker: 'CHECK', title: '데이터 감별사가 되어 보자', min: 5,
       html:
-        '<p class="lead">우리 조가 <b>“딸기 병해충 진단 AI”</b>를 만든다고 상상해 보세요. 어떤 데이터를 모아야 할까요?</p>' +
+        '<p class="lead">내가 <b>“딸기 병해충 진단 AI”</b>를 만든다고 상상해 보세요. 어떤 데이터를 모아야 할까요?</p>' +
         '<ul><li>건강한 잎 / 병든 잎이 <b>비슷한 비율</b>로 있나요?</li><li>맑은 날·흐린 날, 가까이·멀리 찍은 사진이 <b>골고루</b> 있나요?</li><li>병 이름표를 <b>전문가가 확인</b>했나요?</li></ul>',
       widget: [
         {
@@ -696,11 +696,11 @@ window.LESSONS.push(
       ]
     },
     {
-      kicker: 'PROJECT', title: '🌐 우리 조 웹사이트 — 데이터 계획 세우기', min: 9,
+      kicker: 'PROJECT', title: '🌐 내 웹사이트 — 데이터 계획 세우기', min: 9,
       html:
-        '<p class="lead">웹사이트에 넣을 AI 결과물도 <span class="hl">좋은 데이터</span>에서 시작해요. 아이디어 노트의 문제 하나로 <b>데이터 계획</b>을 세워 봐요.</p>' +
-        '<ul><li><b>3~4명이 5분</b>: 오른쪽 5단계 질문에 답하며 계획 적기</li>' +
-        '<li><b>2분</b>: 옆 조와 계획을 바꿔 보고 빠진 점 하나씩 알려 주기</li>' +
+        '<p class="lead">웹사이트에 넣을 AI 결과물도 <span class="hl">좋은 데이터</span>에서 시작해요. 내 아이디어 노트의 문제 하나로 <b>데이터 계획</b>을 세워 봐요.</p>' +
+        '<ul><li><b>각자 5분</b>: 오른쪽 5단계 질문에 답하며 내 계획 적기</li>' +
+        '<li><b>2분</b>: 짝과 계획을 바꿔 보고 빠진 점 하나씩 알려 주기</li>' +
         '<li>Teachable Machine 모델은 [모델 내보내기]로 <b>공유 링크</b>를 만들 수 있어, 나중에 웹사이트에 연결해 볼 수도 있어요.</li></ul>',
       widget: {
         type: 'steps', intro: '[다음 단계]를 눌러 질문에 하나씩 답해 보세요. 예: 학교 텃밭의 잡초 구분',
@@ -741,6 +741,6 @@ window.LESSONS.push(
     '라벨은 사람이 붙인다 → 먼저 <b>기준표</b>를 정해야 이름표가 흔들리지 않는다',
     'Teachable Machine 실험: 데이터의 <b>양·균형·배경</b>이 결과를 바꾼다'
   ],
-  exit: '우리 조 데이터 계획에서 가장 모으기 어려울 것 같은 데이터는 무엇이고, 왜 그런가요?'
+  exit: '내 데이터 계획에서 가장 모으기 어려울 것 같은 데이터는 무엇이고, 왜 그런가요?'
 }
 );
