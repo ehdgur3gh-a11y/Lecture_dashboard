@@ -61,18 +61,18 @@ window.LESSONS.push(
   ],
   slides: [
     {
-      kicker: 'VIDEO', title: '영상으로 만나는 HTML·CSS·자바스크립트', min: 4, minText: '약 4분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 만나는 코딩과 HTML', min: 6, minText: '약 6분 (영상)',
       html:
-        '<p class="lead">네이버 화면을 예로 들어, 웹페이지를 이루는 <b>3가지</b>를 봐요. 코드를 외울 필요는 없어요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 테크리드 크로 · 3분 8초</p>',
+        '<p class="lead">화면이 둘로 나뉘어요. <b>사람이 하는 일</b>과 <b>기계가 하는 일</b>을 구분하며 보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 생활코딩 「WEB1」 · 5분 39초</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/jPsPbYt-rsc', title: '쉽게 이해하는 HTML/CSS/자바스크립트', file: 'part4.js' },
+        { type: 'video', url: 'https://youtu.be/MLXlXCwA0T4', title: '생활코딩 WEB1: 코딩과 HTML', file: 'part4.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🧱', front: '세 가지는 각각 무슨 일을 하나요?', back: '<b>HTML</b>은 화면에 놓을 내용, <b>CSS</b>는 꾸미기, <b>자바스크립트</b>는 눌렀을 때의 동작이에요.' },
-            { icon: '🗣️', front: 'AI에게는 어떻게 부탁하면 좋나요?', back: '“네이버처럼 만들어 줘” 대신 <b>내용 · 모양 · 동작</b>으로 나눠서 말해요.' }
+            { icon: '➡️', front: '코드와 웹페이지는 어떤 사이인가요?', back: '사람이 쓴 <b>코드가 원인</b>, 화면에 보이는 <b>웹페이지가 결과</b>예요. 코드를 고치면 화면이 바뀌어요.' },
+            { icon: '🧱', front: '왜 HTML을 먼저 배우면 좋은가요?', back: '<b>쉽고</b>, 우리가 매일 보는 웹페이지를 만드는 <b>중요한</b> 언어라서예요. 짝꿍인 CSS와 자바스크립트는 다음 화면에서 만나요.' }
           ]
         }
       ]
@@ -228,18 +228,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 만나는 깃허브', min: 6, minText: '약 6분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 깃허브 배포', min: 3, minText: '약 3분 (영상)',
       html:
-        '<p class="lead">오늘 내 사이트를 올릴 곳이 <b>깃허브(GitHub)</b>예요. 어떤 곳인지 먼저 봐요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 뉴럴서랍 · 4분 42초<br>오늘은 ‘커밋’만 알면 돼요. ‘푸시’와 ‘브랜치’는 쓰지 않아요.</p>',
+        '<p class="lead">내 컴퓨터에만 있는 홈페이지를 <b>누구나 볼 수 있게</b> 올리는 모습이에요. 순서를 눈여겨보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 누나IT · 8:39~11:35 구간</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/Y1ctKq7QOPY', title: '깃허브가 도대체 뭔데? 처음 듣는 분도 5분이면 이해하는 GitHub', file: 'part4.js' },
+        { type: 'video', url: 'https://youtu.be/B2dL7IKib7Q', start: 519, end: 695, title: '클로드로 홈페이지 만들기: 깃허브 배포', file: 'part4.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '📷', front: '깃(Git)과 깃허브(GitHub)는 무엇이 다른가요?', back: '깃은 기록을 남기는 <b>카메라</b>, 깃허브는 그 사진을 올려 두는 <b>앨범 사이트</b>예요.' },
-            { icon: '💾', front: '‘커밋’은 게임의 무엇과 비슷한가요?', back: '<b>세이브 포인트</b>예요. 잘못 고쳐도 저장해 둔 때로 돌아갈 수 있어요.' }
+            { icon: '📝', front: '파일을 올리기 전에 무엇을 바꿨나요?', back: '파일 이름을 <b>index.html</b>로 바꿨어요. 깃허브는 이 이름의 파일을 <b>첫 화면</b>으로 보여 줘요.' },
+            { icon: '⚙️', front: '파일을 올린 뒤에는 어디로 가나요?', back: '저장소의 <b>Settings → Pages</b>에서 <b>main</b>을 고르고 Save를 눌러요. 조금 기다리면 <b>내 홈페이지 주소</b>가 생겨요.' }
           ]
         }
       ]
@@ -393,6 +393,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 보는 네덜란드 스마트팜', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">축구장 65배 크기의 온실을 10명이 수확해요. <b>누가 온실을 조절하는지</b> 찾아보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: KBS 「신농업혁명 스마트팜」(2018) · 26:13~29:38 구간</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/N_xXQ3krF5U', start: 1573, end: 1778, title: '신농업혁명 스마트팜: 네덜란드 유리 온실', file: 'part4.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📡', front: '온실의 센서는 무엇을 재나요?', back: '온도, 햇빛의 양, 물의 양, 바람 방향이에요. <b>초 단위</b>로 재서 중앙컴퓨터로 보내요.' },
+            { icon: '🪟', front: '온실이 더워지면 어떻게 되나요?', back: '컴퓨터가 <b>지붕을 열고</b> 이산화탄소도 넣어 줘요. <b>재고 → 판단하고 → 움직이는</b> 이 순서를 오늘 자세히 배워요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'HANDS-ON', title: '스마트팜 AI 제어 체험', min: 7,
       html: '<p class="small" style="margin:0">센서 값을 바꾸고 <b>🤖 AI 제어 판단</b>을 눌러 보세요. 이 시뮬레이터는 “몇 도 넘으면 창 열기” 같은 <b>기준값 규칙</b>으로 작동해요. ① 여름 한낮(36℃), 겨울 새벽(5℃), 적정 상태(24℃·토양 수분 55%·습도 65%)를 비교하세요. ② 온도를 28℃와 29℃로 바꿔 결과가 갑자기 바뀌는 것을 확인하고, 온도가 기준 근처에서 오르내리면 실제 하우스에서 어떤 일이 생길지 생각해 보세요.</p>',
       layout: 'stack',
@@ -420,23 +437,6 @@ window.LESSONS.push(
           { text: '차광막을 편 뒤 온도를 다시 재는 것', bin: 0, why: '결과를 다시 재는 것이 피드백의 시작이에요.' }
         ]
       }
-    },
-    {
-      kicker: 'VIDEO', title: '영상으로 보는 물 예측 AI', min: 4, minText: '약 4분 (영상)',
-      html:
-        '<p class="lead">저수지를 배우기 전에, <b>땅속 물의 높이</b>를 예측한 사례부터 봐요. 예측 기간이 길어지면 어떻게 되는지 적어 보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: SBS (2021.2, 당시 소식) · 2분 58초</p>',
-      layout: 'split-r',
-      widget: [
-        { type: 'video', url: 'https://youtu.be/HzEBBfwin9Q', title: '제주, AI로 지하수위 예측 첫 성공…남은 과제는?', file: 'part4.js' },
-        {
-          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
-          items: [
-            { icon: '📉', front: '하루, 한 달, 1년 예측은 각각 얼마나 맞았나요?', back: '실제와 <b>하루 99% → 한 달 93% → 1년 50%대</b>로 일치했어요. 먼 미래일수록 맞히기 어려워요.' },
-            { icon: '🗂️', front: '제주 전역으로 넓히기 어려운 이유는?', back: '<b>데이터가 부족</b>해서예요. 물 사용량 자료가 길어야 5년 정도이고, 개인 관정은 기록이 없었어요.' }
-          ]
-        }
-      ]
     },
     {
       kicker: 'WATER', title: '저수지 수위 예측: 가뭄과 홍수 사이의 결정', min: 6,
@@ -560,18 +560,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 병해충 진단 AI', min: 4, minText: '약 4분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 드론 병해충 진단', min: 4, minText: '약 4분 (영상)',
       html:
-        '<p class="lead">농촌진흥청이 만든 <b>병해충 진단 앱</b>이에요. 사진 한 장으로 무엇을 알려 주는지 봐요.</p>' +
-        '<p class="muted small" style="margin:0">출처: NBS 한국농업방송 (2023.8, 당시 소식) · 3분 26초</p>',
+        '<p class="lead">넓은 논에서 병든 곳을 어떻게 찾을까요? <b>드론이 무엇을 보는지</b> 눈여겨보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: KBS 「신농업혁명 스마트팜」(2018) · 2:00~5:37 구간 (일본 사례)</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/vawTkK08_Kk', title: 'AI로 농작물 병해충 신속 진단하는 서비스 개시 ‘눈앞’', file: 'part4.js' },
+        { type: 'video', url: 'https://youtu.be/N_xXQ3krF5U', start: 120, end: 337, title: '신농업혁명 스마트팜: 드론으로 찾는 병충해', file: 'part4.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '📸', front: '농민에게 어떤 점이 좋아지나요?', back: '기관에 문의하지 않고 <b>현장에서 바로</b> 진단과 방제 정보를 볼 수 있어요. 초보 농부에게 특히 도움이 돼요.' },
-            { icon: '🤔', front: '‘정확도 96.6%’만 보고 믿어도 될까요?', back: '아직 일러요. <b>실험에서 나온 값</b>이라 실제 밭의 사진은 다를 수 있어요. 어떤 병을 놓치는지도 봐야 해요. 뒤에서 배워요.' }
+            { icon: '🚁', front: '드론은 병든 곳을 어떻게 찾나요?', back: '<b>근적외선 카메라</b>로 논을 찍고 프로그램으로 분석해요. 사람 눈으로 보기 힘든 작물의 상태도 알 수 있어요.' },
+            { icon: '🔴', front: '병충해가 심한 곳을 빨갛게 표시하면 무엇이 좋은가요?', back: '논 전체가 아니라 <b>필요한 곳만 집중해서</b> 방제할 수 있어요. 그래도 AI가 <b>놓친 곳</b>은 없는지 확인해야 해요.' }
           ]
         }
       ]
@@ -787,18 +787,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 AI와 저작권', min: 6, minText: '약 6분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 AI 학습과 저작권', min: 7, minText: '약 7분 (영상)',
       html:
-        '<p class="lead">AI로 만든 이미지를 그냥 써도 될까요? 영상 속 <b>OX 퀴즈</b>도 함께 풀어 보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 한국저작권위원회 저작권TV (2026.9) · 5분 57초</p>',
+        '<p class="lead">내 그림이 <b>허락 없이</b> AI의 학습에 쓰였다면 어떨까요? 창작자와 전문가의 말을 들어 봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: KBS 「추적60분」(2026.1) · 3:43~끝 구간<br>방송 당시 내용이에요. 법과 회사의 정책은 바뀔 수 있어요.</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/gfYMYPQsjaY', title: '슬기로운 저작권 생활: AI 콘텐츠의 저작권', file: 'part4.js' },
+        { type: 'video', url: 'https://youtu.be/2PSIq5KXZ1o', start: 223, end: 624, title: '추적60분: 무시무시한 속도로 ‘학습’ 당하는 작품들', file: 'part4.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '✍️', front: '프롬프트 한 줄로 만든 그림은 내 저작물인가요?', back: '그렇게 보기 <b>어려울 수 있어요</b>. 사람이 기획하고 고치고 다듬으며 <b>창작적으로 참여했는지</b>가 중요해요.' },
-            { icon: '✅', front: 'AI 콘텐츠를 쓰기 전에 볼 3가지는?', back: '① 사람의 <b>창작적 참여</b> ② 기존 작품과 <b>너무 비슷하지 않은지</b> ③ 서비스 <b>약관과 이용 범위</b>' }
+            { icon: '🎨', front: '일러스트레이터에게 무슨 일이 있었나요?', back: '한 AI 사이트가 <b>허락도, 대가도 없이</b> 그림을 학습해 비슷한 그림을 만들어 주고 있었어요.' },
+            { icon: '🤝', front: '전문가가 말한 해결 방법은?', back: '좋은 데이터는 <b>창작자가 있어야</b> 나와요. AI 회사가 <b>정당한 대가</b>를 내거나 창작자를 <b>지원</b>하자고 해요.' }
           ]
         }
       ]
@@ -930,18 +930,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 자율주행과 책임', min: 4, minText: '약 4분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 자율주행차의 선택', min: 5, minText: '약 5분 (영상)',
       html:
-        '<p class="lead">스스로 달리는 차가 사고를 내면 <b>누구의 책임</b>일까요? 내 생각을 한 줄로 적으며 봐요.</p>' +
-        '<p class="muted small" style="margin:0">출처: KBS (2026.2.7) · 3분 19초</p>',
+        '<p class="lead">사고를 피할 수 없다면 자율주행차는 <b>누구를 지켜야</b> 할까요? 내 생각을 한 줄로 적으며 봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: EBS 「세상의 모든 법칙」 · 처음~4:26 구간</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/lRTmB7qBQI0', title: '‘완전 자율주행 딜레마’…윤리 문제도 ‘성큼’', file: 'part4.js' },
+        { type: 'video', url: 'https://youtu.be/xms3OOi6uHM', end: 266, title: '세상의 모든 법칙: 트롤리 딜레마, 당신의 선택은?', file: 'part4.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🚗', front: '영상에서는 사고 책임이 누구에게 있다고 하나요?', back: '단계마다 달라요. <b>0~2단계는 운전자</b>, <b>3단계부터는 회사의 시스템</b>에 책임을 둔다고 설명해요. (실제 법적 책임은 나라와 상황에 따라 달라요)' },
-            { icon: '❓', front: '영상이 걱정하는 점은 무엇인가요?', back: '회사도 설계한 사람도 “내 책임이 아니다”라고 하면, <b>책임질 사람이 아무도 없게</b> 될 수 있어요.' }
+            { icon: '📊', front: '설문에 답한 사람들의 마음은 왜 엇갈렸나요?', back: '<b>76%</b>는 보행자 10명을 살리는 쪽이 더 도덕적이라고 했어요. 하지만 <b>내가 그런 차를 산다</b>고 하면 <b>절반</b>이 동의하지 않았어요.' },
+            { icon: '❓', front: '자율주행차의 선택은 누가 정하나요?', back: '위급할 때의 선택을 사람이 <b>미리 프로그램으로 정해야</b> 해요. 누가 정하고 <b>누가 책임질지</b> 다음 화면에서 생각해요.' }
           ]
         }
       ]

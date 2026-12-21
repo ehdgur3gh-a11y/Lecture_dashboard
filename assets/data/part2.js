@@ -14,18 +14,18 @@ window.LESSONS.push(
   ],
   slides: [
     {
-      kicker: 'VIDEO', title: '영상으로 만나는 인공 신경망', min: 8, minText: '약 8분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 만나는 신경망의 출발점', min: 4, minText: '약 4분 (영상)',
       html:
-        '<p class="lead">오늘 배울 내용을 그림으로 먼저 만나요. 처음 듣는 말이 나와도 괜찮아요. 아래 <b>2가지</b>만 찾아보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: Schole Play · 7분 50초</p>',
+        '<p class="lead">뇌는 <b>배울 때 무엇이 달라질까요?</b> 인공 신경망은 바로 여기에서 아이디어를 얻었어요.</p>' +
+        '<p class="muted small" style="margin:0">출처: EBS 「과학다큐 비욘드」 인공지능 1부 · 9:01~12:43 구간</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/DvUfTVdnSRc', title: '인공 신경망 쉽게 이해하기', file: 'part2.js' },
+        { type: 'video', url: 'https://youtu.be/AfYsM48bQMM', start: 541, end: 763, title: '과학다큐 비욘드 인공지능 1부: 뇌와 인공 신경망', file: 'part2.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🏭', front: '신경망의 3단계 조립 라인은 무엇인가요?', back: '<b>입력층</b>(데이터가 들어옴) → <b>은닉층</b>(특징을 찾음) → <b>출력층</b>(결론을 냄). 은닉층을 여러 겹 쌓은 것이 <b>딥러닝</b>이에요.' },
-            { icon: '👂', front: '영상은 ‘가중치’를 무엇에 비유했나요?', back: '여러 친구 중 <b>어떤 친구의 말을 더 귀담아듣는지</b>에 비유했어요. 중요한 정보일수록 가중치가 커요.' }
+            { icon: '🌃', front: '도시의 불빛과 도로는 뇌의 무엇에 해당하나요?', back: '불빛 하나는 <b>뉴런(신경 세포)</b>, 불빛을 잇는 도로는 <b>시냅스(연결)</b>예요.' },
+            { icon: '🐭', front: '장애물 훈련을 한 쥐의 뇌는 어떻게 달라졌나요?', back: '어떤 연결은 <b>강해지고</b> 어떤 연결은 <b>약해졌어요</b>. 인공 신경망도 연결의 세기인 <b>가중치</b>를 바꾸며 배워요.' }
           ]
         }
       ]
@@ -239,16 +239,16 @@ window.LESSONS.push(
     {
       kicker: 'VIDEO', title: '영상으로 만나는 AI의 학습', min: 4, minText: '약 4분 (영상)',
       html:
-        '<p class="lead">AI가 틀린 답에서 어떻게 배우는지 봐요. 직접 계산하기 전에 <b>큰 그림</b>만 잡으면 돼요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 앎앎상점 · 2분 27초<br>영상의 ‘다이얼’은 지난 시간에 배운 <b>가중치</b>예요.</p>',
+        '<p class="lead">챗GPT 같은 AI도 처음에는 엉터리로 답해요. <b>무엇을 고치며</b> 나아지는지 찾아보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 3Blue1Brown 한국어 · 처음~3:20 구간<br>‘역전파’는 오늘 뒤에서 배워요. 지금은 이름만 들어 두세요.</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/Bh6VfeZpiO4', title: 'AI는 어떻게 배울까? 오차를 줄이는 학습의 원리', file: 'part2.js' },
+        { type: 'video', url: 'https://youtu.be/HnvitMTkXro', end: 200, title: 'LLM 설명 (요약버전)', file: 'part2.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '⛰️', front: '안개 낀 산을 내려가는 이야기는 무엇을 뜻하나요?', back: '산의 높이가 <b>오차</b>예요. 오차가 작아지는 쪽으로 조금씩 내려가는 방법이 <b>경사 하강법</b>이에요.' },
-            { icon: '👣', front: '한 걸음이 너무 크거나 작으면 어떻게 되나요?', back: '너무 크면 골짜기를 <b>넘어가고</b>, 너무 작으면 <b>오래 걸려요</b>. 걸음 크기를 정하는 값이 <b>학습률</b>이에요.' }
+            { icon: '🎛️', front: '영상 속 ‘다이얼’은 무엇인가요?', back: 'AI 안에 있는 숫자인 <b>가중치(파라미터)</b>예요. 이 값이 바뀌면 AI의 답도 바뀌어요.' },
+            { icon: '🎯', front: 'AI는 어떻게 점점 더 잘 맞히게 되나요?', back: '예측을 정답과 비교하고, <b>정답에 가까워지도록 다이얼을 조금씩</b> 돌려요. 이 일을 수없이 반복해요.' }
           ]
         }
       ]
@@ -445,15 +445,15 @@ window.LESSONS.push(
       kicker: 'VIDEO', title: '영상으로 만나는 과적합', min: 6, minText: '약 6분 (영상)',
       html:
         '<p class="lead">연습 문제는 다 맞히는데 새 문제는 틀리는 AI가 있어요. <b>왜 그런지</b> 찾아보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 재밌게배우는코딩 · 5분 20초<br>‘드롭아웃’ 같은 말과 지난 편 이야기는 몰라도 괜찮아요.</p>',
+        '<p class="muted small" style="margin:0">출처: 친절한 AI · 1:10~6:44 구간<br>오버피팅 = <b>과적합</b>, 언더피팅 = <b>과소적합</b>이에요.</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/-zY4PLlP1r4', title: '학습은 만점인데 실전에서는 틀리는 AI', file: 'part2.js' },
+        { type: 'video', url: 'https://youtu.be/-sRfrCR07H8', start: 70, end: 404, title: '오버피팅, 언더피팅 무엇일까요?', file: 'part2.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🐺', front: '늑대와 허스키를 구분하던 AI는 사실 무엇을 배웠나요?', back: '동물이 아니라 <b>배경의 눈</b>을 배웠어요. 눈이 있으면 늑대, 없으면 허스키라고 답했어요.' },
-            { icon: '📈', front: 'AI가 외우기 시작했다는 신호는?', back: '공부용 손실은 계속 줄어드는데 <b>모의고사 손실은 다시 올라갈 때</b>예요. 그때 학습을 멈춰요.' }
+            { icon: '📚', front: '교과서 문제만 달달 외운 학생은 무엇을 뜻하나요?', back: '<b>과적합</b>이에요. 배운 데이터는 다 맞히지만 <b>처음 보는 문제</b>는 틀려요.' },
+            { icon: '📈', front: '점을 전부 지나는 구불구불한 선이 왜 좋지 않나요?', back: '배운 점에는 딱 맞지만 <b>새로운 점</b>에는 잘 맞지 않아요. 조금 빗나가도 매끄러운 선이 실전에 더 강해요.' }
           ]
         }
       ]
@@ -858,18 +858,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 에이전트가 일하는 순서', min: 4, minText: '약 4분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 에이전트가 일하는 방법', min: 6, minText: '약 6분 (영상)',
       html:
-        '<p class="lead">“토요일 나들이 계획을 세워 줘”라는 부탁을 에이전트가 <b>어떤 순서로</b> 해내는지 봐요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 앎앎상점 · 2분 25초</p>',
+        '<p class="lead">AI가 <b>세 단계</b>로 발전했다고 해요. 단계마다 무엇이 다른지 적어 보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 홍아린 AI · 처음~5:12 구간<br>‘생산성 10~100배’는 만든 사람의 전망이에요. 사실과 구분해 들어요.</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/80mDbPbCOeo', title: '비가 오면 나들이 계획도 바꾼다? AI 에이전트의 원리', file: 'part2.js' },
+        { type: 'video', url: 'https://youtu.be/MkScRelUMhQ', end: 312, title: 'AI 에이전트 핵심 총정리', file: 'part2.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🌧️', front: '비 예보를 본 에이전트는 무엇을 바꿨나요?', back: '공원 소풍 대신 <b>실내 과학관</b>을 후보로 골랐어요. 결과를 보고 <b>다음 행동을 다시 정한</b> 거예요.' },
-            { icon: '✋', front: '꼭 사람에게 확인받아야 할 일은?', back: '결제, 예약, 메시지 전송처럼 <b>되돌리기 어려운 일</b>이에요.' }
+            { icon: '🪜', front: '세 단계는 무엇이 다른가요?', back: '<b>답변형 AI</b>는 물으면 답하고, <b>워크플로우</b>는 정해 준 순서대로 움직이고, <b>에이전트</b>는 목표를 받아 스스로 판단해요.' },
+            { icon: '🔁', front: '에이전트가 반복하는 세 가지는?', back: '<b>추론 → 행동 → 개선</b>이에요. 결과가 별로면 방법을 바꿔 다시 해요. 단, 결제나 전송처럼 <b>되돌리기 어려운 일은 사람이 확인</b>해야 해요.' }
           ]
         }
       ]

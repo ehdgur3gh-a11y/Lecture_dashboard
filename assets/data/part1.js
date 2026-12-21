@@ -281,18 +281,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 AI의 역사', min: 7, minText: '약 7분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 AI의 역사', min: 5, minText: '약 5분 (영상)',
       html:
-        '<p class="lead">AI가 어떻게 여기까지 왔는지 영상으로 먼저 훑어봐요. 보면서 아래 <b>2가지</b>를 메모하세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: VOA 한국어 · 6분 14초</p>',
+        '<p class="lead">사람들은 왜 ‘배우는 기계’를 만들게 됐을까요? 1960년대 로봇부터 알파고까지 훑어봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: EBS 「과학다큐 비욘드」 인공지능 1부 · 4:12~8:57 구간</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/iEdogPb7mBE', title: '인공지능, AI의 역사', file: 'part1.js' },
+        { type: 'video', url: 'https://youtu.be/AfYsM48bQMM', start: 252, end: 537, title: '과학다큐 비욘드 인공지능 1부: 지능 만들기', file: 'part1.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '📅', front: '‘인공지능’이라는 말은 언제, 어디에서 만들어졌나요?', back: '<b>1956년 미국 다트머스 대학</b>에 모인 수학자와 컴퓨터 과학자들이 만들었어요.' },
-            { icon: '🧠', front: '신경망 연구는 무엇에서 아이디어를 얻었나요?', back: '<b>사람의 뇌</b>예요. 규칙을 하나하나 넣어 주는 대신, 뉴런 사이의 <b>연결 강도를 바꾸며</b> 배우는 방식이에요.' }
+            { icon: '🤖', front: '1960년대 로봇 ‘셰이키’가 나온 뒤, 사람들의 기대는 이루어졌나요?', back: '아니에요. 곧 사람처럼 생각하는 로봇이 나올 줄 알았지만 <b>오랫동안 큰 진전이 없었어요</b>. 그래서 새로운 방법을 찾기 시작했어요.' },
+            { icon: '🌳', front: '머신러닝은 기계에게 나무를 어떻게 가르치나요?', back: '규칙을 알려 주는 대신 <b>나무를 아주 많이 보여 줘요</b>. 영상에 나온 알파고도 이렇게 데이터로 배운 머신러닝이에요.' }
           ]
         }
       ]
@@ -411,18 +411,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 만나는 생성형 AI', min: 7, minText: '약 7분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 만나는 생성형 AI', min: 6, minText: '약 6분 (영상)',
       html:
-        '<p class="lead">지금까지 배운 말을 한 번에 정리하고, <b>생성형 AI</b>가 무엇이 다른지 찾아봐요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 다같이AI · 6분 22초</p>',
+        '<p class="lead">AI는 <b>세상에 없던 그림</b>을 어떻게 만들까요? 고르는 AI와 만드는 AI의 차이를 찾아봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 안될과학 · 0:37~6:02 구간<br>‘특징 공간’ 같은 어려운 말은 넘어가도 괜찮아요.</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/ne8l_a4qQ_w', title: 'AI·머신러닝·딥러닝·생성형 AI, 도대체 뭐가 다를까?', file: 'part1.js' },
+        { type: 'video', url: 'https://youtu.be/Rcg0L88rHq0', start: 37, end: 362, title: '생성형 AI가 창작을 하는 원리', file: 'part1.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🐱', front: '사진 속 고양이를 맞히는 AI와 생성형 AI는 무엇이 다른가요?', back: '앞의 AI는 “고양이입니다”라고 <b>답을 골라요</b>. 생성형 AI는 “우주복 입은 고양이”처럼 <b>없던 것을 새로 만들어요</b>.' },
-            { icon: '🪆', front: '인형 속 인형(마트료시카)은 무엇을 설명하나요?', back: '가장 큰 인형이 <b>AI</b>, 그 안에 <b>머신러닝 → 딥러닝 → 생성형 AI</b> 순서로 들어 있어요. (요즘 생성형 AI는 대부분 딥러닝으로 만들어서 이렇게 그려요)' }
+            { icon: '🎨', front: 'AI가 그림을 ‘생성’한다는 것은 무슨 뜻인가요?', back: '많이 본 그림들 <b>사이의 새로운 지점</b>을 골라 그림으로 만드는 거예요. 그래서 배운 그림과 닮았지만 <b>세상에 없던 그림</b>이 나와요.' },
+            { icon: '👮', front: '위조범과 경찰은 각각 무슨 일을 하나요?', back: '위조범은 가짜를 <b>만들고(생성)</b>, 경찰은 진짜인지 <b>가려내요(판별)</b>. 서로 겨루면서 둘 다 실력이 늘어요.' }
           ]
         }
       ]
@@ -587,18 +587,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 데이터 편향', min: 5, minText: '약 5분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 데이터 편향', min: 4, minText: '약 4분 (영상)',
       html:
-        '<p class="lead">치우친 데이터로 배운 AI에게 실제로 어떤 일이 있었는지 봐요. 보면서 아래 <b>2가지</b>를 메모하세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: KBS (2025.11.4) · 3분 45초</p>',
+        '<p class="lead">번역 AI가 의사는 ‘그(he)’로, 간호사는 ‘그녀(she)’로 옮겼대요. <b>왜 그랬을까요?</b></p>' +
+        '<p class="muted small" style="margin:0">출처: tvN 「책 읽어드립니다」(2020) · 약 3분</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/NxIEHHR-0zg', title: 'AI는 편견에서 자유로울 수 있을까?', file: 'part1.js' },
+        { type: 'video', url: 'https://youtu.be/i-ybvGDJ-Ng', end: 187, title: '의사는 남자, 간호사는 여자? 인공지능의 편견', file: 'part1.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '📋', front: '아마존이 AI 채용 시스템을 없앤 이유는?', back: '과거 채용 데이터로 배운 AI가 <b>주로 남성을 추천</b>하고 여성 지원자에게 불리한 판단을 했기 때문이에요.' },
-            { icon: '🛠️', front: '편향을 줄이려고 기업은 무엇을 했나요?', back: '<b>데이터를 다시 정비</b>했어요. 다양한 인종과 표정을 고르게 학습시키자 정확도도 올라갔어요. 다음 화면에서 배울 <b>대표성</b>이에요.' }
+            { icon: '🩺', front: '번역 AI는 왜 의사를 남자로, 간호사를 여자로 옮겼나요?', back: 'AI가 배운 <b>글 속에 그런 문장이 많았기</b> 때문이에요. 사람이 만든 <b>데이터에 담긴 편견</b>을 그대로 배운 거예요.' },
+            { icon: '🔁', front: '편견이 점점 더 커질 수 있는 이유는?', back: '사람들이 AI의 답을 믿고, 그 결과가 다시 <b>새 데이터</b>가 되어 AI가 또 배우기 때문이에요.' }
           ]
         }
       ]
@@ -616,7 +616,7 @@ window.LESSONS.push(
         type: 'reveal', cols: 1, hint: '눌러서 무엇이 문제였는지 확인 👆',
         items: [
           { icon: '🐺', front: '늑대와 허스키를 구분하는 분류기', back: '늑대 사진이 모두 눈 배경이었더니, 모델이 동물이 아니라 <b>배경의 눈</b>을 보고 판정했어요. → 우연히 함께 나타난 것을 단서로 삼는 <b>지름길 학습</b>' },
-          { icon: '💼', front: '이력서를 평가하는 채용 AI', back: '영상에 나온 아마존의 시험용 채용 AI가 남성 위주였던 과거 합격 기록으로 학습해 여성 지원자에게 불리하게 평가했고, 결국 폐기됐어요. → 과거의 치우친 결정이 정답에 담긴 <b>역사적 편향</b>' },
+          { icon: '💼', front: '이력서를 평가하는 채용 AI', back: '아마존의 시험용 채용 AI가 남성 위주였던 과거 합격 기록으로 학습해 여성 지원자에게 불리하게 평가했고, 결국 폐기됐어요. → 과거의 치우친 결정이 정답에 담긴 <b>역사적 편향</b>' },
           { icon: '🌙', front: '맑은 낮 사진만 학습한 병해 진단 앱', back: '흐린 날·저녁 사진에서 오진이 늘어요. → 학습 환경과 사용 환경이 다른 문제. 실제 사용 조건을 데이터에 담아야 해요.' }
         ]
       }

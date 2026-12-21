@@ -806,13 +806,13 @@
     if (!id && w.url) { var m = String(w.url).match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); if (m) id = m[1]; }
     var v = el('div', 'video-box');
     if (id) {
-      v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?enablejsapi=1' + (w.start ? '&start=' + w.start : '') + '" title="' + (w.title || '수업 영상') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?enablejsapi=1' + (w.start ? '&start=' + w.start : '') + (w.end ? '&end=' + w.end : '') + '" title="' + (w.title || '수업 영상') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     } else {
       v.innerHTML = '<div class="video-ph"><span class="ic">🎬</span><b>' + (w.title || '수업 영상') + '</b><span class="small">영상 링크를 넣으면 여기에서 바로 재생됩니다.<br><code>assets/data/' + (w.file || 'partX.js') + '</code> 의 <code>video.url</code> 에 유튜브 주소를 입력하세요.</span></div>';
     }
     box.appendChild(v);
     if (id) {
-      var a = el('div', 'btn-row', '<a class="btn ghost sm" href="https://youtu.be/' + id + '" target="_blank" rel="noopener" data-tap="영상 보기 (안 나오면 이 버튼)">↗ 유튜브에서 크게 보기</a>');
+      var a = el('div', 'btn-row', '<a class="btn ghost sm" href="https://youtu.be/' + id + (w.start ? '?t=' + w.start : '') + '" target="_blank" rel="noopener" data-tap="영상 보기 (안 나오면 이 버튼)">↗ 유튜브에서 크게 보기</a>');
       box.appendChild(a);
     }
     return box;

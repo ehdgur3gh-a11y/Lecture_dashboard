@@ -89,6 +89,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 보는 평균의 함정', min: 5, minText: '약 5분 (영상)',
+      html:
+        '<p class="lead">소득만큼 키가 커지는 사람들이 1시간 동안 행진해요. <b>평균 키인 사람</b>은 언제쯤 지나갈까요?</p>' +
+        '<p class="muted small" style="margin:0">출처: EBS 클립뱅크 · 4분 40초<br>화면의 글자를 읽으며 보세요.</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/Pp_Pd6GZLOE', title: '평균의 함정', file: 'part3.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🚶', front: '평균 키인 사람은 언제쯤 지나갔나요?', back: '절반인 30분이 아니라 <b>48분쯤</b>이에요. 마지막에 나온 <b>거인 몇 명</b>이 평균을 크게 끌어올렸기 때문이에요.' },
+            { icon: '⚖️', front: '평균만 보면 안 되는 이유는?', back: '대부분이 평균보다 작을 수도 있어요. 한가운데 값인 <b>중앙값</b>을 함께 봐야 해요. 다음 화면에서 직접 비교해요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'WORKED EXAMPLE', title: '대표값과 흩어짐: 평균·중앙값', min: 6,
       html:
         '<p class="lead"><b>평균</b>은 모두 더해 개수로 나눈 값, <b>중앙값</b>은 크기순으로 줄 세웠을 때 가운데 값이에요. 튀는 값 하나에 평균은 크게 흔들리지만 중앙값은 거의 그대로예요.</p>' +
@@ -127,23 +144,6 @@ window.LESSONS.push(
           { label: '🤖 AI의 해석', type: 'ai', rows: [3, 4, 5], text: '🤖 “수확량은 기온 <b>25℃ 부근(6월)</b>에서 가장 많고, <b>28℃ 이상(7·8월)</b>에서는 줄었습니다. 더위 피해일 수 있으니 여름철 차광·환기를 검토하세요. 단, 8개월치 기록뿐이고 일조 같은 다른 요인도 있어 <b>원인이라고 단정할 수는 없습니다.</b>”' }
         ]
       }
-    },
-    {
-      kicker: 'VIDEO', title: '영상으로 보는 상관관계와 인과관계', min: 5, minText: '약 5분 (영상)',
-      html:
-        '<p class="lead">아이스크림이 많이 팔린 달에 상어 사고도 많았대요. <b>아이스크림 때문일까요?</b></p>' +
-        '<p class="muted small" style="margin:0">출처: Sprouts 한국 · 4분 28초<br>뒷부분의 연구 방법 이름(무작위 대조 시험 등)은 외우지 않아도 돼요.</p>',
-      layout: 'split-r',
-      widget: [
-        { type: 'video', url: 'https://youtu.be/FqQbMUEFlFs', title: '상관관계와 인과관계를 구별해야 합니다', file: 'part3.js' },
-        {
-          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
-          items: [
-            { icon: '🍦', front: '함께 늘어나면 하나가 다른 하나의 원인인가요?', back: '아니에요. 예를 들어 <b>더운 날씨</b>가 아이스크림도, 바다에 가는 사람도 늘렸을 수 있어요.' },
-            { icon: '🔍', front: '원인인지 따져 볼 때 묻는 3가지는?', back: '① <b>먼저</b> 일어났나? ② 둘 다 일으킨 <b>다른 이유</b>는 없나? ③ <b>그럴듯한 과정</b>이 있나?' }
-          ]
-        }
-      ]
     },
     {
       kicker: 'CORRELATION', title: '상관계수 r: 함께 움직이는 정도', min: 5, layout: 'split-r',
@@ -258,18 +258,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 그래프의 함정', min: 4, minText: '약 4분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 그래프의 힘', min: 5, minText: '약 5분 (영상)',
       html:
-        '<p class="lead">숫자는 맞는데 그림이 사람을 속일 수 있어요. 광고 속 그래프에서 <b>무엇이 이상한지</b> 찾아보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 수학이 보여 · 3분 1초</p>',
+        '<p class="lead">나이팅게일은 800쪽이 넘는 보고서를 <b>그래프</b>로 바꿔 사람들을 설득했어요. 무엇이 보였을까요?</p>' +
+        '<p class="muted small" style="margin:0">출처: EBS 「즐거운 수학 EBS MATH」 · 5분 1초</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/erddgnm-i1E', title: '뉴스 그래프는 이렇게 당신을 속입니다', file: 'part3.js' },
+        { type: 'video', url: 'https://youtu.be/drhH5Wl419Q', title: '즐거운 수학 EBS MATH: 통계로 세상을 치료하다', file: 'part3.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🍪', front: '과자 광고의 막대가 세 배나 높아 보인 이유는?', back: '세로축이 0이 아니라 <b>46에서 시작</b>했어요. 실제로는 52명과 48명, <b>4명 차이</b>예요.' },
-            { icon: '📈', front: '세로축을 자르면 언제나 거짓말인가요?', back: '아니에요. <b>꺾은선그래프</b>는 오르내림을 보는 그래프라서, <b>잘랐다고 표시하면</b> 괜찮아요. 막대그래프는 0에서 시작해야 해요.' }
+            { icon: '🏥', front: '나이팅게일의 그래프에서 가장 크게 보인 것은?', back: '전투에서 다친 것보다 <b>병원에서 전염병으로 숨진</b> 군인이 훨씬 많다는 점이에요. 그래서 위생을 바꾸자는 말이 힘을 얻었어요.' },
+            { icon: '📊', front: '그래프로 보여 주면 무엇이 좋은가요?', back: '복잡한 기록도 <b>한눈에</b> 보여서 설득하는 힘이 커요. 그만큼 <b>잘못 그리면 속이기도 쉬워요</b>. 다음 화면에서 확인해요.' }
           ]
         }
       ]
@@ -412,16 +412,16 @@ window.LESSONS.push(
     {
       kicker: 'VIDEO', title: '영상으로 보는 이미지 인식', min: 4, minText: '약 4분 (영상)',
       html:
-        '<p class="lead">숫자로 바뀐 사진에서 AI가 어떻게 고양이를 찾는지 봐요. 영상의 <b>필터</b>가 다음 화면에서 배울 <b>커널</b>이에요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 앎앎상점 · 2분 33초</p>',
+        '<p class="lead">사람은 고양이를 한눈에 알아봐요. AI는 <b>무엇부터</b> 찾을까요?</p>' +
+        '<p class="muted small" style="margin:0">출처: EBS 「과학다큐 비욘드」 인공지능 1부 · 4:48~8:26 구간</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/l1wCNeM81WM', title: 'AI는 사진 속 고양이를 어떻게 알아볼까?', file: 'part3.js' },
+        { type: 'video', url: 'https://youtu.be/BxjI2Lo8d1c', start: 288, end: 506, title: '과학다큐 비욘드 인공지능 1부: 기계는 어떻게 고양이를 인식할까', file: 'part3.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🔎', front: '‘작은 돋보기(필터)’는 무엇을 찾나요?', back: '필터마다 찾는 <b>특징</b>이 달라요. 세로선, 가로선, 모서리처럼요. 층이 깊어지면 눈이나 귀 같은 모양을 찾아요.' },
-            { icon: '🎓', front: '필터가 무엇을 찾을지는 누가 정하나요?', back: '사람이 정해 주지 않아요. 수많은 사진으로 예측하고 틀린 만큼 고치면서 <b>학습으로</b> 정해져요.' }
+            { icon: '🐾', front: 'AI는 고양이를 어떻게 배우나요?', back: '사람이 규칙을 적어 주지 않아요. <b>수많은 고양이 사진</b>에서 공통된 <b>특징</b>을 스스로 찾아내요.' },
+            { icon: '🧩', front: '처음 보는 사진은 어떻게 알아보나요?', back: '<b>작은 특징</b>부터 찾고, 그것을 코 같은 <b>모양으로 합쳐</b> 가요. 맞는 특징이 많을수록 “고양이”라고 판단해요.' }
           ]
         }
       ]
@@ -570,18 +570,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 그림 AI의 원리', min: 7, minText: '약 7분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 그림 AI의 원리', min: 3, minText: '약 3분 (영상)',
       html:
-        '<p class="lead">그림 AI의 원리를 보고, 실험 5가지에서 AI가 <b>잘하는 일과 못하는 일</b>을 나눠 적어 보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: AI 콘텐츠 랩 · 6분 19초</p>',
+        '<p class="lead">그림 AI에게 같은 말을 해도 <b>매번 다른 그림</b>이 나와요. 그 이유를 찾아보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: EBS 다큐프라임 · 13:21~15:36 구간</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/X0O1EExMazg', title: 'AI 그림은 어떻게 그려질까? 원리 + 실험 5가지', file: 'part3.js' },
+        { type: 'video', url: 'https://youtu.be/AXDAeP9f680', start: 801, end: 936, title: 'EBS 다큐프라임: AI는 뽑기다', file: 'part3.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '📺', front: 'AI는 그림을 어디에서 시작해 그리나요?', back: '지지직거리는 화면 같은 <b>노이즈</b>에서 시작해, 프롬프트에 맞게 조금씩 걷어내요. 인터넷 그림을 찾아 붙이는 것이 아니에요.' },
-            { icon: '🍎', front: '사과 7개와 지하철 노선도 실험은 어떻게 됐나요?', back: '사과는 <b>8개</b>가 나왔고, 노선도에는 <b>없는 역</b>이 생겼어요. 분위기는 잘 그리지만 <b>개수와 사실</b>에는 약해요.' }
+            { icon: '🎨', front: '사람과 AI는 그림을 그리는 순서가 어떻게 다른가요?', back: '사람은 흰 종이에 스케치부터 해요. AI는 <b>지지직거리는 노이즈</b>에서 시작해 <b>노이즈를 조금씩 지우며</b> 완성해요.' },
+            { icon: '🎰', front: '왜 AI 그림을 ‘뽑기’라고 하나요?', back: '똑같은 프롬프트를 넣어도 <b>조금씩 다른 결과</b>가 나오기 때문이에요. 마음에 드는 그림은 <b>바로 저장</b>해 두세요.' }
           ]
         }
       ]
@@ -778,18 +778,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 축사 CCTV AI', min: 4, minText: '약 4분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 축사 CCTV AI', min: 3, minText: '약 3분 (영상)',
       html:
-        '<p class="lead">영상 인식 AI가 실제 농가에서 쓰이는 모습이에요. 다음 화면에서 이 시스템의 <b>속</b>을 들여다봐요.</p>' +
-        '<p class="muted small" style="margin:0">출처: B tv 뉴스 (2026.10.8) · 3분 26초</p>',
+        '<p class="lead">영상 인식 AI가 실제 농가에서 쓰이는 모습이에요. 다음 화면에서 이런 시스템의 <b>속</b>을 들여다봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: TJB 뉴스 (2026.2) · 약 2분 20초</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/jh9gFQBTAEs', title: 'CCTV가 소를 살핀다…축사에도 들어온 AI', file: 'part3.js' },
+        { type: 'video', url: 'https://youtu.be/CRDlGRsn4F4', end: 140, title: '“소 뒤집히면 알람”…축사 지키는 AI 파수꾼', file: 'part3.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🐄', front: 'AI가 CCTV로 찾아내는 상황은 무엇인가요?', back: '지금 쓰이는 기능은 <b>발정 징후</b> 찾기예요. 밤에 놓치기 쉬운 <b>분만, 쓰러짐</b>을 알려 주는 기능은 더 다듬는 중이에요.' },
-            { icon: '📊', front: '‘정확도 95% 이상’은 누가 잰 값인가요?', back: '<b>개발 업체가 스스로 평가한</b> 값이에요. 다른 농가에서도 그런지는 따로 확인해야 해요.' }
+            { icon: '🐄', front: 'AI 카메라는 어떤 상황을 알려 주나요?', back: '소가 <b>뒤집혀 못 일어나는 상황</b>, <b>발정·출산 징후</b>, <b>체온 변화</b>예요. 이상하면 농장주의 휴대폰으로 알려요.' },
+            { icon: '📊', front: '‘97% 이상 탐지’라는 숫자만 보고 믿어도 될까요?', back: '<b>시범 운영에서 나온 값</b>이에요. 다른 농장에서도 그런지, <b>헛알림</b>은 얼마나 되는지도 확인해야 해요.' }
           ]
         }
       ]
@@ -905,16 +905,16 @@ window.LESSONS.push(
     {
       kicker: 'VIDEO', title: '영상으로 보는 영상 생성 AI', min: 4, minText: '약 4분 (영상)',
       html:
-        '<p class="lead">진짜로 찍은 것 같은 이 장면들은 <b>무엇을 넣어</b> 만들었을까요?</p>' +
-        '<p class="muted small" style="margin:0">출처: SBS (2024.2, 당시 소식) · 2분 40초<br>2024년 소식이에요. 지금은 도구가 더 발전해서 진짜와 구별하기가 더 어려워요.</p>',
+        '<p class="lead">글을 쓰면 그림이 되고, 그림이 영상이 돼요. <b>어떤 순서</b>로 만드는지 보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: EBS 다큐프라임 · 8:47~12:06 구간</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/hsXK97bSCX0', title: '전문가도 감탄한 영상…“사실 다 가짜”', file: 'part3.js' },
+        { type: 'video', url: 'https://youtu.be/AXDAeP9f680', start: 527, end: 726, title: 'EBS 다큐프라임: 글이 그림이 되고, 그림이 영상이 된다', file: 'part3.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '✍️', front: 'AI에게 무엇을 넣어 만든 영상인가요?', back: '장면을 설명한 <b>글(프롬프트)</b>이에요. 다음 화면에서 이 글을 직접 써 봐요.' },
-            { icon: '🚆', front: '기차 창문 장면이 놀라운 이유는?', back: '창밖이 어두워지자 <b>승객 모습이 유리창에 비쳤어요</b>. 실제 세상의 모습을 그럴듯하게 흉내 냈어요.' }
+            { icon: '🏝️', front: '산토리니 영상은 어떤 순서로 만들었나요?', back: '① 글로 <b>그림</b>을 만들고 ② 마음에 드는 그림을 고른 뒤 ③ “구름이 흐른다”처럼 <b>움직임을 글로 써서</b> 영상으로 바꿨어요.' },
+            { icon: '🎭', front: '딥페이크와 생성형 AI는 무엇이 다른가요?', back: '영상에서는 딥페이크를 <b>얼굴만 바꾸는 것</b>, 생성형 AI를 <b>배경과 분위기까지 새로 만드는 것</b>으로 구분해요.' }
           ]
         }
       ]
@@ -1084,18 +1084,18 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 만나는 MCP', min: 5, minText: '약 5분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 만나는 MCP', min: 6, minText: '약 6분 (영상)',
       html:
-        '<p class="lead">AI에게 <b>카카오톡</b>을 연결해 메시지를 보내는 모습을 봐요. 다음 시간 실습과 같은 내용이에요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 한입AI사전 · 4분 12초<br>영상 뒷부분의 ‘스킬’, ‘플러그인’은 몰라도 괜찮아요.</p>',
+        '<p class="lead">AI에게 일을 맡기려면 <b>다른 프로그램과 연결</b>해야 해요. MCP가 왜 생겼는지 봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 소소한 AI 입문노트 · 0:54~6:11 구간<br><b>API</b> = 프로그램끼리 정보를 주고받는 창구. 회사들의 대화는 재미로 꾸민 장면이에요.</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/_UxNU8RWJPY', title: 'MCP란? MCP 서버 뜻과 원리', file: 'part3.js' },
+        { type: 'video', url: 'https://youtu.be/eT31Ow_ROYk', start: 54, end: 371, title: 'MCP vs API, 뭐가 다른데?', file: 'part3.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '📱', front: 'AI 에이전트와 MCP 서버를 무엇에 비유했나요?', back: 'AI 에이전트는 <b>폰을 쓰는 사람</b>, MCP 서버는 <b>그 폰에 까는 앱</b>이에요. 앱을 깔아야 카톡을 보낼 수 있어요.' },
-            { icon: '🔐', front: '연결하기 전에 꼭 확인할 것은?', back: '<b>무엇을 허락하는지</b>예요. 허락한 범위 안에서 AI가 내 정보를 읽거나 메시지를 보낼 수 있어요.' }
+            { icon: '🔌', front: '영상은 MCP를 무엇에 비유했나요?', back: '나라마다 다른 콘센트에 끼우는 <b>돼지코(변환 플러그)</b>예요. 프로그램마다 연결 방식이 달라도 AI가 <b>한 가지 모양</b>으로 쓰게 해 줘요.' },
+            { icon: '🤔', front: 'MCP가 있으면 API는 필요 없어지나요?', back: '아니에요. MCP는 API를 <b>AI가 쓰기 쉽게 사용 설명서와 함께 포장한 것</b>이에요. API는 그 안에서 계속 일해요.' }
           ]
         }
       ]
@@ -1261,16 +1261,16 @@ window.LESSONS.push(
     {
       kicker: 'VIDEO', title: '영상으로 먼저 보는 카카오톡 연결', min: 5, minText: '약 5분 (영상)',
       html:
-        '<p class="lead">곧 직접 해 볼 실습이에요. 따라 하지 말고 먼저 <b>전체 순서</b>만 봐요.</p>' +
-        '<p class="muted small" style="margin:0">출처: AI 당당 · 3분 46초<br>메뉴 이름과 위치는 지금과 다를 수 있어요.</p>',
+        '<p class="lead">AI가 내 카카오톡으로 메시지를 보내요. <b>무엇을 연결하는지</b> 눈여겨보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 오늘부터 AI · 처음~4:25 구간<br>오늘은 <b>카카오톡 연결</b>만 따라 해요. 메일·일정 연결은 구경만 해도 돼요.</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/2JO5lImMZaU', title: '3분 만에 끝내는 Claude MCP 연결법', file: 'part3.js' },
+        { type: 'video', url: 'https://youtu.be/fr6uVvs3dSg', end: 265, title: '클로드와 카톡을 연결하면 생기는 일', file: 'part3.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '3️⃣', front: '연결은 어떤 순서로 하나요?', back: '① PlayMCP <b>도구함에 담기</b> → ② 클로드에 <b>연결</b> → ③ 카카오 <b>로그인·동의</b>' },
-            { icon: '💌', front: '친구에게도 메시지가 가나요?', back: '아니에요. ‘나에게 보내기’라서 <b>나와의 채팅방</b>으로만 와요.' }
+            { icon: '🔗', front: '카카오톡은 어떻게 연결했나요?', back: '클로드 <b>설정 → 커넥터</b>에서 PlayMCP를 추가하고, <b>카카오 로그인</b> 뒤 <b>나와의 채팅방</b> 도구를 담았어요. 순서는 다음 화면을 따라 하면 돼요.' },
+            { icon: '🔐', front: '영상 속 AI 비서는 무엇을 읽고, 어디로 보내나요?', back: '<b>메일과 일정</b>을 읽고 요약해 <b>나와의 채팅방</b>으로 보내요. 내 정보를 읽게 하는 일이니 <b>꼭 필요한 것만</b> 연결해요.' }
           ]
         }
       ]
