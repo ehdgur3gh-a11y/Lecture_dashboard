@@ -1074,23 +1074,6 @@ window.LESSONS.push(
   ],
   slides: [
     {
-      kicker: 'VIDEO', title: '떨지 않고 발표하는 법', min: 3, minText: '약 3분 (영상)',
-      html:
-        '<p class="lead">발표 전에 누구나 떨려요. 오늘 바로 써 볼 방법을 <b>하나만</b> 골라 보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 성장가이드, 조은언니 · 2분 48초</p>',
-      layout: 'split-r',
-      widget: [
-        { type: 'video', url: 'https://youtu.be/PWNUXH4afh4', title: '떨지 않고 발표하는 법', file: 'part4.js' },
-        {
-          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
-          items: [
-            { icon: '💬', front: '말투는 어떻게 하면 좋나요?', back: '어려운 말로 바꾸지 말고 <b>평소 말투</b>에 가깝게 해요. 발표는 연기가 아니라 대화예요.' },
-            { icon: '💓', front: '떨릴 때는 어떻게 생각하면 좋나요?', back: '“나 지금 <b>설레는구나</b>”라고 바꿔 생각해요. “떨지 마” 대신 “<b>평소처럼 하자</b>”라고 말해요.' }
-          ]
-        }
-      ]
-    },
-    {
       kicker: 'GUIDE', title: '발표는 이렇게 구성해요', min: 3,
       html: '<p class="lead">발표는 슬라이드 대신 <b>내 웹사이트 주소를 열어 직접 시연</b>해요. 1인당 시간은 <b>수강 인원</b>에 맞춰 정해요.</p>' +
         '<table class="simple"><tr><th>수강 인원</th><th>1부 (26회차)</th><th>2부 (27회차)</th><th>1인당</th></tr>' +
@@ -1173,7 +1156,7 @@ window.LESSONS.push(
       kicker: 'ORDER', title: '2부 발표 순서', min: 2,
       html:
         '<p class="lead">1부와 같은 방식으로 <b>내 웹사이트를 열어 시연</b>해요: <b>문제 → AI 활용 → 결과물 → 한계 → 배운 점</b> (1인당 시간도 1부와 같아요)</p>' +
-        '<div class="panel"><h3>📋 오늘의 진행</h3><ol><li>1부에서 정한 순서 확인하기 (다시 섞어도 돼요)</li><li>개인 시연 + 질의응답 + 동료 평가</li><li>상 뽑기</li><li>마무리 영상 + 한 학기 돌아보기</li></ol></div>',
+        '<div class="panel"><h3>📋 오늘의 진행</h3><ol><li>1부에서 정한 순서 확인하기 (다시 섞어도 돼요)</li><li>개인 시연 + 질의응답 + 동료 평가</li><li>상 뽑기</li><li>한 학기 돌아보기</li></ol></div>',
       widget: { type: 'picker', names: ['11번', '12번', '13번', '14번', '15번', '16번', '17번', '18번', '19번', '20번'] }
     },
     {
@@ -1189,23 +1172,6 @@ window.LESSONS.push(
         '<div class="panel"><h3>💬 피드백 한 줄 쓰기</h3><ul><li>👍 강점 하나 — 어느 항목에서, 무엇이 좋았는지</li><li>💡 개선점 하나 — 어디를, 어떻게 고치면 좋을지</li></ul><p class="small" style="margin:.4em 0 0">종이에 적어 발표자에게 전해요. 별은 다음 사람으로 넘어가면 지워져요.</p></div>' +
         '<div class="callout ok">🏆 발표가 모두 끝나면 <b>“AI 활용상”, “아이디어상”, “웹사이트상”</b>을 함께 뽑아요. 추천할 때는 이유를 한 문장으로 말해요.</div>',
       widget: { type: 'rubric', items: window.__RUBRIC_WEB }
-    },
-    {
-      kicker: 'VIDEO', title: '영상으로 마무리: AI와 함께 사는 법', min: 3, minText: '약 3분 (영상)',
-      html:
-        '<p class="lead">한 학기 동안 배운 내용이 짧게 지나가요. <b>사람이 맡아야 할 일</b>을 찾아보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 앎앎상점 · 1분 46초</p>',
-      layout: 'split-r',
-      widget: [
-        { type: 'video', url: 'https://youtu.be/MoTLTqlYSzA', title: 'AI와 함께 살아갈 우리는? 판단과 책임은 사람에게', file: 'part4.js' },
-        {
-          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
-          items: [
-            { icon: '🙋', front: '사람이 맡아야 할 일은 무엇인가요?', back: '<b>질문을 정하고</b>, 답이 맞고 공정한지 <b>판단하고</b>, 결과에 <b>책임지는</b> 일이에요.' },
-            { icon: '🚲', front: '왜 AI를 빠른 자전거에 비유했나요?', back: '빠르게 데려다주지만 <b>어디로 갈지는 타는 사람</b>이 정해요. 방향이 틀리면 더 멀리 잘못 갈 수도 있어요.' }
-          ]
-        }
-      ]
     },
     {
       kicker: 'REVIEW', title: '한 학기 돌아보기', min: 8,

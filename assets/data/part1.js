@@ -14,23 +14,6 @@ window.LESSONS.push(
   ],
   slides: [
     {
-      kicker: 'VIDEO', title: 'AI, 어떻게 써야 내 실력이 될까?', min: 4, minText: '약 4분 (영상)',
-      html:
-        '<p class="lead">한 학기 동안 AI를 많이 쓸 거예요. 그 전에 <b>어떻게 써야 내 공부가 되는지</b> 먼저 생각해 봐요.</p>' +
-        '<p class="muted small" style="margin:0">출처: KBS (2026.3.3) · 2분 45초<br>청소년을 다룬 뉴스지만 대학생에게도 도움이 돼요. 연구 하나의 결과라는 점도 기억해요.</p>',
-      layout: 'split-r',
-      widget: [
-        { type: 'video', url: 'https://youtu.be/pfU0hA9kdYA', title: 'AI를 적극 활용한 그룹과 두뇌만 쓴 그룹이 보인 큰 차이', file: 'part1.js' },
-        {
-          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
-          items: [
-            { icon: '🧠', front: '두뇌만 쓴 그룹과 ChatGPT를 쓴 그룹은 무엇이 달랐나요?', back: '썼던 문장을 다시 써 보라고 하자, 두뇌만 쓴 그룹은 <b>90% 가까이</b> 성공했고 ChatGPT를 쓴 그룹은 거의 기억하지 못했어요.' },
-            { icon: '🤝', front: '영상이 권하는 AI 사용법은?', back: '<b>먼저 스스로 답을 만들고</b>, AI로 부족한 부분을 채워요. 이 수업도 이 순서로 해요.' }
-          ]
-        }
-      ]
-    },
-    {
       kicker: 'ORIENTATION', title: '과목 소개: 목표와 4개 파트', min: 5,
       html:
         '<div class="flow">' +
