@@ -806,13 +806,13 @@
     if (!id && w.url) { var m = String(w.url).match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); if (m) id = m[1]; }
     var v = el('div', 'video-box');
     if (id) {
-      v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + (w.start ? '?start=' + w.start : '') + '" title="' + (w.title || '수업 영상') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?enablejsapi=1' + (w.start ? '&start=' + w.start : '') + '" title="' + (w.title || '수업 영상') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     } else {
       v.innerHTML = '<div class="video-ph"><span class="ic">🎬</span><b>' + (w.title || '수업 영상') + '</b><span class="small">영상 링크를 넣으면 여기에서 바로 재생됩니다.<br><code>assets/data/' + (w.file || 'partX.js') + '</code> 의 <code>video.url</code> 에 유튜브 주소를 입력하세요.</span></div>';
     }
     box.appendChild(v);
     if (id) {
-      var a = el('div', 'btn-row', '<a class="btn ghost sm" href="https://youtu.be/' + id + '" target="_blank" rel="noopener" data-tap="안 나오면 유튜브에서 열기">↗ 유튜브에서 크게 보기</a>');
+      var a = el('div', 'btn-row', '<a class="btn ghost sm" href="https://youtu.be/' + id + '" target="_blank" rel="noopener" data-tap="영상 보기 (안 나오면 이 버튼)">↗ 유튜브에서 크게 보기</a>');
       box.appendChild(a);
     }
     return box;
@@ -870,13 +870,26 @@
       var step = 50, min = Math.round((floor || 0.82) * 50);   // 2%씩 줄이기
       while (step > min && body.scrollHeight > body.clientHeight + 1) { step--; sec.style.setProperty('--fit', (step / 50).toFixed(2)); }
     }
-    function fitAll() { qsa('.slide', deck).forEach(function (s) { fitSlide(s); }); }
+    function fitAll() { qsa('.slide', deck).forEach(function (s) { fitSlide(s, 0.78); }); }
     fitAll();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
     var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitAll, 150); });
     deck.addEventListener('click', function (e) { var sec = e.target.closest('.slide'); if (sec) setTimeout(function () { fitSlide(sec, 0.78); }, 30); });
+    // 다른 슬라이드로 넘어가면 재생 중인 영상을 멈춤
+    function ytSend(f, msg) { try { f.contentWindow.postMessage(JSON.stringify(msg), '*'); } catch (e) { } }
+    function pauseVideos(except) {
+      qsa('.video-box iframe', deck).forEach(function (f) { if (!except || !except.contains(f)) ytSend(f, { event: 'command', func: 'pauseVideo', args: [] }); });
+    }
+    // 영상이 끝나면 키보드(←/→)로 바로 넘길 수 있게 초점을 되찾음
+    qsa('.video-box iframe', deck).forEach(function (f) { f.addEventListener('load', function () { ytSend(f, { event: 'listening', id: 1 }); }); });
+    window.addEventListener('message', function (e) {
+      if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || typeof e.data !== 'string') return;
+      var d; try { d = JSON.parse(e.data); } catch (err) { return; }
+      if (d && d.info && d.info.playerState === 0 && document.activeElement && document.activeElement.tagName === 'IFRAME') { document.activeElement.blur(); window.focus(); }
+    });
     function go(i) {
       cur = Math.max(0, Math.min(total - 1, i));
+      pauseVideos(wraps[cur]);
       wraps.forEach(function (w, j) { w.classList.toggle('active', j === cur); });
       pctl.querySelector('.cnt').textContent = (cur + 1) + ' / ' + total;
       if (document.body.classList.contains('present')) window.scrollTo(0, 0);
@@ -1025,6 +1038,12 @@
     sec.appendChild(body);
     // 누르는 곳 번호 + 따라 해보기 바
     var taps = qsa('[data-tap]', sec);
+    // 영상 슬라이드는 ‘영상 보기 → 볼 것 확인’ 순서로 번호를 매김
+    if (widgets.some(function (w) { return w.type === 'video'; })) {
+      body.classList.add('has-video');
+      var isV = function (t) { return /youtu/.test(t.getAttribute('href') || ''); };
+      taps = taps.filter(isV).concat(taps.filter(function (t) { return !isV(t); }));
+    }
     if (taps.length || s.activity) {
       taps.forEach(function (t, j) { t.setAttribute('data-tapn', j + 1); });
       var bar = el('div', 'activity');

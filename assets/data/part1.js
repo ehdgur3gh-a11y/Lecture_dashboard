@@ -14,6 +14,23 @@ window.LESSONS.push(
   ],
   slides: [
     {
+      kicker: 'VIDEO', title: 'AI, 어떻게 써야 내 실력이 될까?', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">한 학기 동안 AI를 많이 쓸 거예요. 그 전에 <b>어떻게 써야 내 공부가 되는지</b> 먼저 생각해 봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: KBS (2026.3.3) · 2분 45초<br>청소년을 다룬 뉴스지만 대학생에게도 도움이 돼요. 연구 하나의 결과라는 점도 기억해요.</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/pfU0hA9kdYA', title: 'AI를 적극 활용한 그룹과 두뇌만 쓴 그룹이 보인 큰 차이', file: 'part1.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🧠', front: '두뇌만 쓴 그룹과 ChatGPT를 쓴 그룹은 무엇이 달랐나요?', back: '썼던 문장을 다시 써 보라고 하자, 두뇌만 쓴 그룹은 <b>90% 가까이</b> 성공했고 ChatGPT를 쓴 그룹은 거의 기억하지 못했어요.' },
+            { icon: '🤝', front: '영상이 권하는 AI 사용법은?', back: '<b>먼저 스스로 답을 만들고</b>, AI로 부족한 부분을 채워요. 이 수업도 이 순서로 해요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'ORIENTATION', title: '과목 소개: 목표와 4개 파트', min: 5,
       html:
         '<div class="flow">' +
@@ -32,6 +49,7 @@ window.LESSONS.push(
       kicker: 'HOW IT RUNS', title: '수업은 이렇게 진행돼요', min: 7,
       html:
         '<div class="flow"><div class="box">복습<small>지난 회차 점검</small></div><span class="arr">→</span>' +
+        '<div class="box">영상 보기<small>쉬운 영상으로 먼저</small></div><span class="arr">→</span>' +
         '<div class="box">개념<small>핵심 원리</small></div><span class="arr">→</span>' +
         '<div class="box">개인 실습<small>도구·분석</small></div><span class="arr">→</span>' +
         '<div class="box">내 웹사이트 연결<small>결과물·아이디어 축적</small></div><span class="arr">→</span>' +
@@ -40,7 +58,7 @@ window.LESSONS.push(
         '<div class="card"><span class="ic">🖥️</span><h4>수업 사이트</h4><p>회차별 페이지로 진행해요. <b>P 키</b>(또는 ▶ 수업 모드)로 한 장씩 크게 보고, 화면의 <span class="tapn">1</span> <span class="tapn">2</span> 분홍 번호와 <b style="color:var(--tap)">👉 따라 해보기</b> 줄의 순서대로 눌러 실습해요.</p></div>' +
         '<div class="card"><span class="ic">🎒</span><h4>준비물</h4><p><b>노트북</b>(또는 태블릿) · 생성형 AI 챗봇 계정 1개 이상(ChatGPT·Claude·Gemini 중) · <b>GitHub 계정</b>은 20회차 전까지</p></div>' +
         '<div class="card"><span class="ic">🗓️</span><h4>시간·장소</h4><p>화 12:00–13:15<br>목 09:00–10:15<br>농2-306</p></div></div>' +
-        '<div class="callout">회차당 활동은 약 60분이며, 남는 시간은 질의응답과 프로젝트 진행 점검에 써요. <b>평가 기준은 강의계획서를 참고</b>하세요.</div>',
+        '<div class="callout">순서는 회차마다 조금 달라요. 활동은 영상까지 약 60~70분이며, 남는 시간은 질의응답과 프로젝트 진행 점검에 써요. <b>평가 기준은 강의계획서를 참고</b>하세요.</div>',
       layout: 'stack'
     },
     {
@@ -73,7 +91,7 @@ window.LESSONS.push(
         items: [
           { icon: '💻', front: '코딩을 못해도 되나요?', back: 'AI 코딩 도구로 구현해요. 다만 결과가 의도대로 동작하는지 <b>확인하고 설명할 책임</b>은 본인에게 있어요.' },
           { icon: '👥', front: '팀 프로젝트인가요?', back: '아니에요, <b>1인 1사이트</b>예요. 주제 정하기부터 제작·점검·발표까지 각자 혼자 해요. 수업 중 활동도 모두 개인 활동이에요.' },
-          { icon: '🤖', front: 'AI가 만든 결과물을 그대로 써도 되나요?', back: '쓸 수 있지만 <b>사용한 도구·프롬프트를 밝히고</b>, 사실·출처·저작권을 확인해야 해요(평가 항목 ②·④).' },
+          { icon: '🤖', front: 'AI가 만든 결과물을 그대로 써도 되나요?', back: '쓸 수 있지만 <b>사용한 도구·프롬프트를 밝히고</b>, 사실·출처·저작권을 확인해야 해요(평가 항목 ②·③).' },
           { icon: '🐙', front: 'GitHub 계정은 언제 필요한가요?', back: '<b>20회차 전까지</b> 만들어 두면 돼요. 웹사이트 공개(GitHub Pages)에 사용해요.' }
         ]
       }
@@ -81,7 +99,7 @@ window.LESSONS.push(
   ],
   summary: [
     '이번 학기: <b>개요 → 모델 → 적용 → 응용</b>, 핵심 원리 이해와 전공 적용을 함께 다룬다',
-    '매 회차: <b>복습 → 개념 → 개인 실습 → 내 웹사이트 연결 → 출구 질문</b>',
+    '수업 흐름: <b>복습 → 영상 → 개념 → 개인 실습 → 내 웹사이트 연결 → 출구 질문</b>',
     '개인 프로젝트: <b>1인 1웹사이트</b>, 평가 항목은 문제와 근거·AI 사용 공개·AI 결과 확인·웹사이트 완성도·한계와 전달'
   ],
   exit: '웹사이트로 다뤄 보고 싶은 전공·생활 속 문제 후보 하나와, 그 문제에 AI가 필요하다고 생각한 이유를 한 문장으로 적어 보세요.',
@@ -117,7 +135,7 @@ window.LESSONS.push(
         '<div class="card"><h4>🔍 주장 1</h4><p>전문가들이 개발 <b>속도를 늦춰야 한다는 근거</b>는 무엇인가요? 기술적 위험인지 사회적 위험인지 구분하세요.</p></div>' +
         '<div class="card"><h4>🤖 주장 2</h4><p>AI가 사람 수준에 이른 <b>과제</b> 하나. 그 과제는 목표가 분명하고 데이터가 많은가요?</p></div>' +
         '<div class="card"><h4>💭 주장 3</h4><p>확인할 수 있는 <b>사실</b> 주장 하나와, 미래에 대한 <b>전망</b> 주장 하나</p></div></div>' +
-        '<p class="muted small">EBS 다큐프라임 · 약 34분. 영상이 안 보이면 오른쪽 아래 <b>[유튜브에서 크게 보기]</b>를 누르세요.</p>',
+        '<p class="muted small">EBS 다큐프라임 · 약 34분. 영상이 안 보이면 영상 아래 <b>[유튜브에서 크게 보기]</b>를 누르세요.</p>',
       layout: 'split-r',
       widget: { type: 'video', url: 'https://youtu.be/1ZSlB0GXeyI', title: 'SAPIENS 1부', file: 'part1.js' }
     },
@@ -311,7 +329,7 @@ window.LESSONS.push(
           { year: '1997', title: '딥블루', icon: '♟️', body: 'IBM 딥블루가 체스 세계 챔피언을 이겼어요. 엄청난 수의 수읽기와 사람이 만든 평가 기준이 중심이었어요.' },
           { year: '2012', title: '알렉스넷', icon: '🖼️', body: '딥러닝 모델 알렉스넷이 사진 분류 대회에서 다른 방법을 큰 차이로 이겼어요. 딥러닝 확산의 기점이에요.' },
           { year: '2016', title: '알파고', icon: '⚫', body: '알파고가 이세돌 9단에게 4:1로 이겼어요. 사람의 기보와 자기 대국으로 학습했어요.' },
-          { year: '2017', title: '트랜스포머', icon: '🔤', body: '문장 속 단어들의 관계를 한꺼번에 보는 트랜스포머가 발표되어, 이후 대부분의 LLM의 바탕이 되었어요.' },
+          { year: '2017', title: '트랜스포머', icon: '🔤', body: '문장 속 단어들의 관계를 한꺼번에 보는 트랜스포머가 발표되어, 이후 ChatGPT 같은 대부분의 언어 AI의 바탕이 되었어요.' },
           { year: '2022.11', title: 'ChatGPT', icon: '💬', body: 'ChatGPT가 공개되어 누구나 대화로 AI를 쓰게 되었어요.' },
           { year: '2024~', title: '멀티모달·에이전트', icon: '🤖', body: '글·그림·소리·영상을 함께 다루고, 도구를 써서 여러 단계 작업을 하는 AI로 넓어지고 있어요.' }
         ]
@@ -398,7 +416,7 @@ window.LESSONS.push(
         '<div class="card"><span class="ic">📘</span><h4>지도</h4><p>정답을 보고 배움</p></div>' +
         '<div class="card"><span class="ic">🧺</span><h4>비지도</h4><p>정답 없이 닮은 것끼리 묶음</p></div>' +
         '<div class="card"><span class="ic">🎮</span><h4>강화</h4><p>보상(점수)을 보고 배움</p></div></div>' +
-        '<div class="callout">오늘의 질문: 진단하는 AI와 그림을 그리는 AI는 <b>무엇을 배웠다는 점</b>에서 다를까?</div>',
+        '<div class="callout">오늘의 질문: 진단하는 AI와 그림을 그리는 AI는 <b>배운 것</b>이 어떻게 다를까?</div>',
       widget: {
         type: 'ox', title: '✔ 지난 시간 복습 OX',
         items: [
@@ -408,6 +426,23 @@ window.LESSONS.push(
           { q: '1997년 딥블루는 시기가 늦으므로 데이터로 학습한 AI로 분류해야 한다.', a: 'X', e: '연도가 아니라 규칙의 출처로 봐요. 딥블루는 수읽기와 사람이 만든 평가 기준에 기반했어요.' }
         ]
       }
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 만나는 생성형 AI', min: 7, minText: '약 7분 (영상)',
+      html:
+        '<p class="lead">지금까지 배운 말을 한 번에 정리하고, <b>생성형 AI</b>가 무엇이 다른지 찾아봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 다같이AI · 6분 22초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/ne8l_a4qQ_w', title: 'AI·머신러닝·딥러닝·생성형 AI, 도대체 뭐가 다를까?', file: 'part1.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🐱', front: '사진 속 고양이를 맞히는 AI와 생성형 AI는 무엇이 다른가요?', back: '앞의 AI는 “고양이입니다”라고 <b>답을 골라요</b>. 생성형 AI는 “우주복 입은 고양이”처럼 <b>없던 것을 새로 만들어요</b>.' },
+            { icon: '🪆', front: '인형 속 인형(마트료시카)은 무엇을 설명하나요?', back: '가장 큰 인형이 <b>AI</b>, 그 안에 <b>머신러닝 → 딥러닝 → 생성형 AI</b> 순서로 들어 있어요. (요즘 생성형 AI는 대부분 딥러닝으로 만들어서 이렇게 그려요)' }
+          ]
+        }
+      ]
     },
     {
       kicker: 'CONCEPT', title: '판별 모델 vs 생성 모델', min: 7,
@@ -421,7 +456,7 @@ window.LESSONS.push(
         items: [
           { text: '잎 사진을 넣으면 병해 확률을 출력', bin: 0, why: '입력을 보고 “병해인가”라는 답을 골라요.' },
           { text: '내일 토마토 도매가격을 숫자로 예측', bin: 0, why: '입력을 보고 값 하나를 예측해요. 새것을 만들지 않아요.' },
-          { text: '회의록을 요약문으로 작성(LLM)', bin: 1, why: '배운 글의 생김새를 바탕으로 새 문장을 만들어요.' },
+          { text: 'ChatGPT로 회의록 요약문 쓰기', bin: 1, why: '배운 글의 생김새를 바탕으로 새 문장을 만들어요.' },
           { text: '부족한 병해 사진을 보충하려고 AI로 비슷한 사진 생성', bin: 1, why: '새 이미지를 만들어 내는 생성 모델이에요. 판별 모델의 학습 데이터를 늘리는 데 쓰여요.' },
           { text: '드론 사진에서 쓰러진 벼 구역 표시', bin: 0, why: '각 구역이 쓰러졌는지 판정하는 인식 과제예요.' },
           { text: '농장 소개 포스터 그림 만들기', bin: 1, why: '세상에 없던 새 그림을 만들어요.' }
@@ -447,7 +482,7 @@ window.LESSONS.push(
     {
       kicker: 'HOW IT WORKS', title: '생성형 AI는 어떻게 결과를 만드는가', min: 4,
       html:
-        '<p class="lead">언어 모델은 <span class="hl">다음 단어를 하나씩 예측</span>하는 일을 반복해 문장을 만들어요. 매번 후보 단어들의 확률을 계산하고 그중 하나를 뽑아요.</p>' +
+        '<p class="lead">언어 모델(LLM)은 <span class="hl">다음 단어를 하나씩 예측</span>하는 일을 반복해 문장을 만들어요. 매번 후보 단어들의 확률을 계산하고 그중 하나를 뽑아요.</p>' +
         '<div class="flow"><div class="box">하우스가</div><span class="arr">→</span><div class="box">너무</div><span class="arr">→</span><div class="box">더워서</div><span class="arr">→</span><div class="box">환기창을</div><span class="arr">→</span><div class="box">열었다</div></div>' +
         '<div class="callout warn"><b>그래서</b> · 뽑기에 확률이 섞여 같은 질문에도 답이 달라져요.<br>· “그럴듯한 다음 단어”를 고를 뿐 사실을 확인하지 않아 <b>환각(hallucination)</b>이 생겨요. → 마지막 단계는 사람의 검토예요.</div>',
       widget: {
@@ -569,6 +604,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 보는 데이터 편향', min: 5, minText: '약 5분 (영상)',
+      html:
+        '<p class="lead">치우친 데이터로 배운 AI에게 실제로 어떤 일이 있었는지 봐요. 보면서 아래 <b>2가지</b>를 메모하세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: KBS (2025.11.4) · 3분 45초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/NxIEHHR-0zg', title: 'AI는 편견에서 자유로울 수 있을까?', file: 'part1.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📋', front: '아마존이 AI 채용 시스템을 없앤 이유는?', back: '과거 채용 데이터로 배운 AI가 <b>주로 남성을 추천</b>하고 여성 지원자에게 불리한 판단을 했기 때문이에요.' },
+            { icon: '🛠️', front: '편향을 줄이려고 기업은 무엇을 했나요?', back: '<b>데이터를 다시 정비</b>했어요. 다양한 인종과 표정을 고르게 학습시키자 정확도도 올라갔어요. 다음 화면에서 배울 <b>대표성</b>이에요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'DATA', title: '데이터 품질과 편향', min: 5,
       html:
         '<div class="big-q">Garbage In, Garbage Out<br><span class="small" style="font-weight:600">모델은 학습 데이터에 담긴 것 이상을 배우지 못한다</span></div>' +
@@ -581,27 +633,10 @@ window.LESSONS.push(
         type: 'reveal', cols: 1, hint: '눌러서 무엇이 문제였는지 확인 👆',
         items: [
           { icon: '🐺', front: '늑대와 허스키를 구분하는 분류기', back: '늑대 사진이 모두 눈 배경이었더니, 모델이 동물이 아니라 <b>배경의 눈</b>을 보고 판정했어요. → 우연히 함께 나타난 것을 단서로 삼는 <b>지름길 학습</b>' },
-          { icon: '💼', front: '이력서를 평가하는 채용 AI', back: '한 대기업의 시험용 채용 AI가 남성 위주였던 과거 합격 기록으로 학습해 여성 지원자에게 불리하게 평가했고, 결국 폐기됐어요. → 과거의 치우친 결정이 정답에 담긴 <b>역사적 편향</b>' },
+          { icon: '💼', front: '이력서를 평가하는 채용 AI', back: '영상에 나온 아마존의 시험용 채용 AI가 남성 위주였던 과거 합격 기록으로 학습해 여성 지원자에게 불리하게 평가했고, 결국 폐기됐어요. → 과거의 치우친 결정이 정답에 담긴 <b>역사적 편향</b>' },
           { icon: '🌙', front: '맑은 낮 사진만 학습한 병해 진단 앱', back: '흐린 날·저녁 사진에서 오진이 늘어요. → 학습 환경과 사용 환경이 다른 문제. 실제 사용 조건을 데이터에 담아야 해요.' }
         ]
       }
-    },
-    {
-      kicker: 'VIDEO', title: '영상으로 보는 데이터 편향', min: 5, minText: '약 5분 (영상)',
-      html:
-        '<p class="lead">치우친 데이터로 배운 AI에게 실제로 어떤 일이 있었는지 봐요. 보면서 아래 <b>2가지</b>를 메모하세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: KBS (2025.11.4) · 3분 45초</p>',
-      layout: 'split-r',
-      widget: [
-        { type: 'video', url: 'https://youtu.be/NxIEHHR-0zg', title: 'AI는 편견에서 자유로울 수 있을까?', file: 'part1.js' },
-        {
-          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
-          items: [
-            { icon: '📋', front: '아마존이 AI 채용 시스템을 없앤 이유는?', back: '과거 채용 데이터로 배운 AI가 <b>주로 남성을 추천</b>하고 여성 지원자에게 불리한 판단을 했기 때문이에요.' },
-            { icon: '🛠️', front: '편향을 줄이려고 기업은 무엇을 했나요?', back: '<b>데이터를 다시 정비</b>했어요. 다양한 인종과 표정을 고르게 학습시키자 정확도도 올라갔어요. 앞에서 배운 <b>대표성</b>이에요.' }
-          ]
-        }
-      ]
     },
     {
       kicker: 'PRACTICE', title: '라벨링 체험과 일치율', min: 7,
@@ -669,7 +704,7 @@ window.LESSONS.push(
           q: '실제 현장에서 성능이 가장 크게 떨어질 위험이 있는 학습 데이터는?',
           options: ['여러 농가에서 모은 건강·병든 잎 각 5,000장', '한 온실에서 맑은 날 정오에만 찍은 10,000장', '여러 농가에서 계절별로 모은 3,000장', '전문가 2명이 함께 검토한 2,000장'],
           answer: 1,
-          explain: '양은 가장 많지만 <b>한 환경</b>뿐이라 실제 현장을 대표하지 못해요. 양보다 <b>대표성</b>이 중요해요.',
+          explain: '10,000장으로 양은 많지만 <b>한 환경</b>뿐이라 실제 현장을 대표하지 못해요. 양보다 <b>대표성</b>이 중요해요.',
           hint: '각 데이터가 실제 사용 환경과 얼마나 다를지 비교해 보세요.'
         },
         {

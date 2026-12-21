@@ -42,7 +42,7 @@ window.LESSONS.push(
         items: [
           { icon: '📥', front: '입력 x', back: '판단에 쓰는 숫자들. 예: 토양 수분, 기온, 비 예보. 보통 0~1 범위로 맞춰(<b>정규화</b>) 넣어요.' },
           { icon: '⚖️', front: '가중치 w', back: '각 입력이 결과에 어느 방향으로, 얼마나 영향을 주는지 나타내요. 학습으로 정해지는 값(<b>매개변수</b>)이에요.' },
-          { icon: '➕', front: '편향 b', back: '판단 기준선을 옮기는 값이에요. b가 더 음수일수록 출력 1이 나오기 어려워져요.' },
+          { icon: '➕', front: '편향 b', back: '판단 기준선을 옮기는 값이에요. b가 더 음수일수록 출력 1이 나오기 어려워져요. (5회차의 ‘데이터 편향’과는 다른 뜻)' },
           { icon: '📈', front: '활성화 함수 f', back: '계단: 0 또는 1 · <b>시그모이드</b>: 0~1 사이의 매끄러운 값 · <b>ReLU</b>: 음수는 0, 양수는 그대로. 이 함수가 있어야 층을 쌓는 의미가 생겨요.' }
         ]
       }
@@ -84,7 +84,7 @@ window.LESSONS.push(
         '<div class="card"><span class="ic">⬆️</span><h4>w &gt; 0</h4><p>입력이 커지면 z <b>증가</b></p></div>' +
         '<div class="card"><span class="ic">⬇️</span><h4>w &lt; 0</h4><p>입력이 커지면 z <b>감소</b></p></div>' +
         '<div class="card"><span class="ic">➖</span><h4>w × 입력 ≈ 0</h4><p>결과에 <b>거의 영향 없음</b></p></div></div>' +
-        '<p class="small muted">🗣️ 분류 후: 딸기 익음 판별에 쓸 입력 2개를 정하고, 가중치가 +일지 −일지 근거와 함께 적어 보세요.</p>',
+        '<p class="small muted">✍️ 분류 후: 딸기 익음 판별에 쓸 입력 2개를 정하고, 가중치가 +일지 −일지 근거와 함께 적어 보세요.</p>',
       widget: {
         type: 'sort', q: '학습된 가중치와 입력 범위를 보고, 각 입력이 z에 주는 영향을 고르세요.', bins: ['⬆️ 올림', '⬇️ 내림', '➖ 거의 무시'],
         items: [
@@ -161,7 +161,7 @@ window.LESSONS.push(
         steps: [
           { icon: '🎯', title: '순전파', body: '사과 사진을 넣었더니 모델이 “사과일 확률” 0.30을 출력했어요.' },
           { icon: '📏', title: '손실 계산', body: '정답은 1(사과)이에요. 차이를 제곱해 (0.30 − 1)² = <b>0.49</b>를 손실로 써요.' },
-          { icon: '🔧', title: '역전파·수정', body: '출력 쪽에서 입력 쪽으로 거슬러 가며 각 가중치가 오차에 얼마나 책임이 있는지 계산하고(<b>역전파</b>), 오차가 줄어드는 방향으로 조금씩 고쳐요(<b>경사 하강법</b>).' },
+          { icon: '🔧', title: '역전파·수정', body: '출력 쪽에서 입력 쪽으로 거슬러 가며 각 가중치가 오차에 얼마나 책임이 있는지 계산하고(<b>역전파</b>, 이 값을 <b>기울기</b>라고 해요), 오차가 줄어드는 방향으로 조금씩 고쳐요(<b>경사 하강법</b>).' },
           { icon: '🔁', title: '반복', body: '데이터 전체를 여러 번(<b>에포크</b>, epoch) 돌며 손실이 더 줄지 않을 때까지 반복해요.' }
         ]
       }
@@ -186,7 +186,7 @@ window.LESSONS.push(
     {
       kicker: 'CHECK', title: '개념 확인: 인공 뉴런과 신경망', min: 7,
       html:
-        '<p class="lead">O/X를 판단하고 근거를 한 문장으로 떠올려 보세요.</p>' +
+        '<p class="lead">O/X를 판단하고 근거를 한 문장으로 떠올려 보세요. 2·3번은 새로운 내용이니 짐작해 보고 해설로 배워요.</p>' +
         '<div class="panel"><h3>✍️ 1분 정리</h3><p style="margin:0"><b>가중치 · 활성화 함수 · 역전파</b>를 써서 “신경망이 학습한다”를 두 문장으로 설명해 보세요.</p></div>',
       widget: {
         type: 'ox',
@@ -237,6 +237,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 만나는 AI의 학습', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">AI가 틀린 답에서 어떻게 배우는지 봐요. 직접 계산하기 전에 <b>큰 그림</b>만 잡으면 돼요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 앎앎상점 · 2분 27초<br>영상의 ‘다이얼’은 지난 시간에 배운 <b>가중치</b>예요.</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/Bh6VfeZpiO4', title: 'AI는 어떻게 배울까? 오차를 줄이는 학습의 원리', file: 'part2.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '⛰️', front: '안개 낀 산을 내려가는 이야기는 무엇을 뜻하나요?', back: '산의 높이가 <b>오차</b>예요. 오차가 작아지는 쪽으로 조금씩 내려가는 방법이 <b>경사 하강법</b>이에요.' },
+            { icon: '👣', front: '한 걸음이 너무 크거나 작으면 어떻게 되나요?', back: '너무 크면 골짜기를 <b>넘어가고</b>, 너무 작으면 <b>오래 걸려요</b>. 걸음 크기를 정하는 값이 <b>학습률</b>이에요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'WORKED EXAMPLE', title: '손으로 순전파·손실 계산하기', min: 8, layout: 'split-r',
       html:
         '<p class="lead">빨간 정도 x₁, 둥근 정도 x₂로 사과(정답 t = 1)를 판별하는 뉴런이에요. 학습 전 값으로 예측과 손실을 <b>직접</b> 계산하세요.</p>' +
@@ -245,7 +262,7 @@ window.LESSONS.push(
         '<div class="callout">📋 <b>시그모이드 값표</b> (z → y): −1 → 0.27 · −0.6 → 0.35 · 0 → 0.50 · 0.6 → 0.65 · 1 → 0.73</div>',
       widget: [
         {
-          type: 'steps', intro: '먼저 직접 계산한 뒤, 한 단계씩 눌러 답을 확인하세요.',
+          type: 'steps', left: true, intro: '먼저 직접 계산한 뒤, 한 단계씩 눌러 답을 확인하세요.',
           steps: [
             { icon: '➕', title: '가중합', body: 'z = 0.2×0.9 + (−0.6)×0.8 + (−0.3) = 0.18 − 0.48 − 0.3 = <b>−0.60</b>' },
             { icon: '📈', title: '활성화', body: 'y = f(−0.60) ≈ <b>0.354</b> (값표: 약 0.35) &lt; 0.5 → “사과 아님”으로 틀렸어요.' },
@@ -271,7 +288,7 @@ window.LESSONS.push(
         '<li><b>교차 엔트로피</b>: 분류에 주로 써요. <b>확신하며 틀릴수록</b> 손실이 급격히 커져요.</li></ul>',
       widget: [
         {
-          type: 'reveal', cols: 3, hint: '예상한 뒤 눌러 확인',
+          type: 'reveal', left: true, cols: 3, hint: '예상한 뒤 눌러 확인',
           items: [
             { icon: '🙂', front: '정답 1, 예측 0.65<br><span class="muted small">조금 틀림</span>', back: '제곱오차 <b>0.12</b><br>교차 엔트로피 <b>0.43</b>' },
             { icon: '😕', front: '정답 1, 예측 0.35<br><span class="muted small">꽤 틀림</span>', back: '제곱오차 <b>0.42</b><br>교차 엔트로피 <b>1.05</b>' },
@@ -314,23 +331,6 @@ window.LESSONS.push(
       ]
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 역전파', min: 5, minText: '약 5분 (영상)',
-      html:
-        '<p class="lead">AI가 틀린 답에서 어떻게 배우는지 봐요. 계산에 들어가기 전에 <b>큰 그림</b>만 잡으면 돼요.</p>' +
-        '<p class="muted small" style="margin:0">출처: Deep Nexus One · 3분 56초<br>‘기울기 소실’, ‘배치 정규화’ 같은 말은 몰라도 괜찮아요.</p>',
-      layout: 'split-r',
-      widget: [
-        { type: 'video', url: 'https://youtu.be/DO6NI2Bzm0w', title: 'AI가 실수에서 배우는 놀라운 방법', file: 'part2.js' },
-        {
-          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
-          items: [
-            { icon: '📝', front: '영상은 역전파를 무엇에 비유했나요?', back: '틀린 <b>수학 문제를 마지막 단계부터 거꾸로</b> 확인하는 것. 어디에서 잘못됐는지 찾아 그 부분을 고쳐요.' },
-            { icon: '⛰️', front: '공이 산비탈을 굴러 내려가는 그림은 무엇을 뜻하나요?', back: '<b>오차가 작아지는 쪽</b>으로 조금씩 옮겨 가는 <b>경사 하강법</b>이에요.' }
-          ]
-        }
-      ]
-    },
-    {
       kicker: 'WORKED EXAMPLE', title: '역전파 한 걸음: 기울기로 가중치 고치기', min: 8,
       html:
         '<p class="lead"><b>역전파</b>는 출력의 오차를 거꾸로 전달하며, 각 가중치가 오차에 얼마나 책임이 있는지(<b>기울기</b>) 계산해요.</p>' +
@@ -341,7 +341,7 @@ window.LESSONS.push(
           steps: [
             { icon: '🐢', title: '학습률 0.1', body: 'w₂ = −0.6 − 0.1 × (−0.236) ≈ <b>−0.58</b>. 변화가 작아 느려요.' },
             { icon: '🚶', title: '학습률 1', body: 'w₂ = −0.6 − 1 × (−0.236) ≈ <b>−0.36</b>' },
-            { icon: '🏃', title: '학습률 2.5', body: 'w₂ = −0.6 + 0.59 ≈ <b>−0.01</b>. 7-7 시뮬레이터가 쓰는 학습률이에요.' },
+            { icon: '🏃', title: '학습률 2.5', body: 'w₂ = −0.6 + 0.59 ≈ <b>−0.01</b>. 다음 장(7-8) 시뮬레이터가 쓰는 학습률이에요.' },
             { icon: '✅', title: '함께 수정', body: '학습률 2.5로 w₁, w₂, b를 함께 고치면 예측 0.354 → <b>0.770</b>, 손실 0.417 → <b>0.053</b>. 다음 장 [② 역전파 학습]으로 확인해요.' }
           ]
         },
@@ -442,6 +442,23 @@ window.LESSONS.push(
       ]
     },
     {
+      kicker: 'VIDEO', title: '영상으로 만나는 과적합', min: 6, minText: '약 6분 (영상)',
+      html:
+        '<p class="lead">연습 문제는 다 맞히는데 새 문제는 틀리는 AI가 있어요. <b>왜 그런지</b> 찾아보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 재밌게배우는코딩 · 5분 20초<br>‘드롭아웃’ 같은 말과 지난 편 이야기는 몰라도 괜찮아요.</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/-zY4PLlP1r4', title: '학습은 만점인데 실전에서는 틀리는 AI', file: 'part2.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🐺', front: '늑대와 허스키를 구분하던 AI는 사실 무엇을 배웠나요?', back: '동물이 아니라 <b>배경의 눈</b>을 배웠어요. 눈이 있으면 늑대, 없으면 허스키라고 답했어요.' },
+            { icon: '📈', front: 'AI가 외우기 시작했다는 신호는?', back: '공부용 손실은 계속 줄어드는데 <b>모의고사 손실은 다시 올라갈 때</b>예요. 그때 학습을 멈춰요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'CONCEPT', title: '과소적합·적정·과적합', min: 5,
       html:
         '<p class="lead">목표는 <b>처음 보는 데이터</b>에서도 잘 맞히는 것, 즉 <span class="hl">일반화</span>예요.</p>' +
@@ -486,7 +503,7 @@ window.LESSONS.push(
         '<p class="small muted">데이터가 적으면 <b>교차 검증</b>: 데이터를 여러 묶음으로 나눠 돌아가며 검증에 쓰고 점수를 평균해요.</p>',
       widget: [
         {
-          type: 'sort', q: '이 사진들은 어디에 쓸까요?', bins: ['📘 학습용', '📝 검증용', '🎓 시험용'],
+          type: 'sort', left: true, q: '이 사진들은 어디에 쓸까요?', bins: ['📘 학습용', '📝 검증용', '🎓 시험용'],
           items: [
             { text: '가중치를 수정하는 데 쓰는 사진', bin: 0, why: '모델이 직접 학습하는 데이터예요.' },
             { text: '학습률 0.01과 0.001 중 무엇을 쓸지 비교할 때 보는 사진', bin: 1, why: '학습률처럼 사람이 정하는 값(<b>하이퍼파라미터</b>)을 고르는 것은 검증용의 역할이에요.' },
@@ -604,6 +621,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 만나는 LLM', min: 8, minText: '약 8분 (영상)',
+      html:
+        '<p class="lead">ChatGPT가 답을 만드는 과정을 먼저 봐요. 어려운 말은 넘어가도 돼요. 이 영상의 내용을 오늘 하나씩 배워요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 3Blue1Brown 한국어 · 7분 54초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/HnvitMTkXro', title: 'LLM 설명 (요약버전)', file: 'part2.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🎲', front: '같은 질문에도 답이 매번 다를 수 있는 이유는?', back: '늘 확률이 가장 높은 단어만 고르지 않고, <b>가끔 확률이 조금 낮은 단어도 골라요</b>. 그래서 답이 달라져요.' },
+            { icon: '❄️', front: '‘눈’이라는 단어의 뜻은 어떻게 정해지나요?', back: '<b>어텐션</b>이 주변 단어를 참고해요. ‘내린다’가 있으면 하늘에서 내리는 눈, ‘보는’이 있으면 사람의 눈이에요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'TRANSFORMER', title: '트랜스포머: 문맥을 계산하는 어텐션', min: 6,
       html:
         '<p class="lead">“배”의 뜻은 <b>문맥</b>이 정해요. <b>트랜스포머</b>(2017)는 문장 속 각 단어가 다른 단어를 얼마나 참고할지 계산해요. 이것이 <span class="hl">어텐션(attention)</span>이에요.</p>' +
@@ -623,14 +657,14 @@ window.LESSONS.push(
       html:
         '<p class="lead">어텐션 덕분에 같은 단어도 <b>문맥에 따라 다르게</b> 이해돼요. 농업 용어에도 이런 단어가 많아요.</p>' +
         '<ol><li>카드를 열기 전에 뜻을 정하는 <b>단서 단어</b>를 먼저 찾아보세요.</li>' +
-        '<li>전공 용어로 문장 쌍을 만들어 보세요(예: 배수 — 排水/倍數).</li>' +
+        '<li>전공 용어로 문장 쌍을 만들어 보세요(예: 배수 — 물 빼기 / 몇 배가 되는 수).</li>' +
         '<li>AI 챗봇에 뜻을 묻고, 틀리면 문맥이 부족했는지 따져 보세요.</li></ol>',
       widget: {
         type: 'reveal', cols: 3,
         items: [
           { icon: '🌿', front: '눈', back: '“사과나무 가지에 <b>눈</b>이 텄다” → 싹눈 (단서: 가지, 텄다)<br>“밤새 <b>눈</b>이 쌓였다” → 강설 (단서: 쌓였다)' },
           { icon: '🌰', front: '밤', back: '“가을 산에서 <b>밤</b>을 주웠다” → 열매 (단서: 가을 산, 주웠다)<br>“<b>밤</b>에 하우스 온도가 떨어졌다” → 시간 (단서: 온도, 떨어졌다)' },
-          { icon: '🐝', front: '수분', back: '“딸기는 벌이 <b>수분</b>을 돕는다” → 受粉, 꽃가루받이 (단서: 벌, 돕는다)<br>“토양 <b>수분</b>이 20% 아래로 떨어졌다” → 水分 (단서: 토양, %)' }
+          { icon: '🐝', front: '수분', back: '“딸기는 벌이 <b>수분</b>을 돕는다” → 꽃가루받이 (단서: 벌, 돕는다)<br>“토양 <b>수분</b>이 20% 아래로 떨어졌다” → 물기 (단서: 토양, %)' }
         ]
       }
     },
@@ -687,23 +721,6 @@ window.LESSONS.push(
       ]
     },
     {
-      kicker: 'VIDEO', title: '영상으로 정리하는 LLM', min: 8, minText: '약 8분 (영상)',
-      html:
-        '<p class="lead">지금까지 배운 <b>토큰 예측 · 사전학습 · 어텐션</b>이 영상 하나에 모두 나와요. 배운 말이 나올 때마다 표시해 보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 3Blue1Brown 한국어 · 7분 54초</p>',
-      layout: 'split-r',
-      widget: [
-        { type: 'video', url: 'https://youtu.be/HnvitMTkXro', title: 'LLM 설명 (요약버전)', file: 'part2.js' },
-        {
-          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
-          items: [
-            { icon: '🎲', front: '같은 질문에도 답이 매번 다를 수 있는 이유는?', back: '늘 확률이 가장 높은 단어만 고르지 않고, <b>가끔 확률이 조금 낮은 단어도 골라요</b>. 그래서 답이 달라져요.' },
-            { icon: '❄️', front: '‘눈’이라는 단어의 뜻은 어떻게 정해지나요?', back: '<b>어텐션</b>이 주변 단어를 참고해요. ‘내린다’가 있으면 하늘에서 내리는 눈, ‘보는’이 있으면 사람의 눈이에요.' }
-          ]
-        }
-      ]
-    },
-    {
       kicker: 'HANDS-ON', title: '환각 검증: AI 답변의 사실 주장 확인하기', min: 10,
       html:
         '<p class="lead">평소 쓰는 AI 챗봇으로 답변이 <b>매번 같은지</b>, <b>사실인지</b> 직접 점검해요.</p>' +
@@ -718,7 +735,7 @@ window.LESSONS.push(
         fields: [
           { key: 'topic', label: '주제', options: ['토마토 잎곰팡이병의 원인과 방제법', '우리 지역 대표 농산물과 재배 역사', '스마트팜 기술의 최신 연구 동향'] },
           { key: 'ask', label: '요청', options: ['참고한 출처(논문·기사) 3개도 알려 줘.', '정확한 연도와 수치를 꼭 넣어 줘.', '확실하지 않은 부분은 모른다고 말해 줘.'] },
-          { key: 'fmt', label: '형식', options: ['5줄 요약', '표', '학부생 수준의 설명'] }
+          { key: 'fmt', label: '형식', options: ['5줄짜리 요약 형태', '표', '학부생 수준의 설명 형태'] }
         ]
       }
     },
@@ -769,7 +786,7 @@ window.LESSONS.push(
         '<div class="card"><h4>🔍 미션 1</h4><p>영상의 <b>AI 에이전트</b> 정의를 한 문장으로, 챗봇과 구분되는 기준도 적으세요.</p></div>' +
         '<div class="card"><h4>🪜 미션 2</h4><p>AI의 <b>발전 단계</b>와 단계를 가르는 기준은?</p></div>' +
         '<div class="card"><h4>💭 미션 3</h4><p>에이전트에게 <b>맡길 일</b>과 <b>맡기면 안 될 일</b>, 그리고 판단 기준은?</p></div></div>' +
-        '<p class="muted small">KBS 시사기획 창(2026.3.17 방송) · 약 48분. 영상이 안 보이면 오른쪽 아래 <b>[유튜브에서 크게 보기]</b>를 누르세요.</p>',
+        '<p class="muted small">KBS 시사기획 창(2026.3.17 방송) · 약 48분. 영상이 안 보이면 영상 아래 <b>[유튜브에서 크게 보기]</b>를 누르세요.</p>',
       layout: 'split-r',
       widget: { type: 'video', url: 'https://youtu.be/oQ4_7ZX9oWs', title: 'KBS 시사기획 창: AI 에이전트', file: 'part2.js' }
     },
@@ -813,11 +830,11 @@ window.LESSONS.push(
 {
   n: 11, part: 'Ⅱ', title: '에이전트의 작동 루프와 AI 발전 단계',
   subtitle: '구성 요소와 도구 호출, 관찰 → 계획 → 행동의 반복, 그리고 안전하게 맡기기',
-  tags: ['🤖 에이전트', '🔁 작동 순환'],
+  tags: ['🤖 에이전트', '🔁 작동 루프'],
   hook: '에이전트는 어떻게 도구를 골라 쓸까? 그리고 도구가 오류를 내거나 계획이 막히면 어떻게 해야 할까?',
   goals: [
     '에이전트의 구성 요소(LLM·도구·기억·목표와 제약)와 도구 호출 과정을 쉬운 말로 설명할 수 있다.',
-    '에이전트의 작동 순환(관찰 → 계획 → 행동의 반복)을 설명하고 예시 상황에서 직접 따라가 볼 수 있다.',
+    '에이전트의 작동 루프(관찰 → 계획 → 행동의 반복)을 설명하고 예시 상황에서 직접 따라가 볼 수 있다.',
     '목표·도구·제약·승인 지점을 적은 작업 지시서를 쓰고, 흔한 실패(목표 오해, 같은 요청 반복, 거짓 완료 보고, 숨은 지시에 속기)를 알아볼 수 있다.',
     'AI 발전 단계 속 에이전트의 위치와 “권한은 필요한 만큼만, 중요한 결정은 사람이 확인” 원칙을 설명할 수 있다.'
   ],
@@ -841,13 +858,30 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'CONCEPT', title: '에이전트의 구성 요소와 도구 호출', min: 6, layout: 'split-r',
+      kicker: 'VIDEO', title: '영상으로 보는 에이전트가 일하는 순서', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">“토요일 나들이 계획을 세워 줘”라는 부탁을 에이전트가 <b>어떤 순서로</b> 해내는지 봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 앎앎상점 · 2분 25초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/80mDbPbCOeo', title: '비가 오면 나들이 계획도 바꾼다? AI 에이전트의 원리', file: 'part2.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🌧️', front: '비 예보를 본 에이전트는 무엇을 바꿨나요?', back: '공원 소풍 대신 <b>실내 과학관</b>을 후보로 골랐어요. 결과를 보고 <b>다음 행동을 다시 정한</b> 거예요.' },
+            { icon: '✋', front: '꼭 사람에게 확인받아야 할 일은?', back: '결제, 예약, 메시지 전송처럼 <b>되돌리기 어려운 일</b>이에요.' }
+          ]
+        }
+      ]
+    },
+    {
+      kicker: 'CONCEPT', title: '에이전트의 구성 요소와 도구 호출', min: 6, layout: 'split',
       html:
         '<p class="lead">에이전트 = <b>LLM + 도구 + 기억 + 목표·제약</b></p>' +
         '<p class="small" style="margin:0"><b>도구 호출(tool calling)</b>: ① LLM이 “어떤 도구를, 어떤 조건으로” 쓸지 <b>요청</b>을 작성(예: 날씨 도구 · ○○시 · 3일) → ② 시스템이 도구를 실행 → ③ <b>결과</b>를 LLM에 전달</p>',
       widget: [
         {
-          type: 'reveal', cols: 4,
+          type: 'reveal', left: true, cols: 2,
           items: [
             { icon: '🧠', front: 'LLM (판단)', back: '목표를 해석하고 다음 행동(어떤 도구를, 어떤 조건으로)을 <b>결정</b>해요.' },
             { icon: '🛠️', front: '도구', back: '검색·캘린더·파일·센서처럼 외부 서비스와 연결된 기능. LLM은 각 도구의 <b>설명서</b>(이름·기능·필요한 정보)를 읽고 골라요.' },
@@ -868,7 +902,7 @@ window.LESSONS.push(
     {
       kicker: 'HOW IT WORKS', title: '에이전트의 작동 루프', min: 5,
       html:
-        '<p class="lead">에이전트는 일이 끝날 때까지 <span class="hl">관찰 → 계획 → 행동</span>을 반복해요.</p>' +
+        '<p class="lead">에이전트는 일이 끝날 때까지 <span class="hl">관찰 → 계획 → 행동</span>을 반복해요. 처음에는 목표를 읽고 계획부터 세워요.</p>' +
         '<div class="panel"><h3>🌧️ 예시 목표</h3><p style="margin:0">“이번 주 비 예보를 확인해서 토마토 하우스 관수 일정을 조정해 줘.”</p></div>' +
         '<p class="small muted">단계마다 <b>무엇이 잘못될 수 있는지</b>도 생각하며 열어 보세요.</p>',
       widget: {
@@ -883,7 +917,7 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'ACTIVITY', title: '내가 에이전트라면? 작동 순환 따라가기', min: 12,
+      kicker: 'ACTIVITY', title: '내가 에이전트라면? 작동 루프 따라가기', min: 12,
       html:
         '<p class="lead">내가 에이전트라고 생각하고 <b>관찰 → 계획 → 행동</b>을 따라가요. 단계마다 <b>내 답을 먼저 적고</b> 다음 단계를 열어 비교하세요.</p>' +
         '<table class="simple"><tr><th>노트에 적기</th><th>내용</th></tr>' +
@@ -930,7 +964,7 @@ window.LESSONS.push(
         type: 'timeline', tap: '단계 누르기', intro: '단계를 눌러 각 단계의 AI가 무엇을 할 수 있는지 확인하세요. 이 구분은 수업용 정리이며 표준 분류는 아니에요. 새 단계가 이전 단계를 없애기보다 위에 쌓여서, 한 서비스 안에 여러 단계가 섞여 있기도 해요. 🌌 Lv.5 AGI는 아직 실현되지 않았어요.',
         items: [
           { year: 'Lv.1', title: '규칙 기반 AI', icon: '📏', body: '사람이 만든 “A이면 B를 한다” 규칙대로 움직여요. 예: 1970~80년대 전문가 시스템, 정해진 설정값으로 움직이는 제어기.' },
-          { year: 'Lv.2', title: '머신러닝·판단 AI', icon: '🔎', body: '데이터로 입력과 출력의 관계를 배워 분류·예측해요. 예: 스팸 필터, 사진으로 병해충 진단. 2012년 AlexNet 이후 딥러닝이 주류가 됐어요.' },
+          { year: 'Lv.2', title: '머신러닝·판단 AI', icon: '🔎', body: '데이터로 입력과 출력의 관계를 배워 분류·예측해요. 예: 스팸 필터, 사진으로 병해충 진단. 2012년 알렉스넷(AlexNet) 이후 딥러닝이 주류가 됐어요.' },
           { year: 'Lv.3', title: '생성형 AI·챗봇', icon: '💬', body: '글·이미지 등을 만들고 대화해요. 예: ChatGPT(2022년 11월 공개), Claude, Gemini.' },
           { year: 'Lv.4', title: 'AI 에이전트', icon: '🤖', body: '목표를 받아 계획하고 도구로 행동해요. 활발히 개발 중이지만, 길고 복잡한 작업은 아직 믿고 맡기기 어려워요.' },
           { year: 'Lv.5', title: '범용 인공지능(AGI)', icon: '🌌', body: '사람처럼 거의 모든 지적 작업을 해내는 AI. <b>아직 실현되지 않았어요.</b> 언제 가능할지, 가능하기는 한지 전문가마다 의견이 크게 달라요.' }

@@ -61,6 +61,23 @@ window.LESSONS.push(
   ],
   slides: [
     {
+      kicker: 'VIDEO', title: '영상으로 만나는 HTML·CSS·자바스크립트', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">네이버 화면을 예로 들어, 웹페이지를 이루는 <b>3가지</b>를 봐요. 코드를 외울 필요는 없어요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 테크리드 크로 · 3분 8초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/jPsPbYt-rsc', title: '쉽게 이해하는 HTML/CSS/자바스크립트', file: 'part4.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🧱', front: '세 가지는 각각 무슨 일을 하나요?', back: '<b>HTML</b>은 화면에 놓을 내용, <b>CSS</b>는 꾸미기, <b>자바스크립트</b>는 눌렀을 때의 동작이에요.' },
+            { icon: '🗣️', front: 'AI에게는 어떻게 부탁하면 좋나요?', back: '“네이버처럼 만들어 줘” 대신 <b>내용 · 모양 · 동작</b>으로 나눠서 말해요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'CONCEPT', title: '웹의 구조: 요청·응답과 3가지 언어', min: 4,
       html:
         '<div class="flow">' +
@@ -83,7 +100,7 @@ window.LESSONS.push(
     },
     {
       kicker: 'HANDS-ON', title: '직접 고쳐 보는 HTML', min: 10,
-      html: '<p class="small" style="margin:0">코드를 처음부터 쓰는 것이 목표가 아니라, AI가 만든 코드에서 <b>바꿀 곳을 찾아 고치는 것</b>이 목표예요. 예시를 고른 뒤 고치고 [▶ 실행](Ctrl+Enter)으로 확인하세요. ① <code>&lt;h1&gt;</code>·<code>&lt;li&gt;</code> 이름표 사이의 글자를 내 주제로 바꾸기 ② 링크의 주소(<code>href="…"</code>)를 다른 주소로 바꾸기 ③ 코드를 AI에게 붙여 넣고 “각 줄이 화면의 어느 부분인지 설명해 줘”라고 물은 뒤, 설명이 미리보기와 일치하는지 대조하기.</p>',
+      html: '<p class="small" style="margin:0">코드를 처음부터 쓰는 것이 목표가 아니라, AI가 만든 코드에서 <b>바꿀 곳을 찾아 고치는 것</b>이 목표예요. 먼저 <b>‘기본 구조’</b> 예시를 고친 뒤 [▶ 실행](Ctrl+Enter)으로 확인하세요. ① <code>&lt;h1&gt;</code>·<code>&lt;li&gt;</code> 이름표 사이의 글자를 내 주제로 바꾸기 ② 링크의 주소(<code>href="…"</code>)를 다른 주소로 바꾸기 ③ 코드를 AI에게 붙여 넣고 “각 줄이 화면의 어느 부분인지 설명해 줘”라고 물은 뒤, 설명이 미리보기와 일치하는지 대조하기.</p>',
       layout: 'stack',
       widget: { type: 'editor', examples: window.__EX }
     },
@@ -97,7 +114,7 @@ window.LESSONS.push(
       kicker: 'AI CODING', title: 'AI에게 웹페이지 만들어 달라고 하기', min: 10,
       html:
         '<p class="lead">만들고 싶은 페이지를 <span class="hl">말로 설명</span>하면 AI가 HTML·CSS·JS 코드를 만들어 줘요. 목적·구성·조건이 구체적일수록 원하는 결과에 가까워져요.</p>' +
-        '<ol><li>프롬프트를 복사해 AI(ChatGPT·Claude·Gemini 등)에 붙여 넣기</li><li>받은 코드를 편집기(20-3)에 붙여 넣어 실행 확인</li><li>문제를 구체적으로 지적하며 <b>대화로 수정</b> (예: “휴대폰에서 제목이 잘려. 글자 크기를 줄여 줘”)</li><li>메모장에 붙여 넣고 <code>index.html</code>로 저장 (파일 형식 <b>모든 파일</b>, 인코딩 <b>UTF-8</b>)</li></ol>',
+        '<ol><li>프롬프트를 복사해 AI(ChatGPT·Claude·Gemini 등)에 붙여 넣기</li><li>받은 코드를 편집기(20-4)에 붙여 넣어 실행 확인</li><li>문제를 구체적으로 지적하며 <b>대화로 수정</b> (예: “휴대폰에서 제목이 잘려. 글자 크기를 줄여 줘”)</li><li>메모장에 붙여 넣고 <code>index.html</code>로 저장 (파일 형식 <b>모든 파일</b>, 인코딩 <b>UTF-8</b>)</li></ol>',
       widget: {
         type: 'prompt', title: '🧩 웹페이지 요청 만들기',
         template: '{kind} 웹페이지를 HTML 파일 하나로 만들어 줘. {content} 디자인은 {style}. {cond}',
@@ -105,7 +122,7 @@ window.LESSONS.push(
           { key: 'kind', label: '종류', options: ['나를 소개하는', '우리 농장을 홍보하는', '내 프로젝트를 소개하는'] },
           { key: 'content', label: '내용', options: ['이름, 관심 분야, 좋아하는 것을 넣어 줘.', '대표 상품 3개와 주문 버튼을 넣어 줘.', '문제, AI로 해결한 방법, 결과(AI 결과물을 넣을 자리 포함), 만든 사람 소개 순서로 구성해 줘.'] },
           { key: 'style', label: '디자인', options: ['밝고 깔끔하게', '자연 느낌의 초록색 위주로', '카드형 레이아웃으로, 글자와 배경의 색 대비가 충분하게'] },
-          { key: 'cond', label: '조건', options: ['CSS와 JavaScript도 같은 파일 안에 넣고, 휴대폰 화면 폭에서도 깨지지 않게 해 줘(viewport 설정 포함).', '구역을 header·section·footer로 나누고, 이미지에는 설명(alt)을 넣고, 구역마다 한글 주석을 달아 줘.'] }
+          { key: 'cond', label: '조건', options: ['CSS와 JavaScript도 같은 파일 안에 넣고, 휴대폰 화면 폭에서도 깨지지 않게 해 줘(화면 폭 설정인 viewport 포함).', '구역을 header·section·footer로 나누고, 이미지에는 설명(alt)을 넣고, 구역마다 한글 주석을 달아 줘.'] }
         ]
       }
     },
@@ -115,7 +132,7 @@ window.LESSONS.push(
         '<p class="lead">AI가 만든 페이지는 그럴듯해 보여도 빠진 내용·오류·불필요한 코드를 포함할 수 있어요. 코드를 쓸 줄 몰라도 할 수 있는 <span class="hl">4가지 검토</span>로 배포 여부를 판단해요.</p>' +
         '<div class="cards c2">' +
         '<div class="card"><span class="ic">📋</span><h4>요구 사항 대조</h4><p>내가 요청한 구역·내용이 화면에 모두 있는지 체크리스트로 확인해요.</p></div>' +
-        '<div class="card"><span class="ic">📱</span><h4>휴대폰에서 확인</h4><p>좁은 화면에서 글자가 잘리거나 겹치지 않는지 직접 열어 봐요.</p></div>' +
+        '<div class="card"><span class="ic">📱</span><h4>좁은 화면에서 확인</h4><p>브라우저 창을 <b>좁게 줄여</b> 글자가 잘리거나 겹치지 않는지 봐요. 배포한 뒤에는 휴대폰으로도 열어 봐요.</p></div>' +
         '<div class="card"><span class="ic">❓</span><h4>구역별 설명 요청</h4><p>“각 부분이 화면의 어디를 만드는지 설명해 줘”라고 묻고, 설명할 수 없는 부분은 쓰지 않아요.</p></div>' +
         '<div class="card"><span class="ic">🔐</span><h4>개인정보·외부 주소</h4><p>전화번호 같은 개인정보, 용도를 모르는 외부 주소가 들어 있지 않은지 찾아요.</p></div></div>',
       widget: {
@@ -135,7 +152,7 @@ window.LESSONS.push(
       kicker: '🌐 PROJECT', title: '내 첫 화면 시안 만들기', min: 10,
       html:
         '<p class="lead">내 웹사이트의 <span class="hl">첫 화면</span>을 AI와 함께 만들어요. 시안 2개를 만들어 비교하고, 선택 근거를 한 문장으로 적어요.</p>' +
-        '<ol><li>프롬프트의 [내 주제]를 바꿔 AI에게 요청</li><li>받은 코드를 편집기(20-3)에서 실행·검토</li><li>문제 위치와 원하는 결과를 구체적으로 지적하며 <b>2회 이상</b> 수정</li><li>더 나은 시안 1개를 골라 <code>index.html</code>로 저장</li></ol>' +
+        '<ol><li>프롬프트의 [내 주제]를 바꿔 AI에게 요청</li><li>받은 코드를 편집기(20-4)에서 실행·검토</li><li>문제 위치와 원하는 결과를 구체적으로 지적하며 <b>2회 이상</b> 수정</li><li>더 나은 시안 1개를 골라 <code>index.html</code>로 저장</li></ol>' +
         '<div class="callout">고른 시안은 다음 시간에 <b>GitHub Pages로 배포</b>하는 연습 파일이 돼요. 반드시 저장해 두세요.</div>',
       widget: {
         type: 'prompt', title: '🧩 첫 화면 요청 만들기',
@@ -143,7 +160,7 @@ window.LESSONS.push(
         fields: [
           { key: 'content', label: '내용', options: ['프로젝트 이름, 한 줄 소개, 대표 이미지를 넣을 자리를 만들어 줘.', '프로젝트 이름, 해결하려는 문제 한 문장, “더 알아보기” 버튼을 넣어 줘.'] },
           { key: 'style', label: '디자인', options: ['자연 느낌의 초록색 위주로', '밝고 깔끔하게', '큰 배경 그림이 돋보이되 글자 대비는 충분하게'] },
-          { key: 'cond', label: '조건', options: ['CSS도 같은 파일에 넣고 viewport 메타 태그로 휴대폰 폭에서도 깨지지 않게 해 줘.', '이미지에 alt를 넣고, 고치기 쉽게 코드에 한글 주석을 달아 줘.'] }
+          { key: 'cond', label: '조건', options: ['CSS도 같은 파일에 넣고 viewport(화면 폭 설정)로 휴대폰 폭에서도 깨지지 않게 해 줘.', '이미지에 alt를 넣고, 고치기 쉽게 코드에 한글 주석을 달아 줘.'] }
         ]
       }
     },
@@ -211,6 +228,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 만나는 깃허브', min: 6, minText: '약 6분 (영상)',
+      html:
+        '<p class="lead">오늘 내 사이트를 올릴 곳이 <b>깃허브(GitHub)</b>예요. 어떤 곳인지 먼저 봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 뉴럴서랍 · 4분 42초<br>오늘은 ‘커밋’만 알면 돼요. ‘푸시’와 ‘브랜치’는 쓰지 않아요.</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/Y1ctKq7QOPY', title: '깃허브가 도대체 뭔데? 처음 듣는 분도 5분이면 이해하는 GitHub', file: 'part4.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📷', front: '깃(Git)과 깃허브(GitHub)는 무엇이 다른가요?', back: '깃은 기록을 남기는 <b>카메라</b>, 깃허브는 그 사진을 올려 두는 <b>앨범 사이트</b>예요.' },
+            { icon: '💾', front: '‘커밋’은 게임의 무엇과 비슷한가요?', back: '<b>세이브 포인트</b>예요. 잘못 고쳐도 저장해 둔 때로 돌아갈 수 있어요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'DEPLOY', title: 'GitHub Pages로 무료 배포하기', min: 15,
       html:
         '<p class="lead"><b>Git</b>은 파일이 바뀐 기록을 남겨 주는 도구, <b>GitHub</b>는 그 기록과 파일을 인터넷에 보관하는 서비스예요. <b>GitHub Pages</b>는 올린 파일을 그대로 보여 주는 <span class="hl">정적 호스팅</span>이에요.</p>' +
@@ -276,7 +310,7 @@ window.LESSONS.push(
         type: 'steps', intro: '각자 내 계정으로 진행해요. 막히면 화면을 캡처해 AI에게 묻거나 손을 들어 질문하세요.',
         steps: [
           { icon: '📦', title: '내 저장소 만들기', body: '내 계정에서 <b>New repository</b> → 이름 예: <code>smartfarm-site</code> → <b>Public</b> → Create' },
-          { icon: '🧩', title: 'AI로 초안 만들기', body: '지난 시간 고른 <b>첫 화면 시안</b>을 AI에게 붙여 넣고, “이 아래에 <b>문제·AI로 해결·한계·만든 사람</b> 구역을 이어서 만들어 줘”라고 요청해요. 올리기 전에 편집기(20-3)에서 먼저 확인해요.' },
+          { icon: '🧩', title: 'AI로 초안 만들기', body: '지난 시간 고른 <b>첫 화면 시안</b>을 AI에게 붙여 넣고, “이 아래에 <b>문제·AI로 해결·한계·만든 사람</b> 구역을 이어서 만들어 줘”라고 요청해요. 올리기 전에 편집기(20-4)에서 먼저 확인해요.' },
           { icon: '⬆️', title: '올리고 Pages 켜기', body: 'index.html과 이미지 파일을 함께 업로드 → 의미 있는 커밋 메시지로 Commit → <b>Settings → Pages</b> → main, /(root) → Save' },
           { icon: '📱', title: '휴대폰 확인', body: '1~2분 뒤 공개 주소를 휴대폰으로 열어 봐요. 깨진 곳은 위치와 증상을 구체적으로 적어 AI에게 수정을 요청해요.' },
           { icon: '🔄', title: '방문자처럼 확인', body: '브라우저의 <b>시크릿 창</b>에서도 주소를 열어 봐요. GitHub에 로그인하지 않은 상태에서 열려야 누구나 볼 수 있게 배포된 거예요.' }
@@ -388,6 +422,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 보는 물 예측 AI', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">저수지를 배우기 전에, <b>땅속 물의 높이</b>를 예측한 사례부터 봐요. 예측 기간이 길어지면 어떻게 되는지 적어 보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: SBS (2021.2, 당시 소식) · 2분 58초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/HzEBBfwin9Q', title: '제주, AI로 지하수위 예측 첫 성공…남은 과제는?', file: 'part4.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📉', front: '하루, 한 달, 1년 예측은 각각 얼마나 맞았나요?', back: '실제와 <b>하루 99% → 한 달 93% → 1년 50%대</b>로 일치했어요. 먼 미래일수록 맞히기 어려워요.' },
+            { icon: '🗂️', front: '제주 전역으로 넓히기 어려운 이유는?', back: '<b>데이터가 부족</b>해서예요. 물 사용량 자료가 길어야 5년 정도이고, 개인 관정은 기록이 없었어요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'WATER', title: '저수지 수위 예측: 가뭄과 홍수 사이의 결정', min: 6,
       html:
         '<p class="lead">논농사 용수의 상당 부분은 <b>농업용 저수지</b>(전국 약 1만 7천 개)에서 와요. 운영자는 <span class="hl">두 가지 위험 사이에서 결정</span>해야 해요.</p>' +
@@ -400,7 +451,7 @@ window.LESSONS.push(
         steps: [
           { icon: '📡', title: '데이터 수집', body: '현재 <b>저수율</b>, 기상청 <b>강수 예보</b>, 과거 수위 기록, <b>물 수요</b>(모내기철 등)를 모아요.' },
           { icon: '🧠', title: '예측 모델', body: '위의 물 계산 원리나, 과거 기록으로 학습한 AI로 “비 → 들어오는 물 → 수위 변화”를 예측해요.' },
-          { icon: '📏', title: '검증', body: '학습에 쓰지 않은 <b>최근 기간</b>을 예측해 보고, 실제와 <b>평균 몇 %p 틀렸는지</b> 확인해요.' },
+          { icon: '📏', title: '검증', body: '학습에 쓰지 않은 <b>최근 기간</b>을 예측해 보고, 실제와 <b>평균 몇 %p(두 % 값의 차이) 틀렸는지</b> 확인해요.' },
           { icon: '📈', title: '예측값 + 범위', body: '1~2주 저수율을 <b>예측값과 범위</b>(예: 55~85%)로 보여 주고, “사전 방류”, “절수” 같은 선택지와 근거를 함께 보여 줘요.' },
           { icon: '🧑‍💼', title: '사람이 결정', body: '관리자가 하류 안전과 농가 상황을 함께 고려해 최종 결정하고 책임져요. 예측은 매일 다시 해요.' }
         ]
@@ -425,23 +476,6 @@ window.LESSONS.push(
           { icon: '🌀', front: '바뀐 태풍 경로', back: '예상 강수량이 300mm에서 <b>80mm</b>로 줄었어요. 이미 저수율을 60%까지 낮춰 둔 상태예요.' }
         ]
       }
-    },
-    {
-      kicker: 'VIDEO', title: '영상으로 보는 물 예측 AI', min: 4, minText: '약 4분 (영상)',
-      html:
-        '<p class="lead">저수지와 비슷하게 <b>땅속 물의 높이</b>를 예측한 사례예요. 예측 기간이 길어지면 어떻게 되는지 적어 보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: SBS (2021.2, 당시 소식) · 2분 58초</p>',
-      layout: 'split-r',
-      widget: [
-        { type: 'video', url: 'https://youtu.be/HzEBBfwin9Q', title: '제주, AI로 지하수위 예측 첫 성공…남은 과제는?', file: 'part4.js' },
-        {
-          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
-          items: [
-            { icon: '📉', front: '하루, 한 달, 1년 예측은 각각 얼마나 맞았나요?', back: '실제와 <b>하루 99% → 한 달 93% → 1년 50%대</b>로 일치했어요. 먼 미래일수록 맞히기 어려워요.' },
-            { icon: '🗂️', front: '제주 전역으로 넓히기 어려운 이유는?', back: '<b>데이터가 부족</b>해서예요. 물 사용량 자료가 길어야 5년 정도이고, 개인 관정은 기록이 없었어요.' }
-          ]
-        }
-      ]
     },
     {
       kicker: 'CHECK', title: '개념 확인: 예측 오차와 예측 범위', min: 5,
@@ -590,7 +624,7 @@ window.LESSONS.push(
         '<p class="small muted">모든 잎을 “정상”이라 답해도 1,000장 중 950장을 맞혀 정확도 95%예요. 그래서 정확도만 보지 않아요.</p>',
       widget: [
         {
-          type: 'quiz',
+          type: 'quiz', left: true,
           q: '이 AI가 “병”이라고 한 잎 중 실제로 병이 아닌 잎은 몇 %일까요?',
           options: ['20%', '40%', '60%'],
           answer: 2,
@@ -667,7 +701,7 @@ window.LESSONS.push(
         '<ul><li>📊 <b>데이터 차트</b>: 지난 시간 찾은 데이터로 AI 그래프 + 알 수 있는 점 3줄</li>' +
         '<li>🔎 <b>사례 분석</b>: 농업 AI 하나를 “문제 → 기술 → 효과 → 한계” 표로</li>' +
         '<li>✍️ <b>안내·홍보 글</b>: 생성형 AI 초안을 내 말투로 다듬기</li></ul>' +
-        '<p class="small" style="margin:0"><b>순서</b>: 프롬프트 복사 → AI 결과 확인·수정 → index.html에 붙여 넣기 → 다시 Commit → 휴대폰 확인</p>' +
+        '<p class="small" style="margin:0"><b>순서</b>: 프롬프트 복사 → AI 결과 확인·수정 → 새 구역과 내 index.html 전체를 AI에게 주고 <b>“알맞은 위치에 넣은 전체 코드를 줘”</b>라고 요청 → 받은 코드로 index.html을 통째로 바꾸기 → 다시 Commit → 휴대폰 확인</p>' +
         '<div class="callout warn">AI가 쓴 숫자·사실은 <b>공식 자료로 확인</b>하고 출처를 적어 둬요. 25회차 점검이 쉬워져요.</div>',
       widget: {
         type: 'prompt', title: '🧩 내 사이트 구역 요청 만들기',
@@ -792,7 +826,7 @@ window.LESSONS.push(
         '<p class="lead">아무 표시가 없으면 <b>허락받지 않은 자료</b>예요. 쓰기 전에 <span class="hl">어떤 조건으로 허락했는지</span> 표시부터 확인해요.</p>' +
         '<div class="cards c2">' +
         '<div class="card"><span class="ic">📜</span><h4>CC 라이선스</h4><p><b>BY</b> 만든 사람 표시 · <b>NC</b> 돈 버는 데 쓰지 않기 · <b>ND</b> 고치지 않기 · <b>SA</b> 고쳤다면 같은 조건으로 공개. 여러 개를 합쳐 써요(예: CC BY-NC).</p></div>' +
-        '<div class="card"><span class="ic">🏛️</span><h4>공공누리</h4><p>공공기관 자료에 붙는 표시예요. 출처를 밝히고 쓰되, 마크에 붙은 조건(상업적 이용금지·변경금지)을 확인해요.</p></div></div>',
+        '<div class="card"><span class="ic">🏛️</span><h4>공공누리</h4><p>공공기관 자료에 붙는 표시예요. 대부분 <b>출처를 밝히고</b> 써요(2026년에 생긴 제0유형만 출처 없이도 가능). 마크에 붙은 조건(상업적 이용금지·변경금지)도 확인해요.</p></div></div>',
       widget: {
         type: 'sort', q: '내 사이트(광고·판매 없음)에 쓴다면?',
         bins: ['✅ 써도 OK', '📝 조건 지키면 OK', '⛔ 안 돼요'],
@@ -896,6 +930,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 보는 자율주행과 책임', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">스스로 달리는 차가 사고를 내면 <b>누구의 책임</b>일까요? 내 생각을 한 줄로 적으며 봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: KBS (2026.2.7) · 3분 19초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/lRTmB7qBQI0', title: '‘완전 자율주행 딜레마’…윤리 문제도 ‘성큼’', file: 'part4.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🚗', front: '영상에서는 사고 책임이 누구에게 있다고 하나요?', back: '단계마다 달라요. <b>0~2단계는 운전자</b>, <b>3단계부터는 회사의 시스템</b>에 책임을 둔다고 설명해요. (실제 법적 책임은 나라와 상황에 따라 달라요)' },
+            { icon: '❓', front: '영상이 걱정하는 점은 무엇인가요?', back: '회사도 설계한 사람도 “내 책임이 아니다”라고 하면, <b>책임질 사람이 아무도 없게</b> 될 수 있어요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'THINK', title: '생각 정리: 나의 입장은?', min: 12,
       html:
         '<p class="lead">정답이 하나로 정해지지 않은 문제들이에요. 하나를 골라 아래 순서로 내 생각을 노트에 정리해요.</p>' +
@@ -931,7 +982,7 @@ window.LESSONS.push(
           { q: '검색으로 찾은 농장 사진을 출처 없이 내 사이트 첫 화면에 써도 된다.', a: 'X', e: '검색 결과의 사진도 대부분 저작권이 있어요. 직접 찍거나 AI로 만들거나, 사용이 허락된 자료를 쓰고 출처를 적어요.' },
           { q: 'AI로 만든 대표 이미지 아래에 “AI로 생성한 이미지”라고 적어 둔다.', a: 'O', e: '보는 사람이 실제 사진으로 오해하지 않도록 투명하게 밝혀요.' },
           { q: '만든 사람 소개에 연락하기 좋게 내 전화번호와 학번을 넣는다.', a: 'X', e: 'Public 사이트는 누구나 볼 수 있어요. 이름(또는 별명)과 한 줄 소개 정도만 적어요.' },
-          { q: '공공누리 통계로 AI가 새 그래프를 그려 줬다면, 원래 자료의 출처는 적지 않아도 된다.', a: 'X', e: '공공누리는 출처 표시가 기본 조건이에요. 숫자가 원래 자료와 같은지도 확인해요.' }
+          { q: '출처 표시 조건이 붙은 공공누리 통계로 AI가 새 그래프를 그려 줬다면, 원래 자료의 출처는 적지 않아도 된다.', a: 'X', e: 'AI가 다시 그려도 원래 자료의 조건은 그대로 지켜야 해요. 숫자가 원래 자료와 같은지도 확인해요.' }
         ]
       }
     },
@@ -960,7 +1011,7 @@ window.LESSONS.push(
         type: 'steps', intro: '걸린 곳이 많으면 개인정보 → 출처 → AI 표시 순으로 급한 것부터 고쳐요.',
         steps: [
           { icon: '📝', title: '문제 목록', body: '4가지 점검 항목에서 걸린 곳을 한 줄씩 적어요.' },
-          { icon: '🛠️', title: '고치기', body: '출처 없는 사진은 바꾸거나 출처를 적고, 개인정보는 지워요. 앞에서 만든 <b>AI 사용·출처 안내</b>를 맨 아래에 붙여 넣어요.' },
+          { icon: '🛠️', title: '고치기', body: '출처 없는 사진은 바꾸거나 출처를 적고, 개인정보는 지워요. 앞에서 만든 <b>AI 사용·출처 안내</b>는 내 index.html 전체와 함께 AI에게 주고 “맨 아래에 넣은 전체 코드를 줘”라고 요청해요.' },
           { icon: '⬆️', title: '다시 올리기', body: '같은 이름(index.html)으로 다시 올리거나 ✏️ 아이콘으로 고친 뒤, “이미지 출처 추가, 연락처 삭제”처럼 수정 내용을 담은 메시지로 <b>Commit</b> → 1~2분 뒤 반영돼요.' },
           { icon: '📱', title: '휴대폰 확인', body: '공개 주소를 휴대폰으로 열어 고친 부분이 반영됐는지, 깨진 곳은 없는지 확인해요.' }
         ]
@@ -1023,6 +1074,23 @@ window.LESSONS.push(
   ],
   slides: [
     {
+      kicker: 'VIDEO', title: '떨지 않고 발표하는 법', min: 3, minText: '약 3분 (영상)',
+      html:
+        '<p class="lead">발표 전에 누구나 떨려요. 오늘 바로 써 볼 방법을 <b>하나만</b> 골라 보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 성장가이드, 조은언니 · 2분 48초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/PWNUXH4afh4', title: '떨지 않고 발표하는 법', file: 'part4.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '💬', front: '말투는 어떻게 하면 좋나요?', back: '어려운 말로 바꾸지 말고 <b>평소 말투</b>에 가깝게 해요. 발표는 연기가 아니라 대화예요.' },
+            { icon: '💓', front: '떨릴 때는 어떻게 생각하면 좋나요?', back: '“나 지금 <b>설레는구나</b>”라고 바꿔 생각해요. “떨지 마” 대신 “<b>평소처럼 하자</b>”라고 말해요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'GUIDE', title: '발표는 이렇게 구성해요', min: 3,
       html: '<p class="lead">발표는 슬라이드 대신 <b>내 웹사이트 주소를 열어 직접 시연</b>해요. 1인당 시간은 <b>수강 인원</b>에 맞춰 정해요.</p>' +
         '<table class="simple"><tr><th>수강 인원</th><th>1부 (26회차)</th><th>2부 (27회차)</th><th>1인당</th></tr>' +
@@ -1044,14 +1112,14 @@ window.LESSONS.push(
     {
       kicker: 'ORDER', title: '발표 순서 정하기', min: 2,
       html:
-        '<p class="lead">오른쪽 칸에 <b>오늘 발표할 사람</b>을 한 줄에 하나씩 적고 [순서 섞기]를 눌러요. (예시 ‘1번, 2번…’은 학생 이름이나 번호로 바꿔요)</p>' +
+        '<p class="lead">오른쪽 칸에 <b>수강생 전체</b>를 이름이나 번호로 한 줄에 하나씩 적고 [순서 섞기]를 눌러요. 앞에서부터 인원표만큼 <b>오늘</b>, 나머지는 <b>27회차</b>에 발표해요. 결과는 사진으로 남겨 두세요.</p>' +
         '<div class="panel"><h3>📋 발표 전 체크</h3><ul><li>내 <b>웹사이트 주소</b> 열어 두기 (휴대폰 화면도 준비)</li><li>보여 줄 구역·AI 결과물 순서 정하기</li><li>인터넷이 안 될 때를 대비한 화면 캡처</li></ul></div>' +
         '<div class="callout">청중은 평가표를 열어 두고, 발표마다 근거를 묻는 질문을 하나씩 준비해요.</div>',
       widget: { type: 'picker', names: ['1번', '2번', '3번', '4번', '5번', '6번', '7번', '8번', '9번', '10번'] }
     },
     {
-      kicker: 'TIMER', title: '발표 타이머', min: 50, minText: '50분 (개인 시연 + 질문)',
-      html: '<p class="small" style="margin:0">시연 시작과 함께 [시작]을 누르세요(기본 3분, 인원표에 맞춰 2~4분 선택). 시연이 끝나면 [다시]를 누르고 질문 시간 <b>1분</b>을 골라 이어서 써요.</p>',
+      kicker: 'TIMER', title: '발표 타이머', min: 55, minText: '약 55분 (개인 시연 + 질문)',
+      html: '<p class="small" style="margin:0">시연 시작과 함께 [시작]을 누르세요(기본 3분, 인원표에 맞춰 2~4분 선택). 시연이 끝나면 [다시]를 누르고 질문 시간 <b>1분</b>을 골라 이어서 써요. 다음 발표자는 질문 시간에 <b>미리 주소를 열어</b> 두세요.</p>',
       layout: 'stack',
       widget: { type: 'timer', minutes: [1, 2, 3, 4], def: 3 }
     },
@@ -1059,7 +1127,8 @@ window.LESSONS.push(
       kicker: 'PEER REVIEW', title: '동료 평가표', minText: '발표 중',
       html:
         '<p class="lead">각 항목을 <b>별 1~5개</b>로 평가해요. 발표뿐 아니라 <span class="hl">웹사이트 자체</span>도 함께 보고, 왜 그 점수인지 한마디 붙여요.</p>' +
-        '<div class="panel"><h3>💬 피드백 한 줄 쓰기</h3><ul><li>👍 강점: “○○ 구역 차트에 출처가 있어서 문제가 얼마나 큰지 잘 보였다”</li><li>💡 제안: “AI가 쓴 숫자를 어떤 자료로 확인했는지 한 줄 추가하면 좋겠다”</li></ul></div>',
+        '<div class="panel"><h3>💬 피드백 한 줄 쓰기</h3><ul><li>👍 강점: “○○ 구역 차트에 출처가 있어서 문제가 얼마나 큰지 잘 보였다”</li><li>💡 제안: “AI가 쓴 숫자를 어떤 자료로 확인했는지 한 줄 추가하면 좋겠다”</li></ul></div>' +
+        '<div class="callout">점수와 한 줄은 <b>종이에 적어</b> 발표자에게 전해요. [다음 발표자 평가]를 누르면 별이 지워지니 먼저 옮겨 적어요.</div>',
       widget: { type: 'rubric', items: window.__RUBRIC_WEB }
     },
     {
@@ -1085,7 +1154,7 @@ window.LESSONS.push(
     '좋은 질문은 근거를 정중하게 물어 발표자와 청중 모두의 이해를 넓힌다'
   ],
   exit: '오늘 시연 중 AI 활용이 가장 설득력 있었던 사이트와, 평가표 항목에 비춘 그 이유는?',
-  homework: '27회차 발표자는 오늘 받은 피드백을 반영해 <b>내 웹사이트와 시연</b>을 다듬어 오세요. 오늘 발표한 사람도 받은 제안을 사이트에 반영해 두세요.'
+  homework: '27회차 발표자는 오늘 본 발표에서 배운 점을 참고해 <b>내 웹사이트와 시연</b>을 다듬어 오세요. 오늘 발표한 사람은 받은 제안을 사이트에 반영해 두세요.'
 },
 
 /* ===================== 27회차 ===================== */
@@ -1104,11 +1173,11 @@ window.LESSONS.push(
       kicker: 'ORDER', title: '2부 발표 순서', min: 2,
       html:
         '<p class="lead">1부와 같은 방식으로 <b>내 웹사이트를 열어 시연</b>해요: <b>문제 → AI 활용 → 결과물 → 한계 → 배운 점</b> (1인당 시간도 1부와 같아요)</p>' +
-        '<div class="panel"><h3>📋 오늘의 진행</h3><ol><li>발표 순서 정하기</li><li>개인 시연 + 질의응답</li><li>동료 평가</li><li>한 학기 돌아보기</li></ol></div>',
+        '<div class="panel"><h3>📋 오늘의 진행</h3><ol><li>1부에서 정한 순서 확인하기 (다시 섞어도 돼요)</li><li>개인 시연 + 질의응답 + 동료 평가</li><li>상 뽑기</li><li>마무리 영상 + 한 학기 돌아보기</li></ol></div>',
       widget: { type: 'picker', names: ['11번', '12번', '13번', '14번', '15번', '16번', '17번', '18번', '19번', '20번'] }
     },
     {
-      kicker: 'TIMER', title: '발표 타이머', min: 40, minText: '40분 (개인 시연 + 질문)',
+      kicker: 'TIMER', title: '발표 타이머', min: 45, minText: '약 45분 (개인 시연 + 질문)',
       html: '<p class="small" style="margin:0">시연 시작과 함께 [시작]을 누르세요(기본 3분, 1부와 같은 시간). 시연이 끝나면 [다시]를 누르고 질문 시간 <b>1분</b>을 골라 이어서 써요.</p>',
       layout: 'stack',
       widget: { type: 'timer', minutes: [1, 2, 3, 4], def: 3 }
@@ -1117,9 +1186,26 @@ window.LESSONS.push(
       kicker: 'PEER REVIEW', title: '동료 평가표', minText: '발표 중',
       html:
         '<p class="lead">1부와 같은 기준으로 <b>발표와 웹사이트</b>를 함께 평가해요.</p>' +
-        '<div class="panel"><h3>💬 피드백 한 줄 쓰기</h3><ul><li>👍 강점 하나 — 어느 항목에서, 무엇이 좋았는지</li><li>💡 개선점 하나 — 어디를, 어떻게 고치면 좋을지</li></ul></div>' +
-        '<div class="callout ok">🏆 마지막에 <b>“AI 활용상”, “아이디어상”, “웹사이트상”</b>을 함께 뽑아요. 추천할 때는 이유를 한 문장으로 말해요.</div>',
+        '<div class="panel"><h3>💬 피드백 한 줄 쓰기</h3><ul><li>👍 강점 하나 — 어느 항목에서, 무엇이 좋았는지</li><li>💡 개선점 하나 — 어디를, 어떻게 고치면 좋을지</li></ul><p class="small" style="margin:.4em 0 0">종이에 적어 발표자에게 전해요. 별은 다음 사람으로 넘어가면 지워져요.</p></div>' +
+        '<div class="callout ok">🏆 발표가 모두 끝나면 <b>“AI 활용상”, “아이디어상”, “웹사이트상”</b>을 함께 뽑아요. 추천할 때는 이유를 한 문장으로 말해요.</div>',
       widget: { type: 'rubric', items: window.__RUBRIC_WEB }
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 마무리: AI와 함께 사는 법', min: 3, minText: '약 3분 (영상)',
+      html:
+        '<p class="lead">한 학기 동안 배운 내용이 짧게 지나가요. <b>사람이 맡아야 할 일</b>을 찾아보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 앎앎상점 · 1분 46초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/MoTLTqlYSzA', title: 'AI와 함께 살아갈 우리는? 판단과 책임은 사람에게', file: 'part4.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🙋', front: '사람이 맡아야 할 일은 무엇인가요?', back: '<b>질문을 정하고</b>, 답이 맞고 공정한지 <b>판단하고</b>, 결과에 <b>책임지는</b> 일이에요.' },
+            { icon: '🚲', front: '왜 AI를 빠른 자전거에 비유했나요?', back: '빠르게 데려다주지만 <b>어디로 갈지는 타는 사람</b>이 정해요. 방향이 틀리면 더 멀리 잘못 갈 수도 있어요.' }
+          ]
+        }
+      ]
     },
     {
       kicker: 'REVIEW', title: '한 학기 돌아보기', min: 8,
