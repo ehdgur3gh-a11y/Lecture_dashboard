@@ -784,18 +784,18 @@
   W.rubric = function (w) {
     var sc = w.items.map(function () { return 0; });
     var box = el('div', 'w');
-    box.innerHTML = '<div class="btn-row"><b>발표자</b><input class="team-in" type="text" placeholder="예: 7번 또는 이름" aria-label="평가할 발표자"></div><div class="col" style="gap:.4em">' +
+    box.innerHTML = (w.self ? '' : '<div class="btn-row"><b>발표자</b><input class="team-in" type="text" placeholder="예: 7번 또는 이름" aria-label="평가할 발표자"></div>') + '<div class="col" style="gap:.4em">' +
       w.items.map(function (it, i) {
         return '<div class="rub-row"' + (i === 0 ? ' data-tap="별 눌러 점수 주기"' : '') + '><p>' + it.t + (it.d ? '<small>' + it.d + '</small>' : '') + '</p><div class="stars" data-i="' + i + '">' +
           [1, 2, 3, 4, 5].map(function (v) { return '<button type="button" data-v="' + v + '" aria-label="' + v + '점">★</button>'; }).join('') + '</div></div>';
       }).join('') + '</div><div class="rub-total"><span>총점</span><span><b data-o="sum">0</b> / ' + w.items.length * 5 + '</span></div>' +
-      '<div class="btn-row"><button class="btn ghost sm" type="button" data-act="reset">다음 발표자 평가 (초기화)</button></div>';
+      '<div class="btn-row"><button class="btn ghost sm" type="button" data-act="reset">' + (w.self ? '다시 점검하기 (초기화)' : '다음 발표자 평가 (초기화)') + '</button></div>';
     function render() {
       qsa('.stars', box).forEach(function (s) { var i = +s.dataset.i; qsa('button', s).forEach(function (b) { b.classList.toggle('on', +b.dataset.v <= sc[i]); }); });
       box.querySelector('[data-o=sum]').textContent = sc.reduce(function (a, b) { return a + b; }, 0);
     }
     qsa('.stars button', box).forEach(function (b) { b.addEventListener('click', function () { sc[+b.parentNode.dataset.i] = +b.dataset.v; render(); }); });
-    box.querySelector('[data-act=reset]').addEventListener('click', function () { sc = sc.map(function () { return 0; }); box.querySelector('.team-in').value = ''; render(); });
+    box.querySelector('[data-act=reset]').addEventListener('click', function () { sc = sc.map(function () { return 0; }); var t = box.querySelector('.team-in'); if (t) t.value = ''; render(); });
     return box;
   };
 

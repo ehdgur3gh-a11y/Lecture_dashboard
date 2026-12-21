@@ -33,7 +33,7 @@ window.LESSONS.push(
       html:
         '<div class="flow"><div class="box">복습<small>지난 회차 점검</small></div><span class="arr">→</span>' +
         '<div class="box">개념<small>핵심 원리</small></div><span class="arr">→</span>' +
-        '<div class="box">실습·짝 활동<small>도구·분석</small></div><span class="arr">→</span>' +
+        '<div class="box">개인 실습<small>도구·분석</small></div><span class="arr">→</span>' +
         '<div class="box">내 웹사이트 연결<small>결과물·아이디어 축적</small></div><span class="arr">→</span>' +
         '<div class="box">출구 질문<small>한 문장 정리</small></div></div>' +
         '<div class="cards c3">' +
@@ -56,9 +56,9 @@ window.LESSONS.push(
         items: [
           { year: '1회차 (3/2)', title: '안내', icon: '📢', body: '프로젝트 목표와 평가 항목을 확인하고, 아이디어 노트를 시작해요.' },
           { year: '12~19회차', title: '재료 만들기', icon: '🧺', body: '데이터 분석 그래프, AI 이미지·영상, 자동화 등 웹사이트에 넣을 AI 결과물을 실습하며 만들어요.' },
-          { year: '17~19회차 (5/4~5/11)', title: '주제 확정', icon: '🎯', body: '17회차에 주제 후보를 내고, 19회차에 동료 검토를 거쳐 주제를 확정해요.' },
+          { year: '17~19회차 (5/4~5/11)', title: '주제 확정', icon: '🎯', body: '17회차에 주제 후보를 내고, 19회차에 세 가지 기준으로 점검해 주제를 확정해요.' },
           { year: '20~21회차 (5/18·5/20)', title: '웹사이트 초안', icon: '🛠️', body: 'AI 코딩 도구로 HTML 초안을 만들고 GitHub Pages로 공개해요.' },
-          { year: '22~25회차', title: '보완·점검', icon: '🔍', body: '농업 AI 내용을 보강하고, 저작권·개인정보·사실 확인 기준으로 자체 점검과 동료 검토를 해요.' },
+          { year: '22~25회차', title: '보완·점검', icon: '🔍', body: '농업 AI 내용을 보강하고, 저작권·개인정보·사실 확인 기준으로 내 사이트를 스스로 점검하고 고쳐요.' },
           { year: '26~27회차 (6/8·6/10)', title: '개인 발표', icon: '🎤', body: '자기 사이트를 직접 시연하며 발표하고, 평가 항목에 따라 상호 평가해요.' }
         ]
       }
@@ -67,12 +67,12 @@ window.LESSONS.push(
       kicker: 'Q&A', title: '질의응답과 다음 시간 준비', min: 4,
       html:
         '<p class="lead">궁금한 점을 묻고, 다음 시간 준비 사항을 확인해요.</p>' +
-        '<div class="panel"><h3>📌 2회차 준비</h3><p style="margin:0">① 생성형 AI 챗봇 계정 만들기(ChatGPT·Claude·Gemini 중 1개 이상, 무료 플랜으로 시작 가능)<br>② 노트북(또는 태블릿) 지참<br>③ 2회차에는 수업 중 EBS 다큐 <b>SAPIENS 1부</b>(약 34분)를 함께 보고 토론해요.</p></div>',
+        '<div class="panel"><h3>📌 2회차 준비</h3><p style="margin:0">① 생성형 AI 챗봇 계정 만들기(ChatGPT·Claude·Gemini 중 1개 이상, 무료 플랜으로 시작 가능)<br>② 노트북(또는 태블릿) 지참<br>③ 2회차에는 수업 중 EBS 다큐 <b>SAPIENS 1부</b>(약 34분)를 보고 내 생각을 정리해요.</p></div>',
       widget: {
         type: 'reveal', cols: 2, hint: '눌러서 답 보기 👆',
         items: [
           { icon: '💻', front: '코딩을 못해도 되나요?', back: 'AI 코딩 도구로 구현해요. 다만 결과가 의도대로 동작하는지 <b>확인하고 설명할 책임</b>은 본인에게 있어요.' },
-          { icon: '👥', front: '팀 프로젝트인가요?', back: '<b>1인 1사이트</b>예요. 주제 검토·점검 단계에서 동료 피드백을 주고받아요.' },
+          { icon: '👥', front: '팀 프로젝트인가요?', back: '아니에요, <b>1인 1사이트</b>예요. 주제 정하기부터 제작·점검·발표까지 각자 혼자 해요. 수업 중 활동도 모두 개인 활동이에요.' },
           { icon: '🤖', front: 'AI가 만든 결과물을 그대로 써도 되나요?', back: '쓸 수 있지만 <b>사용한 도구·프롬프트를 밝히고</b>, 사실·출처·저작권을 확인해야 해요(평가 항목 ②·④).' },
           { icon: '🐙', front: 'GitHub 계정은 언제 필요한가요?', back: '<b>20회차 전까지</b> 만들어 두면 돼요. 웹사이트 공개(GitHub Pages)에 사용해요.' }
         ]
@@ -81,7 +81,7 @@ window.LESSONS.push(
   ],
   summary: [
     '이번 학기: <b>개요 → 모델 → 적용 → 응용</b>, 핵심 원리 이해와 전공 적용을 함께 다룬다',
-    '매 회차: <b>복습 → 개념 → 실습·짝 활동 → 내 웹사이트 연결 → 출구 질문</b>',
+    '매 회차: <b>복습 → 개념 → 개인 실습 → 내 웹사이트 연결 → 출구 질문</b>',
     '개인 프로젝트: <b>1인 1웹사이트</b>, 평가 항목은 문제와 근거·AI 사용 공개·AI 결과 확인·웹사이트 완성도·한계와 전달'
   ],
   exit: '웹사이트로 다뤄 보고 싶은 전공·생활 속 문제 후보 하나와, 그 문제에 AI가 필요하다고 생각한 이유를 한 문장으로 적어 보세요.',
@@ -92,7 +92,7 @@ window.LESSONS.push(
 {
   n: 2, part: 'Ⅰ', title: '인공지능의 전반 이해와 AI·머신러닝·딥러닝',
   subtitle: 'SAPIENS 1부로 AI의 쟁점을 짚고, 세 용어의 관계 정리하기',
-  tags: ['🎬 영상', '💬 토론', '🧩 개념'],
+  tags: ['🎬 영상', '💭 생각 정리', '🧩 개념'],
   coverMin: 2, endMin: 2,
   hook: 'AI 전문가들은 왜 “속도를 늦추자”고 말할까? 그리고 그들이 말하는 “AI”는 정확히 무엇일까?',
   goals: [
@@ -102,17 +102,17 @@ window.LESSONS.push(
   ],
   slides: [
     {
-      kicker: 'OPENER', title: '오늘의 흐름: 영상 → 토론 → 정의', min: 2,
+      kicker: 'OPENER', title: '오늘의 흐름: 영상 → 생각 정리 → 정의', min: 2,
       html:
         '<p class="lead">1회차에서 과목 흐름과 프로젝트를 확인했어요. 오늘은 AI를 둘러싼 <span class="hl">주장</span>을 먼저 보고, 그 주장에 쓰인 용어를 <b>정확히 정리</b>해요.</p>' +
-        '<div class="flow"><div class="box">SAPIENS 1부<small>34분 · 주장 메모</small></div><span class="arr">→</span><div class="box">토론<small>주장의 유형·근거 평가</small></div><span class="arr">→</span><div class="box">AI·머신러닝·딥러닝<small>정의·규칙 vs 학습</small></div></div>' +
+        '<div class="flow"><div class="box">SAPIENS 1부<small>34분 · 주장 메모</small></div><span class="arr">→</span><div class="box">생각 정리<small>주장의 유형·근거 평가</small></div><span class="arr">→</span><div class="box">AI·머신러닝·딥러닝<small>정의·규칙 vs 학습</small></div></div>' +
         '<div class="callout">왜 보는가: 뉴스 속 “AI”는 범위가 모호해요. 오늘 배우는 정의로 영상의 주장을 다시 보면 <b>어떤 기술에 대한 어떤 주장인지</b>가 분명해져요.</div>',
       layout: 'stack'
     },
     {
       kicker: 'VIDEO', title: 'SAPIENS 1부 영상 보기', min: 34, minText: '34분 (영상)',
       html:
-        '<p class="lead">영상을 보며 아래 <b>3가지</b>를 메모하세요. 토론의 근거로 써요.</p>' +
+        '<p class="lead">영상을 보며 아래 <b>3가지</b>를 메모하세요. 영상이 끝난 뒤 내 생각을 정리할 때 써요.</p>' +
         '<div class="cards" style="grid-template-columns:1fr">' +
         '<div class="card"><h4>🔍 주장 1</h4><p>전문가들이 개발 <b>속도를 늦춰야 한다는 근거</b>는 무엇인가요? 기술적 위험인지 사회적 위험인지 구분하세요.</p></div>' +
         '<div class="card"><h4>🤖 주장 2</h4><p>AI가 사람 수준에 이른 <b>과제</b> 하나. 그 과제는 목표가 분명하고 데이터가 많은가요?</p></div>' +
@@ -122,15 +122,15 @@ window.LESSONS.push(
       widget: { type: 'video', url: 'https://youtu.be/1ZSlB0GXeyI', title: 'SAPIENS 1부', file: 'part1.js' }
     },
     {
-      kicker: 'DISCUSSION', title: '영상 속 주장 평가하기', min: 6,
+      kicker: 'THINK', title: '영상 속 주장 평가하기', min: 6,
       html:
         '<div class="big-q">AI 개발, 속도를 늦춰야 할까? — 근거로 판단하기</div>' +
-        '<ul><li><b>동료와 2분</b>: 메모한 주장 하나를 골라 <b>사실 / 전망 / 가치 판단</b> 중 무엇인지 정하고, 근거가 충분한지 평가해요.</li>' +
+        '<ul><li><b>2분</b>: 메모한 주장 하나를 골라 <b>사실 / 전망 / 가치 판단</b> 중 무엇인지 정하고, 근거가 충분한지 평가해요.</li>' +
         '<li><b>2분</b>: 그 주장이 농업 현장(관개 제어, 병해 진단, 수확 로봇 등)에도 맞는지 따져 보세요. 기준: 데이터를 모을 수 있는가, 틀리면 피해가 큰가, 책임은 누구에게 있는가.</li>' +
-        '<li><b>2분</b>: 두세 쌍 발표 → OX로 정리</li></ul>' +
+        '<li><b>2분</b>: 내 결론을 한 문장으로 적고 OX로 확인해요.</li></ul>' +
         '<div class="vs"><div><h4>🤖 현재 AI의 강점</h4><ul><li>많은 데이터에서 패턴 찾기</li><li>목표가 분명한 과제를 잘 해내기</li></ul></div><div><h4>🧑 사람의 역할</h4><ul><li>목표와 가치 정하기, 문제 정의</li><li>결과 검증과 책임</li></ul></div></div>',
       widget: {
-        type: 'ox', title: '✔ 토론 정리 OX',
+        type: 'ox', title: '✔ 생각 정리 OX',
         items: [
           { q: 'AI가 “슬퍼요” 같은 문장을 쓴다면, AI가 실제로 감정을 느낀다는 증거다.', a: 'X', e: '그런 문장은 학습한 글의 패턴에서 나온 것이에요. <b>겉으로 보이는 출력</b>과 <b>속마음</b>은 구분해야 해요.' },
           { q: '같은 출처에서 데이터를 더 많이 모으면 데이터의 편향도 자연히 줄어든다.', a: 'X', e: '치우친 출처에서 더 모으면 치우침도 그대로예요. 양이 아니라 <b>대표성</b>의 문제예요(5회차).' },
@@ -205,7 +205,7 @@ window.LESSONS.push(
 {
   n: 3, part: 'Ⅰ', title: '머신러닝의 학습 방법과 AI 역사',
   subtitle: '지도·비지도·강화학습, 그리고 AI가 걸어온 70여 년',
-  tags: ['🧩 개념', '🕰️ 역사', '💬 토론'],
+  tags: ['🧩 개념', '🕰️ 역사', '💭 생각 정리'],
   hook: '신경망 아이디어는 1950년대부터 있었는데, 왜 2010년대에야 널리 쓰이게 되었을까?',
   goals: [
     '지도·비지도·강화학습을 “무엇을 보고 배우는가”로 구분하고, 전공 사례를 분류할 수 있다.',
@@ -217,7 +217,7 @@ window.LESSONS.push(
     {
       kicker: 'REVIEW', title: '지난 시간 복습', min: 5,
       html:
-        '<p class="lead">2회차의 정의와 “규칙 기반 vs 학습 기반”을 OX로 점검해요. 틀린 문항은 동료와 이유를 이야기해 보세요.</p>' +
+        '<p class="lead">2회차의 정의와 “규칙 기반 vs 학습 기반”을 OX로 점검해요. 틀린 문항은 해설을 읽고 이유를 한 줄로 적어 보세요.</p>' +
         '<div class="flow"><div class="box">AI<small>목표</small></div><span class="arr">⊃</span><div class="box">머신러닝<small>데이터로 학습</small></div><span class="arr">⊃</span><div class="box">딥러닝<small>여러 층의 신경망</small></div></div>' +
         '<div class="callout">오늘의 질문: 머신러닝은 <b>무엇을 보고</b> 배우고, AI는 <b>어떤 길</b>을 걸어왔을까?</div>',
       widget: {
@@ -251,7 +251,7 @@ window.LESSONS.push(
         '<div class="card"><span class="ic">📘</span><h4>지도</h4><p>각 입력에 붙은 <b>정답</b></p></div>' +
         '<div class="card"><span class="ic">🧺</span><h4>비지도</h4><p>정답 없이 데이터끼리의 <b>닮은 정도</b></p></div>' +
         '<div class="card"><span class="ic">🎮</span><h4>강화</h4><p>행동의 결과로 받는 <b>보상</b></p></div></div>' +
-        '<p class="small muted">분류 후 동료와: 전공 문제 하나를 골라 학습 신호를 정하고, 그 정답이나 보상을 얻는 데 드는 수고(시간·전문가·실험)를 이야기해 보세요.</p>',
+        '<p class="small muted">분류 후: 전공 문제 하나를 골라 학습 신호를 정하고, 그 정답이나 보상을 얻는 데 드는 수고(시간·전문가·실험)를 적어 보세요.</p>',
       widget: {
         type: 'sort', bins: ['지도', '비지도', '강화'],
         items: [
@@ -269,7 +269,7 @@ window.LESSONS.push(
       html:
         '<p class="lead">강화학습에서 사람은 정답 대신 <span class="hl">점수 매기는 방법(보상 함수)</span>을 정해요. 점수가 의도를 정확히 담지 못하면, AI는 의도가 아니라 점수만 올리는 허점을 찾아요 — <b>보상 해킹(reward hacking)</b>.</p>' +
         '<div class="formula">보상 = a × 뽑은 잡초 수 − b × 손상된 작물 수 − c × 에너지 사용량<br><span class="small">(a, b, c: 각 항목을 얼마나 중요하게 볼지 정하는 숫자)</span></div>' +
-        '<div class="panel"><h3>👥 동료 과제 (4분)</h3><p style="margin:0">제초 로봇의 보상을 위 형태로 설계하세요. a, b, c 중 무엇을 가장 크게 둘지 정하고 이유를 쓰세요. 이 보상에서 로봇이 찾을 수 있는 허점도 하나 적어 보세요.</p></div>',
+        '<div class="panel"><h3>✍️ 개인 과제 (4분)</h3><p style="margin:0">제초 로봇의 보상을 위 형태로 설계하세요. a, b, c 중 무엇을 가장 크게 둘지 정하고 이유를 쓰세요. 이 보상에서 로봇이 찾을 수 있는 허점도 하나 적어 보세요.</p></div>',
       widget: {
         type: 'reveal', cols: 1, hint: '설계 후 눌러서 확인 👆',
         items: [
@@ -336,11 +336,11 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'DISCUSSION', title: '10년 뒤 농업 현장의 AI', min: 8,
+      kicker: 'THINK', title: '10년 뒤 농업 현장의 AI', min: 8,
       html:
         '<div class="big-q">10년 뒤 우리 학과 졸업생의 현장에서<br>AI가 맡는 일과 사람이 맡는 일의 경계는 어디일까?</div>' +
-        '<ul><li><b>모둠 4분</b>: 한 작업(저수지 운영, 관개 일정, 수확 후 선별 등)을 골라 AI 담당 / 사람 담당을 나누고 이유를 쓰세요. 기준: 데이터를 모을 수 있는가, 틀리면 피해가 큰가, 책임은 누구에게 있는가.</li>' +
-        '<li><b>발표 3분</b>: 모둠마다 한 문장으로 공유</li>' +
+        '<ul><li><b>5분</b>: 한 작업(저수지 운영, 관개 일정, 수확 후 선별 등)을 골라 AI 담당 / 사람 담당을 나누고 이유를 쓰세요. 기준: 데이터를 모을 수 있는가, 틀리면 피해가 큰가, 책임은 누구에게 있는가.</li>' +
+        '<li><b>1분</b>: 내 결론을 한 문장으로 정리하세요.</li>' +
         '<li>기대만큼 성과가 나지 않아 다시 “AI 겨울”이 올 수 있다면, 그 이유는 무엇일까요?</li></ul>',
       widget: {
         type: 'reveal', cols: 3, hint: '검토 기준 👆',
@@ -416,7 +416,7 @@ window.LESSONS.push(
       html:
         '<p class="lead">같은 분야에서도 <span class="hl">판별 모델</span>과 <span class="hl">생성 모델</span>은 함께 쓰여요. 기준은 “답을 고르는가, 새로 만드는가”예요.</p>' +
         '<table class="simple"><tr><th></th><th>입력</th><th>출력</th></tr><tr><td>판별</td><td>잎 사진</td><td>병해 여부</td></tr><tr><td>생성</td><td>재배 기록</td><td>농가 안내문 초안</td></tr></table>' +
-        '<div class="panel"><h3>👥 동료 과제 (4분)</h3><p style="margin:0">축산·농업기계·수자원 중 하나를 골라 판별 모델 1개와 생성 모델 1개를 위 표처럼 <b>입력 → 출력</b>으로 설계하세요.</p></div>',
+        '<div class="panel"><h3>✍️ 개인 과제 (4분)</h3><p style="margin:0">축산·농업기계·수자원 중 하나를 골라 판별 모델 1개와 생성 모델 1개를 위 표처럼 <b>입력 → 출력</b>으로 설계하세요.</p></div>',
       widget: {
         type: 'reveal', cols: 2, hint: '설계 후 예시 확인 👆',
         items: [
@@ -447,8 +447,8 @@ window.LESSONS.push(
       kicker: 'UNPLUGGED', title: '다음 단어 확률 예상해 보기', min: 7,
       html:
         '<p class="lead">언어 모델은 다음 말 하나를 딱 정하지 않고, 후보마다 <b>확률</b>을 매겨요.</p>' +
-        '<ul><li><b>각자 1분</b>: “비닐하우스 안이 너무 더워서 환기창을 ___” 다음 말 후보 3개와 확률(합 = 1)을 적으세요.</li>' +
-        '<li><b>동료와 2분</b>: 서로 비교하세요. 차이는 어디서(경험, 문맥 해석) 왔나요?</li></ul>' +
+        '<ul><li><b>1분</b>: “비닐하우스 안이 너무 더워서 환기창을 ___” 다음 말 후보 3개와 확률(합 = 1)을 적으세요.</li>' +
+        '<li><b>2분</b>: 내 답을 아래 예시 확률과 비교하세요. 차이는 어디서(경험, 문맥 해석) 왔나요?</li></ul>' +
         '<table class="simple"><tr><th>후보</th><th>열었다</th><th>반쯤 열었다</th><th>닫았다</th></tr><tr><td>예시 확률</td><td>0.70</td><td>0.20</td><td>0.10</td></tr></table>',
       widget: {
         type: 'quiz',
@@ -465,7 +465,7 @@ window.LESSONS.push(
         '<p class="lead">ChatGPT · Claude · Gemini 중 하나로 두 가지를 실험하세요.</p>' +
         '<div class="panel"><h3>🧪 실험 1 — 출력 변동</h3><p style="margin:0">“토마토 농장 홍보 문구를 한 줄로 써 줘”를 <b>두 번</b> 보내고 답을 비교하세요.</p></div>' +
         '<div class="panel"><h3>🧪 실험 2 — 사실 검증</h3><p style="margin:0">우리 학과나 지역의 역사처럼 <b>잘 알려지지 않은 주제</b>를 묻고, 답에서 사실 주장 3개를 뽑아 <b>맞음 / 틀림 / 확인 불가</b>로 분류하세요.</p></div>' +
-        '<p class="small muted">로그인이 어려우면 동료와 한 화면으로 하거나 교수자 화면을 함께 봐요.</p>',
+        '<p class="small muted">로그인이 어려우면 교수자 화면을 보며 따라와도 돼요.</p>',
       widget: {
         type: 'reveal', cols: 1, hint: '실험 후 눌러서 확인 👆',
         items: [
@@ -539,7 +539,7 @@ window.LESSONS.push(
       kicker: 'REVIEW', title: '지난 시간 복습', min: 5,
       html:
         '<p class="lead">지난 시간의 기준 — <b>답을 고르는가, 새로 만드는가</b> — 로 분류하세요.</p>' +
-        '<ul><li>분류 후 동료와: 판별 모델 하나를 골라 학습할 때 쓴 입력과 정답이 무엇이었을지, <b>정답은 누가 붙였을지</b> 생각해 보세요.</li></ul>' +
+        '<ul><li>분류 후: 판별 모델 하나를 골라 학습할 때 쓴 입력과 정답이 무엇이었을지, <b>정답은 누가 붙였을지</b> 생각해 보세요.</li></ul>' +
         '<div class="callout">오늘의 질문: 판별이든 생성이든, 모델은 <b>학습 데이터</b>에서 배워요. 그 데이터가 잘못되면?</div>',
       widget: {
         type: 'sort', bins: ['판별', '생성'],
@@ -573,8 +573,8 @@ window.LESSONS.push(
       kicker: 'PRACTICE', title: '라벨링 체험과 일치율', min: 7,
       html:
         '<p class="lead">라벨(정답 표시)은 사람이 붙여요. 기준이 모호하면 사람마다 라벨이 갈리고, 모델은 그 <span class="hl">혼란까지</span> 배워요.</p>' +
-        '<ul><li><b>각자 1분</b>: 카드 앞면만 보고 “익음 / 덜 익음”을 정해 적기 → <b>동료와</b> 비교해 일치율 계산</li>' +
-        '<li>답이 갈린 카드에 대해 판정 기준을 한 문장으로 정하세요.</li></ul>' +
+        '<ul><li><b>2분</b>: 카드 앞면만 보고 “익음 / 덜 익음”을 적고, 망설인 카드에 표시하세요.</li>' +
+        '<li>망설인 카드의 판정 기준을 한 문장으로 정하세요. 실무에서는 두 사람이 따로 라벨을 붙여 <b>일치율</b>로 기준이 분명한지 확인해요.</li></ul>' +
         '<div class="formula">일치율 = 두 사람의 답이 같은 개수 ÷ 전체 개수<br>예) 20개 중 16개 같음 → 16 ÷ 20 = 80%</div>',
       widget: {
         type: 'reveal', cols: 2, hint: '내 답을 적은 뒤 눌러 보기 👆',
@@ -592,7 +592,7 @@ window.LESSONS.push(
         '<p class="lead">구글의 웹 도구 <b>Teachable Machine</b>으로 코딩 없이 <span class="hl">이미지 분류 모델</span>을 만들어요. 이미 사진을 많이 배운 모델을 재활용하기 때문에(<b>전이학습</b>) 적은 사진으로도 학습돼요.</p>' +
         '<div class="panel"><h3>🌐 접속 주소</h3><p style="margin:0"><code>teachablemachine.withgoogle.com</code></p></div>' +
         '<div class="callout"><b>🔬 데이터 실험</b> — ① 한 클래스 10장 vs 다른 클래스 50장 이상 ② 배경·조명 바꾸기 ③ 학습하지 않은 물건 비추기. 각 조건에서 결과가 어떻게 달라지는지 기록하세요.</div>' +
-        '<p class="small muted">웹캠이 없으면 [업로드]로 사진 파일을 넣어도 돼요. 2~3명이 한 컴퓨터로 해도 좋아요.</p>',
+        '<p class="small muted">웹캠이 없으면 [업로드]로 사진 파일을 넣어도 돼요.</p>',
       widget: {
         type: 'steps', intro: '[다음 단계]를 눌러 따라 하세요. 예시: 펜 vs 지우개, 사과 vs 귤',
         steps: [
@@ -608,14 +608,14 @@ window.LESSONS.push(
     {
       kicker: 'DEBRIEF', title: '실험 결과 해석: 데이터가 바꾼 것', min: 7,
       html:
-        '<p class="lead">모둠별로 <b>무엇을 바꿨을 때 결과가 어떻게 달라졌는지</b> 공유하고 이유를 설명하세요.</p>' +
+        '<p class="lead">내 실험에서 <b>무엇을 바꿨을 때 결과가 어떻게 달라졌는지</b> 표에 적고 이유를 생각해 보세요.</p>' +
         '<table class="simple"><tr><th>바꾼 조건</th><th>관찰한 결과</th></tr>' +
         '<tr><td>📉 사진 수 (10장 vs 50장)</td><td>__________</td></tr>' +
         '<tr><td>🖼️ 배경·조명</td><td>__________</td></tr>' +
         '<tr><td>❓ 학습하지 않은 물건</td><td>__________</td></tr></table>' +
         '<p class="small muted">생각해 볼 점: 미리보기에서 확인한 것은 학습 때와 같은 조건이에요. 이것으로 실력을 평가했다고 할 수 있을까요? → 다음 슬라이드</p>',
       widget: {
-        type: 'reveal', cols: 1, hint: '발표 후 눌러서 원리 확인 👆',
+        type: 'reveal', cols: 1, hint: '적은 뒤 눌러서 원리 확인 👆',
         items: [
           { icon: '📉', front: '사진이 적은 클래스는?', back: '배운 예시가 적어 판정이 불안정하고, 애매한 입력은 사진이 많은 쪽으로 기울기 쉬워요. → <b>클래스 불균형</b>' },
           { icon: '🖼️', front: '배경을 바꿨더니 틀렸다면?', back: '물건이 아니라 배경을 보고 판정했을 가능성이 커요. 늑대·허스키 사례와 같은 <b>지름길 학습</b>이에요. → 배경을 다양하게 수집' },
@@ -650,14 +650,14 @@ window.LESSONS.push(
       kicker: 'PROJECT', title: '🌐 내 웹사이트 — 데이터 계획 세우기', min: 9,
       html:
         '<p class="lead">웹사이트에 넣을 AI 결과물도 <span class="hl">데이터 계획</span>에서 시작해요. 아이디어 노트의 문제 하나로 데이터 계획을 세우세요.</p>' +
-        '<ul><li><b>각자 5분</b>: 오른쪽 5단계에 답하며 계획 작성</li>' +
-        '<li><b>2분</b>: 동료와 계획을 바꿔 보고 대표성·누수·권리 측면의 빈틈을 하나씩 지적</li>' +
+        '<ul><li><b>5분</b>: 오른쪽 5단계에 답하며 계획 작성</li>' +
+        '<li><b>2분</b>: 내 계획을 다시 읽고 대표성·누수·권리 측면의 빈틈을 하나씩 찾아 고치기</li>' +
         '<li>Teachable Machine 모델은 [모델 내보내기]로 <b>공유 링크</b>를 만들 수 있어, 웹사이트에 연결할 수도 있어요.</li></ul>',
       widget: {
         type: 'steps', intro: '[다음 단계]를 눌러 질문에 하나씩 답해 보세요. 예: 학교 텃밭의 잡초 구분',
         steps: [
           { icon: '🎯', title: '목표', body: '모델이 무엇을 판별(또는 생성)하나요? 입력과 출력을 정해요. 예: “텃밭 사진 → 잡초 / 작물”' },
-          { icon: '🏷️', title: '라벨 기준', body: '클래스 정의와 애매한 사례의 판정 기준을 글로 정해요. 2명이 일부를 따로 라벨링해 일치율을 확인하면 좋아요.' },
+          { icon: '🏷️', title: '라벨 기준', body: '클래스 정의와 애매한 사례의 판정 기준을 글로 정해요. 실무에서는 두 사람이 따로 라벨링해 일치율을 확인해요.' },
           { icon: '📦', title: '양·균형·시간', body: '클래스별 사진 수를 비슷하게 맞춰요. 라벨링 시간도 어림해요. 예) 600장 × 장당 6초 = 3,600초 = 1시간' },
           { icon: '🌈', title: '대표성·분할', body: '날씨·시간·거리·각도·장소를 실제 사용 환경처럼 담고, 학습/검증/시험을 장소·개체 단위로 나눠 누수를 막아요.' },
           { icon: '🔒', title: '권리·개인정보', body: '직접 찍은 사진인가요? 타인의 사진이나 사람 얼굴이 들어가면 <b>동의와 이용 허락</b>이 필요해요.' }
