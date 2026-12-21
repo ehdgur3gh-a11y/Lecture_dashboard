@@ -621,26 +621,26 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 만나는 LLM', min: 8, minText: '약 8분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 만나는 트랜스포머', min: 11, minText: '약 11분 (영상)',
       html:
-        '<p class="lead">ChatGPT가 답을 만드는 과정을 먼저 봐요. 어려운 말은 넘어가도 돼요. 이 영상의 내용을 오늘 하나씩 배워요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 3Blue1Brown 한국어 · 7분 54초</p>',
+        '<p class="lead">ChatGPT의 바탕이 된 <b>트랜스포머</b>가 어떻게 태어났는지 봐요. ‘은행’이라는 단어에 주목하세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: EBS 다큐프라임 · 10분 21초<br>2회차에 본 다큐 SAPIENS의 다른 장면이에요. 영어 인터뷰에는 한국어 자막이 나와요.</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/HnvitMTkXro', title: 'LLM 설명 (요약버전)', file: 'part2.js' },
+        { type: 'video', url: 'https://youtu.be/YXLWe_pqmjU', title: '현재의 AI 대혁명은 바로 이 논문에서 시작됐다', file: 'part2.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🎲', front: '같은 질문에도 답이 매번 다를 수 있는 이유는?', back: '늘 확률이 가장 높은 단어만 고르지 않고, <b>가끔 확률이 조금 낮은 단어도 골라요</b>. 그래서 답이 달라져요.' },
-            { icon: '❄️', front: '‘눈’이라는 단어의 뜻은 어떻게 정해지나요?', back: '<b>어텐션</b>이 주변 단어를 참고해요. ‘내린다’가 있으면 하늘에서 내리는 눈, ‘보는’이 있으면 사람의 눈이에요.' }
+            { icon: '🍂', front: '‘은행’이 나무 열매라는 것을 AI는 어떻게 아나요?', back: '같은 문장의 <b>‘가을’과 ‘단풍’</b>에 주목해요. 이렇게 관련 있는 단어를 참고하는 방법이 <b>어텐션</b>이에요.' },
+            { icon: '⚡', front: '트랜스포머는 예전 방식과 무엇이 다른가요?', back: '예전에는 한 단어씩 읽어 글이 길면 앞부분을 잊었어요. 트랜스포머는 단어들의 관계를 <b>한꺼번에</b> 계산해 더 빠르고 정확해요.' }
           ]
         }
       ]
     },
     {
-      kicker: 'TRANSFORMER', title: '트랜스포머: 문맥을 계산하는 어텐션', min: 6,
+      kicker: 'TRANSFORMER', title: '트랜스포머: 문맥을 계산하는 어텐션', min: 5,
       html:
-        '<p class="lead">“배”의 뜻은 <b>문맥</b>이 정해요. <b>트랜스포머</b>(2017)는 문장 속 각 단어가 다른 단어를 얼마나 참고할지 계산해요. 이것이 <span class="hl">어텐션(attention)</span>이에요.</p>' +
+        '<p class="lead">영상의 ‘은행’처럼 “배”의 뜻도 <b>문맥</b>이 정해요. <b>트랜스포머</b>(2017)는 문장 속 각 단어가 다른 단어를 얼마나 참고할지 계산해요. 이것이 <span class="hl">어텐션(attention)</span>이에요.</p>' +
         '<p class="small">오른쪽에서 진한 단어일수록 “배”의 뜻을 정할 때 많이 참고한 단어예요(설명용 예시 값).</p>' +
         '<div class="callout">GPT의 T가 바로 트랜스포머(Transformer)예요.</div>',
       widget: {
@@ -653,7 +653,7 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'ACTIVITY', title: '문맥에 따라 뜻이 바뀌는 단어', min: 7,
+      kicker: 'ACTIVITY', title: '문맥에 따라 뜻이 바뀌는 단어', min: 6,
       html:
         '<p class="lead">어텐션 덕분에 같은 단어도 <b>문맥에 따라 다르게</b> 이해돼요. 농업 용어에도 이런 단어가 많아요.</p>' +
         '<ol><li>카드를 열기 전에 뜻을 정하는 <b>단서 단어</b>를 먼저 찾아보세요.</li>' +
