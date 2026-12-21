@@ -14,6 +14,23 @@ window.LESSONS.push(
   ],
   slides: [
     {
+      kicker: 'VIDEO', title: '영상으로 만나는 인공 신경망', min: 8, minText: '약 8분 (영상)',
+      html:
+        '<p class="lead">오늘 배울 내용을 그림으로 먼저 만나요. 처음 듣는 말이 나와도 괜찮아요. 아래 <b>2가지</b>만 찾아보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: Schole Play · 7분 50초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/DvUfTVdnSRc', title: '인공 신경망 쉽게 이해하기', file: 'part2.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🏭', front: '신경망의 3단계 조립 라인은 무엇인가요?', back: '<b>입력층</b>(데이터가 들어옴) → <b>은닉층</b>(특징을 찾음) → <b>출력층</b>(결론을 냄). 은닉층을 여러 겹 쌓은 것이 <b>딥러닝</b>이에요.' },
+            { icon: '👂', front: '영상은 ‘가중치’를 무엇에 비유했나요?', back: '여러 친구 중 <b>어떤 친구의 말을 더 귀담아듣는지</b>에 비유했어요. 중요한 정보일수록 가중치가 커요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'CONCEPT', title: '생물학적 뉴런에서 인공 뉴런으로', min: 6,
       html:
         '<p class="lead"><b>인공 뉴런</b>은 입력마다 중요도(<b>가중치</b>)를 곱해 모두 더하고(<b>가중합</b>), <b>편향</b>을 더한 뒤 <b>활성화 함수</b>로 출력을 정해요.</p>' +
@@ -293,6 +310,23 @@ window.LESSONS.push(
           answer: 0,
           explain: '보폭이 너무 커서 최솟값을 지나쳐 점점 멀어지는(발산) 모습이에요. 학습률을 줄여 보세요.',
           hint: '학습률이 너무 작으면 손실은 어떻게 변하나요?'
+        }
+      ]
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 보는 역전파', min: 5, minText: '약 5분 (영상)',
+      html:
+        '<p class="lead">AI가 틀린 답에서 어떻게 배우는지 봐요. 계산에 들어가기 전에 <b>큰 그림</b>만 잡으면 돼요.</p>' +
+        '<p class="muted small" style="margin:0">출처: Deep Nexus One · 3분 56초<br>‘기울기 소실’, ‘배치 정규화’ 같은 말은 몰라도 괜찮아요.</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/DO6NI2Bzm0w', title: 'AI가 실수에서 배우는 놀라운 방법', file: 'part2.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📝', front: '영상은 역전파를 무엇에 비유했나요?', back: '틀린 <b>수학 문제를 마지막 단계부터 거꾸로</b> 확인하는 것. 어디에서 잘못됐는지 찾아 그 부분을 고쳐요.' },
+            { icon: '⛰️', front: '공이 산비탈을 굴러 내려가는 그림은 무엇을 뜻하나요?', back: '<b>오차가 작아지는 쪽</b>으로 조금씩 옮겨 가는 <b>경사 하강법</b>이에요.' }
+          ]
         }
       ]
     },
@@ -649,6 +683,23 @@ window.LESSONS.push(
           answer: 1,
           explain: 'base model은 그 문장 뒤에 올 법한 글을 이어 써요. 정리된 답변이나 “모르겠다”는 응답은 <b>추가 학습</b>으로 익힌 행동이에요.',
           hint: '사전학습의 목표는 무엇이었나요?'
+        }
+      ]
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 정리하는 LLM', min: 8, minText: '약 8분 (영상)',
+      html:
+        '<p class="lead">지금까지 배운 <b>토큰 예측 · 사전학습 · 어텐션</b>이 영상 하나에 모두 나와요. 배운 말이 나올 때마다 표시해 보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 3Blue1Brown 한국어 · 7분 54초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/HnvitMTkXro', title: 'LLM 설명 (요약버전)', file: 'part2.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🎲', front: '같은 질문에도 답이 매번 다를 수 있는 이유는?', back: '늘 확률이 가장 높은 단어만 고르지 않고, <b>가끔 확률이 조금 낮은 단어도 골라요</b>. 그래서 답이 달라져요.' },
+            { icon: '❄️', front: '‘눈’이라는 단어의 뜻은 어떻게 정해지나요?', back: '<b>어텐션</b>이 주변 단어를 참고해요. ‘내린다’가 있으면 하늘에서 내리는 눈, ‘보는’이 있으면 사람의 눈이에요.' }
+          ]
         }
       ]
     },

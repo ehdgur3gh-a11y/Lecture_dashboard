@@ -240,6 +240,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 보는 그래프의 함정', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">숫자는 맞는데 그림이 사람을 속일 수 있어요. 광고 속 그래프에서 <b>무엇이 이상한지</b> 찾아보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 수학이 보여 · 3분 1초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/erddgnm-i1E', title: '뉴스 그래프는 이렇게 당신을 속입니다', file: 'part3.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🍪', front: '과자 광고의 막대가 세 배나 높아 보인 이유는?', back: '세로축이 0이 아니라 <b>46에서 시작</b>했어요. 실제로는 52명과 48명, <b>4명 차이</b>예요.' },
+            { icon: '📈', front: '세로축을 자르면 언제나 거짓말인가요?', back: '아니에요. <b>꺾은선그래프</b>는 오르내림을 보는 그래프라서, <b>잘랐다고 표시하면</b> 괜찮아요. 막대그래프는 0에서 시작해야 해요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'CHECK', title: '그래프도 거짓말을 할 수 있어요', min: 7,
       html:
         '<p class="lead">같은 데이터도 <b>축 · 범위 · 선택</b>에 따라 다르게 읽혀요. 아래 세 가지 왜곡을 기준으로 각 진술을 판단하세요.</p>' +
@@ -373,6 +390,23 @@ window.LESSONS.push(
           '🏠 집': ['.....##.....', '....####....', '...######...', '..########..', '.##########.', '############', '.##......##.', '.##......##.', '.##..##..##.', '.##..##..##.', '.##..##..##.', '.##########.']
         }
       }
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 보는 이미지 인식', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">숫자로 바뀐 사진에서 AI가 어떻게 고양이를 찾는지 봐요. 영상의 <b>필터</b>가 다음 화면에서 배울 <b>커널</b>이에요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 앎앎상점 · 2분 33초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/l1wCNeM81WM', title: 'AI는 사진 속 고양이를 어떻게 알아볼까?', file: 'part3.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🔎', front: '‘작은 돋보기(필터)’는 무엇을 찾나요?', back: '필터마다 찾는 <b>특징</b>이 달라요. 세로선, 가로선, 모서리처럼요. 층이 깊어지면 눈이나 귀 같은 모양을 찾아요.' },
+            { icon: '🎓', front: '필터가 무엇을 찾을지는 누가 정하나요?', back: '사람이 정해 주지 않아요. 수많은 사진으로 예측하고 틀린 만큼 고치면서 <b>학습으로</b> 정해져요.' }
+          ]
+        }
+      ]
     },
     {
       kicker: 'WORKED EXAMPLE', title: '합성곱: 커널로 계산하는 가중합', min: 6,
@@ -516,6 +550,23 @@ window.LESSONS.push(
           { icon: '🕵️', front: '정확도 88%, 재현율 50%라면?', back: '병든 잎의 절반을 놓쳐요. 병해 진단에서는 <b>재현율</b>을 함께 봐야 해요.' }
         ]
       }
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 보는 그림 AI의 원리', min: 7, minText: '약 7분 (영상)',
+      html:
+        '<p class="lead">그림 AI의 원리를 보고, 실험 5가지에서 AI가 <b>잘하는 일과 못하는 일</b>을 나눠 적어 보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: AI 콘텐츠 랩 · 6분 19초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/X0O1EExMazg', title: 'AI 그림은 어떻게 그려질까? 원리 + 실험 5가지', file: 'part3.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📺', front: 'AI는 그림을 어디에서 시작해 그리나요?', back: '지지직거리는 화면 같은 <b>노이즈</b>에서 시작해, 프롬프트에 맞게 조금씩 걷어내요. 인터넷 그림을 찾아 붙이는 것이 아니에요.' },
+            { icon: '🍎', front: '사과 7개와 지하철 노선도 실험은 어떻게 됐나요?', back: '사과는 <b>8개</b>가 나왔고, 노선도에는 <b>없는 역</b>이 생겼어요. 분위기는 잘 그리지만 <b>개수와 사실</b>에는 약해요.' }
+          ]
+        }
+      ]
     },
     {
       kicker: 'GENERATION', title: '확산 모델: 노이즈를 조금씩 걷어낸다', min: 7,
@@ -707,6 +758,23 @@ window.LESSONS.push(
           { icon: '🍓', front: '수확·선별 로봇', back: '카메라로 과일 위치를 추적하며 <b>로봇 팔</b>의 경로를 계속 보정해요.' }
         ]
       }
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 보는 축사 CCTV AI', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">영상 인식 AI가 실제 농가에서 쓰이는 모습이에요. 다음 화면에서 이 시스템의 <b>속</b>을 들여다봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: B tv 뉴스 (2026.10.8) · 3분 26초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/jh9gFQBTAEs', title: 'CCTV가 소를 살핀다…축사에도 들어온 AI', file: 'part3.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '🐄', front: 'AI가 CCTV로 찾아내는 상황은 무엇인가요?', back: '<b>발정 징후, 분만, 쓰러짐</b>처럼 짧은 시간에 지나가거나 밤에 일어나 놓치기 쉬운 상황이에요.' },
+            { icon: '📊', front: '‘정확도 95% 이상’은 누가 잰 값인가요?', back: '<b>개발 업체가 스스로 평가한</b> 값이에요. 다른 농가에서도 그런지는 따로 확인해야 해요.' }
+          ]
+        }
+      ]
     },
     {
       kicker: 'CASE STUDY', title: '축사 CCTV AI, 속을 들여다보면', min: 7,
@@ -979,6 +1047,23 @@ window.LESSONS.push(
           { text: '내 컴퓨터 폴더의 사진을 날짜별로 정리하기', bin: 1, why: '파일에 접근하는 도구가 필요해요.' }
         ]
       }
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 만나는 MCP', min: 5, minText: '약 5분 (영상)',
+      html:
+        '<p class="lead">AI에게 <b>카카오톡</b>을 연결해 메시지를 보내는 모습을 봐요. 다음 시간 실습과 같은 내용이에요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 한입AI사전 · 4분 12초<br>영상 뒷부분의 ‘스킬’, ‘플러그인’은 몰라도 괜찮아요.</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/_UxNU8RWJPY', title: 'MCP란? MCP 서버 뜻과 원리', file: 'part3.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📱', front: 'AI 에이전트와 MCP 서버를 무엇에 비유했나요?', back: 'AI 에이전트는 <b>폰을 쓰는 사람</b>, MCP 서버는 <b>그 폰에 까는 앱</b>이에요. 앱을 깔아야 카톡을 보낼 수 있어요.' },
+            { icon: '🔐', front: '연결하기 전에 꼭 확인할 것은?', back: '<b>무엇을 허락하는지</b>예요. 허락한 범위 안에서 AI가 내 정보를 읽거나 메시지를 보낼 수 있어요.' }
+          ]
+        }
+      ]
     },
     {
       kicker: 'CONCEPT', title: 'MCP: AI 앱과 도구를 잇는 표준 약속', min: 5,

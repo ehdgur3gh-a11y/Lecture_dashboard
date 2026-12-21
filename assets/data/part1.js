@@ -280,6 +280,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 보는 AI의 역사', min: 7, minText: '약 7분 (영상)',
+      html:
+        '<p class="lead">AI가 어떻게 여기까지 왔는지 영상으로 먼저 훑어봐요. 보면서 아래 <b>2가지</b>를 메모하세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: VOA 한국어 · 6분 14초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/iEdogPb7mBE', title: '인공지능, AI의 역사', file: 'part1.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📅', front: '‘인공지능’이라는 말은 언제, 어디에서 만들어졌나요?', back: '<b>1956년 미국 다트머스 대학</b>에 모인 수학자와 컴퓨터 과학자들이 만들었어요.' },
+            { icon: '🧠', front: '신경망 연구는 무엇에서 아이디어를 얻었나요?', back: '<b>사람의 뇌</b>예요. 규칙을 하나하나 넣어 주는 대신, 뉴런 사이의 <b>연결 강도를 바꾸며</b> 배우는 방식이에요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'HISTORY', title: '한눈에 보는 AI 역사', min: 8,
       html: '',
       layout: 'stack',
@@ -568,6 +585,23 @@ window.LESSONS.push(
           { icon: '🌙', front: '맑은 낮 사진만 학습한 병해 진단 앱', back: '흐린 날·저녁 사진에서 오진이 늘어요. → 학습 환경과 사용 환경이 다른 문제. 실제 사용 조건을 데이터에 담아야 해요.' }
         ]
       }
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 보는 데이터 편향', min: 5, minText: '약 5분 (영상)',
+      html:
+        '<p class="lead">치우친 데이터로 배운 AI에게 실제로 어떤 일이 있었는지 봐요. 보면서 아래 <b>2가지</b>를 메모하세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: KBS (2025.11.4) · 3분 45초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/NxIEHHR-0zg', title: 'AI는 편견에서 자유로울 수 있을까?', file: 'part1.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📋', front: '아마존이 AI 채용 시스템을 없앤 이유는?', back: '과거 채용 데이터로 배운 AI가 <b>주로 남성을 추천</b>하고 여성 지원자에게 불리한 판단을 했기 때문이에요.' },
+            { icon: '🛠️', front: '편향을 줄이려고 기업은 무엇을 했나요?', back: '<b>데이터를 다시 정비</b>했어요. 다양한 인종과 표정을 고르게 학습시키자 정확도도 올라갔어요. 앞에서 배운 <b>대표성</b>이에요.' }
+          ]
+        }
+      ]
     },
     {
       kicker: 'PRACTICE', title: '라벨링 체험과 일치율', min: 7,

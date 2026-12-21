@@ -427,6 +427,23 @@ window.LESSONS.push(
       }
     },
     {
+      kicker: 'VIDEO', title: '영상으로 보는 물 예측 AI', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">저수지와 비슷하게 <b>땅속 물의 높이</b>를 예측한 사례예요. 예측 기간이 길어지면 어떻게 되는지 적어 보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: SBS (2021.2, 당시 소식) · 2분 58초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/HzEBBfwin9Q', title: '제주, AI로 지하수위 예측 첫 성공…남은 과제는?', file: 'part4.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📉', front: '하루, 한 달, 1년 예측은 각각 얼마나 맞았나요?', back: '실제와 <b>하루 99% → 한 달 93% → 1년 50%대</b>로 일치했어요. 먼 미래일수록 맞히기 어려워요.' },
+            { icon: '🗂️', front: '제주 전역으로 넓히기 어려운 이유는?', back: '<b>데이터가 부족</b>해서예요. 물 사용량 자료가 길어야 5년 정도이고, 개인 관정은 기록이 없었어요.' }
+          ]
+        }
+      ]
+    },
+    {
       kicker: 'CHECK', title: '개념 확인: 예측 오차와 예측 범위', min: 5,
       html:
         '<table class="simple"><tr><th>일</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>' +
@@ -507,6 +524,23 @@ window.LESSONS.push(
           { q: '저수지 계산에서 증발을 빼먹으면 여름철 물의 양을 실제보다 많게 예측하게 된다.', a: 'O', e: '빠져나가는 물을 빼지 않았으니 그만큼 많게 나와요. 증발이 큰 여름일수록 더 틀려요.' }
         ]
       }
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 보는 병해충 진단 AI', min: 4, minText: '약 4분 (영상)',
+      html:
+        '<p class="lead">농촌진흥청이 만든 <b>병해충 진단 앱</b>이에요. 사진 한 장으로 무엇을 알려 주는지 봐요.</p>' +
+        '<p class="muted small" style="margin:0">출처: NBS 한국농업방송 (2023.8, 당시 소식) · 3분 26초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/vawTkK08_Kk', title: 'AI로 농작물 병해충 신속 진단하는 서비스 개시 ‘눈앞’', file: 'part4.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '📸', front: '농민에게 어떤 점이 좋아지나요?', back: '기관에 문의하지 않고 <b>현장에서 바로</b> 진단과 방제 정보를 볼 수 있어요. 초보 농부에게 특히 도움이 돼요.' },
+            { icon: '🤔', front: '‘정확도 96.6%’만 보고 믿어도 될까요?', back: '아직 일러요. <b>실험에서 나온 값</b>이라 실제 밭의 사진은 다를 수 있어요. 어떤 병을 놓치는지도 봐야 해요. 뒤에서 배워요.' }
+          ]
+        }
+      ]
     },
     {
       kicker: 'FLOW', title: '병해충 진단 AI는 이렇게 일해요', min: 5,
@@ -717,6 +751,23 @@ window.LESSONS.push(
           { key: 'cond', label: '조건', options: ['한 명만 만들어 줘.', '서로 다른 4명을 만들어 줘.', '서로 다른 4명을 만들되, 나이·성별·지역이 고르게 드러나게 해 줘.'] }
         ]
       }
+    },
+    {
+      kicker: 'VIDEO', title: '영상으로 보는 AI와 저작권', min: 6, minText: '약 6분 (영상)',
+      html:
+        '<p class="lead">AI로 만든 이미지를 그냥 써도 될까요? 영상 속 <b>OX 퀴즈</b>도 함께 풀어 보세요.</p>' +
+        '<p class="muted small" style="margin:0">출처: 한국저작권위원회 저작권TV (2026.9) · 5분 57초</p>',
+      layout: 'split-r',
+      widget: [
+        { type: 'video', url: 'https://youtu.be/gfYMYPQsjaY', title: '슬기로운 저작권 생활: AI 콘텐츠의 저작권', file: 'part4.js' },
+        {
+          type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
+          items: [
+            { icon: '✍️', front: '프롬프트 한 줄로 만든 그림은 내 저작물인가요?', back: '그렇게 보기 <b>어려울 수 있어요</b>. 사람이 기획하고 고치고 다듬으며 <b>창작적으로 참여했는지</b>가 중요해요.' },
+            { icon: '✅', front: 'AI 콘텐츠를 쓰기 전에 볼 3가지는?', back: '① 사람의 <b>창작적 참여</b> ② 기존 작품과 <b>너무 비슷하지 않은지</b> ③ 서비스 <b>약관과 이용 범위</b>' }
+          ]
+        }
+      ]
     },
     {
       kicker: 'COPYRIGHT', title: '저작권 OX — 이건 괜찮을까?', min: 7,
