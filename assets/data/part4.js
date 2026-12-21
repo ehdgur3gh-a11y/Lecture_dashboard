@@ -33,7 +33,7 @@
     '  .row { display: flex; gap: 12px; flex-wrap: wrap; }  /* 나란히 놓기 */\n' +
     '  .card { flex: 1; min-width: 80px; background: #eef4ff; padding: 14px; border-radius: 12px; text-align: center; }\n' +
     '  .card b { display: block; font-size: 28px; color: #2b59e8; }\n</style>\n</head>\n<body>\n  <h2>📡 하우스 센서</h2>\n  <div class="row">\n' +
-    '    <div class="card">🌡️ 온도<b>24℃</b></div>\n    <div class="card">💧 습도<b>65%</b></div>\n    <div class="card">🪴 토양 수분<b>55%</b></div>\n  </div>\n</body>\n</html>';
+    '    <div class="card">🌡️ 온도<b>24℃</b></div>\n    <div class="card">💧 습도<b>65%</b></div>\n    <div class="card">🌿 토양 수분<b>55%</b></div>\n  </div>\n</body>\n</html>';
   window.__EX_CSS = { '글자 색·크기': CSS_TEXT, '상자 꾸미기': CSS_BOX, '나란히 배치': CSS_FLEX };
 
   /* 발표(26·27회차) 공통 평가표 */
@@ -404,7 +404,7 @@ window.LESSONS.push(
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
             { icon: '📡', front: '온실의 센서는 무엇을 재나요?', back: '온도, 햇빛의 양, 물의 양, 바람 방향이에요. <b>초 단위</b>로 재서 중앙컴퓨터로 보내요.' },
-            { icon: '🪟', front: '온실이 더워지면 어떻게 되나요?', back: '컴퓨터가 <b>지붕을 열고</b> 이산화탄소도 넣어 줘요. <b>재고 → 판단하고 → 움직이는</b> 이 순서를 오늘 자세히 배워요.' }
+            { icon: '🏠', front: '온실이 더워지면 어떻게 되나요?', back: '컴퓨터가 <b>지붕을 열고</b> 이산화탄소도 넣어 줘요. <b>재고 → 판단하고 → 움직이는</b> 이 순서를 오늘 자세히 배워요.' }
           ]
         }
       ]
