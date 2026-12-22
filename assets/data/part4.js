@@ -304,7 +304,7 @@ window.LESSONS.push(
       kicker: 'MY BUILD', title: '내 웹사이트 만들고 배포하기', min: 18,
       html:
         '<p class="lead">이제 각자 <span class="hl">프로젝트 사이트</span>를 만들어요. 앞에서 연습한 순서를 그대로 반복하면 돼요.</p>' +
-        '<div class="panel"><h3>✅ 오늘 수업 안에 끝낼 것</h3><ul><li>5개 구역이 보이는 <b>index.html</b> 초안 (내용은 아직 빈칸이어도 OK)</li><li>GitHub Pages <b>공개 주소</b>가 내 휴대폰에서도 열림</li><li>주소를 학교 온라인 강의실(LMS)에 올리기</li></ul></div>' +
+        '<div class="panel"><h3>✅ 오늘 수업 안에 끝낼 것</h3><ul><li>5개 구역이 보이는 <b>index.html</b> 초안 (내용은 아직 빈칸이어도 OK)</li><li>GitHub Pages <b>공개 주소</b>가 내 휴대폰에서도 열림</li><li>내 사이트 주소를 노트에 적어 두기</li></ul></div>' +
         '<div class="callout warn">이미지 파일 이름은 <b>영어·숫자</b>로, 코드 속 이름과 <b>대소문자까지 똑같이</b> 맞춰요. GitHub Pages는 대소문자를 구분하므로, 다르면 그림이 표시되지 않아요.</div>',
       widget: {
         type: 'steps', intro: '각자 내 계정으로 진행해요. 막히면 화면을 캡처해 AI에게 묻거나 손을 들어 질문하세요.',
@@ -336,9 +336,9 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: '🌐 SELF CHECK', title: '주소 올리고 내 사이트 첫 점검하기', min: 4,
+      kicker: '🌐 SELF CHECK', title: '내 사이트 첫 점검하기', min: 4,
       html:
-        '<p class="lead">내 주소를 <b>학교 온라인 강의실(LMS)</b>에 올리고, <b>처음 온 방문자의 눈</b>으로 내 사이트를 점검해요.</p>' +
+        '<p class="lead">휴대폰으로 내 주소를 열고, <b>처음 온 방문자의 눈</b>으로 내 사이트를 점검해요.</p>' +
         '<div class="panel"><h3>📝 점검 메모</h3><ul><li>👍 잘된 점 1개 — 어느 구역의 무엇이, 왜 좋은지</li><li>💡 고칠 점 1개 — 구체적 위치와 고칠 방법</li></ul></div>',
       widget: {
         type: 'reveal', cols: 3, hint: '눌러서 점검 메모 예시 보기 👆',
