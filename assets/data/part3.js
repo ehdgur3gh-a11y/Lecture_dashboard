@@ -89,7 +89,7 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 평균의 함정', min: 5, minText: '약 5분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 평균의 함정', min: 6, minText: '약 6분 (영상)',
       html:
         '<p class="lead">소득만큼 키가 커지는 사람들이 1시간 동안 행진해요. <b>평균 키인 사람</b>은 언제쯤 지나갈까요?</p>' +
         '<p class="muted small" style="margin:0">출처: EBS 클립뱅크 · 4분 40초<br>화면의 글자를 읽으며 보세요.</p>',
@@ -258,7 +258,7 @@ window.LESSONS.push(
       }
     },
     {
-      kicker: 'VIDEO', title: '영상으로 보는 그래프의 힘', min: 5, minText: '약 5분 (영상)',
+      kicker: 'VIDEO', title: '영상으로 보는 그래프의 힘', min: 6, minText: '약 6분 (영상)',
       html:
         '<p class="lead">나이팅게일은 800쪽이 넘는 보고서를 <b>그래프</b>로 바꿔 사람들을 설득했어요. 무엇이 보였을까요?</p>' +
         '<p class="muted small" style="margin:0">출처: EBS 「즐거운 수학 EBS MATH」 · 5분 1초</p>',
@@ -485,7 +485,7 @@ window.LESSONS.push(
       kicker: 'DATA TRAP', title: '정확도 98%의 함정: 지름길 학습과 재현율', min: 6,
       html:
         '<p class="lead">AI는 우리가 원한 특징 대신 <b>구분하기 쉬운 엉뚱한 단서</b>를 배울 수 있어요. 이를 <b>지름길 학습</b>이라고 해요.</p>' +
-        '<div class="panel"><h3>🔬 사례</h3><p style="margin:0">흰 종이 위 병든 잎과 밭의 건강한 잎으로 학습 → 같은 조건 시험에서 정확도 98%. 그런데 <b>밭에서 찍은 200장</b>(병든 잎 40장)으로 시험하니 병든 잎을 <b>20장만</b> 찾았어요. 전체 정확도는 그래도 88%예요.</p></div>' +
+        '<div class="panel"><h3>🔬 사례</h3><p style="margin:0">흰 종이 위 병든 잎과 밭의 건강한 잎으로 학습 → 같은 조건 시험에서 정확도 98%. 그런데 <b>밭에서 찍은 200장</b>(병든 잎 40장)으로 시험하니 병든 잎을 <b>20장만</b> 찾았고, 건강한 잎 4장은 병으로 잘못 봤어요. 그래도 전체 정확도는 88%(200장 중 176장)예요.</p></div>' +
         '<div class="callout"><b>재현율</b>(recall) = 실제 병든 잎 중에서 AI가 찾아낸 비율. 놓친 병은 번지므로 병해 진단에서는 재현율이 특히 중요해요.</div>',
       widget: {
         type: 'quiz', q: '밭 시험에서 이 AI의 재현율은?',
@@ -516,7 +516,7 @@ window.LESSONS.push(
     {
       kicker: 'PROJECT', title: '🌐 내 웹사이트에 들어갈 이미지 계획하기', min: 7,
       html:
-        '<p class="lead">웹사이트 이미지는 <b>목적 · 출처 · 이용 권리</b>가 분명해야 해요. 15회차에 <span class="hl">대표 이미지</span>를 AI로 만들기 전에, 필요한 이미지를 계획해요.</p>' +
+        '<p class="lead">웹사이트 이미지는 <b>목적 · 출처 · 이용 권리</b>가 분명해야 해요. 15회차에 <span class="hl">대표 이미지</span>를 AI로 만들기 전에, 필요한 이미지를 계획해요. ✍️ 노트에 아래 표처럼 내 사이트에 넣을 이미지를 <b>2~3개</b> 적어 보세요.</p>' +
         '<table class="simple"><tr><th>위치</th><th>무엇을</th><th>어떻게</th></tr>' +
         '<tr><td>맨 위 (대표)</td><td>주제를 한눈에</td><td>AI 생성 (15회차)</td></tr>' +
         '<tr><td>문제 소개</td><td>실제 현장 모습</td><td>직접 촬영</td></tr>' +
@@ -589,7 +589,7 @@ window.LESSONS.push(
     {
       kicker: 'GENERATION', title: '확산 모델: 노이즈를 조금씩 걷어낸다', min: 7,
       html:
-        '<p class="lead"><b>확산 모델</b>(diffusion model)은 지금 이미지 생성 AI가 가장 많이 쓰는 방식이에요. 한마디로 <span class="hl">지지직거리는 화면에서 그림을 조금씩 찾아내는</span> 방법이에요.</p>' +
+        '<p class="lead"><b>확산 모델</b>(diffusion model)은 이미지 생성 AI의 대표적인 방식이에요. 한마디로 <span class="hl">지지직거리는 화면에서 그림을 조금씩 찾아내는</span> 방법이에요.</p>' +
         '<ol><li><b>망가뜨리기</b>: 사진에 노이즈(지지직)를 조금씩 더해 완전히 알아볼 수 없게 만들어요.</li>' +
         '<li><b>학습</b>: AI가 “여기에 어떤 노이즈가 더해졌는지” 알아맞히는 연습을 수없이 해요.</li>' +
         '<li><b>생성</b>: 순수한 노이즈에서 시작해, 알아맞힌 노이즈를 조금씩 걷어내요. 프롬프트가 매 단계 방향을 잡아 줘요.</li></ol>' +
@@ -625,7 +625,7 @@ window.LESSONS.push(
         '<li>사용 도구 예: ChatGPT, Gemini, Copilot 등의 이미지 생성 기능</li></ul>',
       widget: {
         type: 'prompt', title: '🧩 이미지 프롬프트 조립하기',
-        template: '{subject}을(를) {style} 스타일로 그려 줘. {light}, {comp} 구도. {extra}',
+        template: '{style} 스타일의 그림을 그려 줘. 주제: {subject}. {light}, {comp} 구도. {extra}',
         fields: [
           { key: 'subject', label: '주제', options: ['토마토를 수확하는 젊은 농부', 'LED 조명이 켜진 스마트팜 내부', '용수로가 지나는 논', '가을 들판의 황금빛 벼'] },
           { key: 'style', label: '스타일', options: ['수채화', '사진처럼 사실적인', '3D 렌더링', '픽셀 아트'] },
@@ -733,7 +733,7 @@ window.LESSONS.push(
       kicker: 'WORKED EXAMPLE', title: '영상 AI가 다루는 데이터는 얼마나 클까?', min: 5,
       html:
         '<p class="lead">영상은 사진 여러 장이라, 사진보다 데이터와 계산이 훨씬 많아요.</p>' +
-        '<div class="panel"><h3>🧮 어림해 보기</h3><ul><li>압축하지 않은 고화질 사진 1장 ≈ <b>3MB</b></li><li>10초 영상 = 사진 300장 → 300 × 3MB ≈ <b>900MB</b></li></ul></div>' +
+        '<div class="panel"><h3>🧮 어림해 보기</h3><ul><li>압축하지 않은 HD(1280×720) 사진 1장 ≈ <b>3MB</b></li><li>10초 영상 = 사진 300장 → 300 × 3MB ≈ <b>900MB</b></li></ul></div>' +
         '<div class="callout">그래서 실제 시스템은 영상을 압축해 저장하고, 모든 프레임 대신 <b>1초에 몇 장만 골라</b> 분석하며, 계산이 빠른 GPU를 써요.</div>',
       widget: {
         type: 'quiz', q: 'GPU 1대가 1초에 사진 30장을 분석할 수 있어요. 1초에 15장을 찍는 축사 CCTV는 최대 몇 대까지 놓치지 않고 분석할 수 있을까요?',
@@ -837,7 +837,7 @@ window.LESSONS.push(
         '<p class="lead">글이나 사진 한 장으로 짧은 영상을 만드는 <b>영상 생성 AI</b>가 빠르게 발전하고 있어요.</p>' +
         '<ul><li><b>글 → 영상</b>: “드론이 논 위를 천천히 날아가는 장면”</li><li><b>사진 → 영상</b>: 사진을 첫 장면으로 삼아 움직임 만들기</li></ul>' +
         '<div class="callout">영상 생성은 여러 프레임의 노이즈를 <b>함께</b> 걷어내 장면이 자연스럽게 이어지게 해요(<b>시간적 일관성</b>). 길어질수록 인물·물체가 바뀌거나 어색해지기 쉬워 <b>짧은 장면</b>을 이어 붙여요.</div>' +
-        '<p class="small muted">도구 예: Veo, Runway, Kling 등 (서비스마다 무료 범위·길이 제한이 달라요)</p>',
+        '<p class="small muted">도구 예: Gemini의 동영상 만들기, Runway, Kling 등 (유료이거나 무료 횟수가 적은 곳이 많고, 길이 제한도 달라요)</p>',
       widget: {
         type: 'steps', flow: false,
         steps: [
@@ -976,7 +976,7 @@ window.LESSONS.push(
       kicker: 'PRACTICE', title: '진짜일까? 검증 절차 연습', min: 5,
       html:
         '<p class="lead">아래 게시물을 봤다면 어떻게 검증할까요? <b>검증 절차</b>를 먼저 정한 뒤 카드를 뒤집어 보세요.</p>' +
-        '<div class="callout">공유 전 확인: <b>최초 게시자 · 게시 시점 · 촬영 장소</b>, 그리고 핵심 장면 캡처로 <b>이미지로 검색하기</b>(역이미지 검색)</div>',
+        '<div class="callout">공유 전 확인: <b>최초 게시자 · 게시 시점 · 촬영 장소</b>, 그리고 핵심 장면을 캡처해 <b>이미지로 검색하기</b>(역이미지 검색)</div>',
       widget: {
         type: 'reveal', cols: 3, tap: '검증 방법 보기',
         items: [
@@ -1031,10 +1031,10 @@ window.LESSONS.push(
       html:
         '<p class="lead">좋은 주제는 <span class="hl">내가 실제로 겪은 불편</span>에서 시작해요. 내 경험에서 후보를 찾아봐요.</p>' +
         '<div class="flow"><div class="box">😣 불편한 점<small>무엇이 문제?</small></div><span class="arr">→</span><div class="box">🤖 AI 활용<small>그래프·이미지·자동화…</small></div><span class="arr">→</span><div class="box" style="background:var(--pc-soft)">🌐 웹사이트<small>무엇을 보여 줄까?</small></div></div>' +
-        '<ul><li>먼저 <b>1분</b> 동안 불편했던 일을 3개 적어요.</li><li>오른쪽 프롬프트로 AI에게 아이디어를 더 받아요.</li><li>앞 장의 세 조건으로 걸러 <b>후보 2개</b>를 남기고, 탈락시킨 이유도 적어요.</li></ul>',
+        '<ul><li>아이디어 노트에 적어 둔 <b>불편한 문제</b>를 꺼내요. 없으면 1분 동안 3개를 새로 적어요.</li><li>오른쪽 프롬프트로 AI에게 아이디어를 더 받아요.</li><li>앞 장의 세 조건으로 걸러 <b>후보 2개</b>를 남기고, 탈락시킨 이유도 적어요.</li></ul>',
       widget: {
         type: 'prompt', title: '🧩 주제 아이디어 요청하기',
-        template: '나는 지역·바이오시스템공학과 대학생이야. {area}에서 겪는 작은 문제 중에, {ai}을(를) 활용해 해결 아이디어를 웹사이트로 보여 줄 수 있는 프로젝트 주제 5개를 추천해 줘. 각 주제마다 {fmt} 정리해 줘.',
+        template: '나는 지역·바이오시스템공학과 대학생이야. {area}에서 겪는 작은 문제 중에, AI({ai})로 해결 아이디어를 웹사이트에 보여 줄 수 있는 프로젝트 주제 5개를 추천해 줘. 각 주제마다 {fmt} 정리해 줘.',
         fields: [
           { key: 'area', label: '분야', options: ['학교생활', '농업 현장', '우리 동네·일상생활'] },
           { key: 'ai', label: 'AI 활용', options: ['데이터 분석 그래프', 'AI 이미지·영상', '알림·메시지 자동화', '챗봇'] },
@@ -1138,7 +1138,7 @@ window.LESSONS.push(
     {
       kicker: 'FLOW', title: 'MCP 요청은 이렇게 처리돼요', min: 6,
       html:
-        '<div class="panel"><h3>🗣️ 사용자 요청</h3><p style="margin:0">“오늘 한 영농 작업을 3줄로 요약해서 <b>카카오톡 나에게 보내 줘</b>.”</p></div>' +
+        '<div class="panel"><h3>🗣️ 사용자 요청</h3><p style="margin:0">“이 영농 일지를 3줄로 요약해서 <b>카카오톡 나에게 보내 줘</b>.”</p></div>' +
         '<p class="small muted">오른쪽 [다음 단계]를 눌러 요청이 처리되는 순서를 따라가 보세요.</p>' +
         '<div class="callout">LLM은 도구를 직접 실행하지 않아요. “어떤 도구를, 어떤 입력값으로” 쓸지 <b>호출 요청을 만들</b> 뿐이고, 실행은 호스트–클라이언트–서버가 맡아요.</div>',
       widget: {
@@ -1156,8 +1156,8 @@ window.LESSONS.push(
     {
       kicker: 'SIMULATION', title: '프로토콜 시뮬레이션: 요청 쪽지 직접 써 보기', min: 12,
       html:
-        '<p class="lead">MCP 구성요소의 일을 하나씩 직접 해 보며, 요청 하나를 <b>정해진 쪽지 양식</b>으로 처리해요. 형식이 정해져 있다는 것이 곧 프로토콜이에요.</p>' +
-        '<ol><li>오른쪽 카드로 네 구성요소가 하는 일을 확인해요.</li>' +
+        '<p class="lead">사용자와 MCP 구성요소의 일을 하나씩 직접 해 보며, 요청 하나를 <b>정해진 쪽지 양식</b>으로 처리해요. 형식이 정해져 있다는 것이 곧 프로토콜이에요.</p>' +
+        '<ol><li>오른쪽 카드로 네 역할(사용자·호스트·클라이언트·서버)이 하는 일을 확인해요.</li>' +
         '<li><b>사용자</b>의 요청을 노트에 써요. 예: “내일 스터디 장소 3곳 찾아서 나에게 보내 줘”</li>' +
         '<li><b>클라이언트</b>가 되어 쪽지를 양식대로 써요: <b>도구 이름</b> / <b>입력값</b>. 이어서 <b>서버</b>가 되어 <b>결과</b> 또는 <b>오류</b>를 써요.</li>' +
         '<li>한 번 더: 필수 입력값이 빠졌을 때와 사용자가 승인을 거절했을 때, 쪽지가 어떻게 달라지는지 써요.</li></ol>' +
@@ -1203,14 +1203,14 @@ window.LESSONS.push(
           { icon: '🗺️', front: '카카오맵', back: '“학교 근처 스터디하기 좋은 카페를 찾아 줘” → <b>읽기</b>(검색)' },
           { icon: '📁', front: '파일 정리', back: '“다운로드 폴더의 사진을 날짜별 폴더로 정리해 줘” → <b>쓰기</b>(파일 이동)' },
           { icon: '🌐', front: '웹 브라우저', back: '“농산물 도매 시세 사이트에서 오늘 토마토 가격을 찾아 줘” → <b>읽기</b>(웹페이지 속 숨은 지시문 주의)' },
-          { icon: '🐙', front: '깃허브', back: '“내 웹페이지 저장소에 수정한 파일을 올려 줘” → <b>쓰기</b>(저장소 변경, 20~21회차와 연결)' }
+          { icon: '🐙', front: 'GitHub(깃허브)', back: '“내 웹페이지 저장소에 수정한 파일을 올려 줘” → <b>쓰기</b>(저장소 변경, 20~21회차와 연결)' }
         ]
       }
     },
     {
       kicker: 'CHECK', title: '개념 확인 + 다음 시간 준비', min: 5,
       html:
-        '<div class="panel"><h3>🎒 19회차 실습 준비물</h3><ul><li>📱 휴대폰 카카오톡 로그인 확인</li><li>🔑 카카오 계정 로그인 정보 기억하기 (본인이 직접 입력)</li><li>💻 Claude 등 AI 앱 로그인 확인</li><li>💡 17회차에 정한 <b>주제 후보 2개</b> (내 주제 확정)</li></ul></div>',
+        '<div class="panel"><h3>🎒 19회차 실습 준비물</h3><ul><li>📱 휴대폰 카카오톡 로그인 확인</li><li>🔑 카카오 계정 로그인 정보 기억하기 (본인이 직접 입력)</li><li>💻 <b>Claude 가입</b>·로그인 확인 (실습은 Claude로 해요)</li><li>💡 17회차에 정한 <b>주제 후보 2개</b> (내 주제 확정)</li></ul></div>',
       widget: {
         type: 'ox',
         items: [
@@ -1229,7 +1229,7 @@ window.LESSONS.push(
     'LLM은 도구의 <b>이름·설명·입력값</b>을 읽고 호출을 만든다 — 설명서가 정확해야 호출이 정확하다'
   ],
   exit: 'MCP로 맡기고 싶은 일 하나와, 그 일이 읽기인지 쓰기인지, 그 근거는?',
-  homework: '19회차 실습 준비: ① 휴대폰 카카오톡과 <b>카카오 계정 로그인</b>을 확인해 오세요. ② 17회차에 정한 <b>주제 후보 2개</b>를 가져오세요. 다음 시간에 세 가지 기준으로 점검해 내 주제를 확정해요.'
+  homework: '19회차 실습 준비: ① 휴대폰 카카오톡과 <b>카카오 계정 로그인</b>을 확인해 오세요. ② <b>Claude(claude.ai) 무료 계정</b>을 만들고 로그인해 보세요(가입할 때 휴대폰 문자 인증이 필요할 수 있어요). ③ 17회차에 정한 <b>주제 후보 2개</b>를 가져오세요. 다음 시간에 세 가지 기준으로 점검해 내 주제를 확정해요.'
 },
 
 /* ===================== 19회차 ===================== */
@@ -1249,7 +1249,7 @@ window.LESSONS.push(
       kicker: 'REVIEW', title: '지난 시간 복습', min: 4,
       html:
         '<p class="lead">실습 전에 18회차의 <b>요청 처리 흐름</b>을 점검해요.</p>' +
-        '<div class="callout">준비 확인: 📱 휴대폰 카카오톡 · 🔑 카카오 계정 · 💻 AI 앱 로그인 · 💡 주제 후보 2개</div>',
+        '<div class="callout">준비 확인: 📱 휴대폰 카카오톡 · 🔑 카카오 계정 · 💻 Claude 로그인 · 💡 주제 후보 2개</div>',
       widget: {
         type: 'quiz', q: 'MCP 요청 처리 순서로 알맞은 것은?',
         options: ['도구 목록 받기 → LLM이 도구·입력값 결정 → 사용자 승인 → 서버에 실행 요청 → 결과를 LLM에 반영', '도구 목록 받기 → LLM이 도구·입력값 결정 → 서버에 실행 요청 → 사용자 승인 → 결과를 LLM에 반영', 'LLM이 도구·입력값 결정 → 서버에 실행 요청 → 도구 목록 받기 → 사용자 승인 → 결과 반영', '도구 목록 받기 → LLM이 서버에 직접 접속해 실행 → 사용자 승인 → 결과 반영'],
@@ -1269,7 +1269,7 @@ window.LESSONS.push(
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '🔗', front: '카카오톡은 어떻게 연결했나요?', back: '클로드 <b>설정 → 커넥터</b>에서 PlayMCP를 추가하고, <b>카카오 로그인</b> 뒤 <b>나와의 채팅방</b> 도구를 담았어요. 순서는 다음 화면을 따라 하면 돼요.' },
+            { icon: '🔗', front: '카카오톡은 어떻게 연결했나요?', back: 'Claude <b>설정 → 커넥터</b>에서 PlayMCP를 추가하고, <b>카카오 로그인</b> 뒤 <b>나와의 채팅방</b> 도구를 담았어요. 순서는 다음 화면을 따라 하면 돼요.' },
             { icon: '🔐', front: '영상 속 AI 비서는 무엇을 읽고, 어디로 보내나요?', back: '<b>메일과 일정</b>을 읽고 요약해 <b>나와의 채팅방</b>으로 보내요. 내 정보를 읽게 하는 일이니 <b>꼭 필요한 것만</b> 연결해요.' }
           ]
         }
@@ -1280,16 +1280,16 @@ window.LESSONS.push(
       html:
         '<p class="lead">카카오의 <b>PlayMCP</b>는 카카오톡·톡캘린더·카카오맵 같은 카카오 서비스를 MCP 서버로 제공해요. 오늘은 그중 <span class="hl">카카오톡 나와의 채팅방</span>을 연결해요.</p>' +
         '<div class="panel"><h3>🔗 필요한 주소</h3><p style="margin:0">PlayMCP: <code>playmcp.kakao.com</code><br>MCP 서버 주소: <code>https://playmcp.kakao.com/mcp</code></p></div>' +
-        '<div class="callout">🧪 <b>성공 확인</b>: “오늘 MCP 수업에서 배운 것 3줄 요약해서 카톡 나에게 보내 줘” → 내 휴대폰 <b>나와의 채팅방</b>에 도착하면 성공이에요.</div>' +
-        '<p class="small muted">※ 메뉴 이름·위치는 서비스 업데이트로 바뀔 수 있어요. AI 앱의 요금제(예: 무료 플랜의 커넥터 개수 제한)에 따라 직접 연결이 어려울 수 있으니, 그럴 땐 선생님 시연을 함께 봐요.</p>',
+        '<div class="callout">🧪 <b>성공 확인</b>: “MCP가 무엇인지 3줄로 쉽게 설명해서 카톡 나에게 보내 줘” → 내 휴대폰 <b>나와의 채팅방</b>에 도착하면 성공이에요.</div>' +
+        '<p class="small muted">※ 메뉴 이름·위치는 서비스 업데이트로 바뀔 수 있어요. Claude 무료 플랜은 직접 추가하는 커스텀 커넥터가 <b>1개</b>까지예요. 잘 안되면 선생님 시연을 함께 봐요.</p>',
       widget: {
         type: 'steps', intro: '[다음 단계]를 눌러 순서대로 따라 하세요. (선생님 시연 → 학생 따라 하기)',
         steps: [
           { icon: '🔑', title: 'PlayMCP 로그인', body: '<code>playmcp.kakao.com</code>에 접속해 <b>카카오 계정</b>으로 로그인해요.' },
           { icon: '🧰', title: '도구함에 담기', body: '목록에서 <b>카카오톡 나와의 채팅방</b>을 찾아 <b>도구함</b>에 담아요. (필요하면 톡캘린더 등도 추가)' },
-          { icon: '🔌', title: 'AI 앱에 연결', body: 'Claude의 <b>커넥터</b> 메뉴 → <b>커스텀 커넥터 추가</b> → 이름 “PlayMCP”, 주소 <code>https://playmcp.kakao.com/mcp</code> 입력. (커넥터 목록에 PlayMCP가 있으면 바로 추가해도 돼요)' },
+          { icon: '🔌', title: 'AI 앱에 연결', body: 'Claude <b>설정 → 커넥터</b>의 목록에서 <b>PlayMCP</b>를 찾아 추가해요. 목록에 없으면 [+ 추가] → <b>커스텀 커넥터 추가</b>를 눌러 이름 “PlayMCP”, 주소 <code>https://playmcp.kakao.com/mcp</code>를 입력해요.' },
           { icon: '✅', title: '로그인·권한 동의', body: '연결 버튼을 누르면 카카오 로그인 창이 떠요. <b>어떤 권한을 주는지 읽어 보고</b> 동의해요.' },
-          { icon: '💬', title: '테스트', body: 'AI에게 “카톡 나에게 보내 줘”라고 요청 → 도구 사용 승인 → 휴대폰 카카오톡 나와의 채팅방 확인' }
+          { icon: '💬', title: '테스트', body: '왼쪽 🧪 문장을 그대로 붙여 넣기 → 도구 사용 승인 → 휴대폰 카카오톡 나와의 채팅방 확인' }
         ]
       }
     },
@@ -1314,10 +1314,10 @@ window.LESSONS.push(
         '<div class="callout">무엇을 맡길까? <b>자주 반복되나</b> · <b>판단 기준이 분명한가</b> · <b>틀려도 되돌릴 수 있나</b> · <b>남에게 영향이 가나</b></div>',
       widget: {
         type: 'prompt', title: '🧩 자동화 요청 만들기',
-        template: '[{tool} 연결] {task} 결과는 {fmt}(으)로 정리해 주고, 보내거나 등록하기 전에는 꼭 나에게 내용을 보여 주고 확인받아 줘.',
+        template: '[{tool} 연결] {task} 결과는 {fmt} 형식으로 정리해 주고, 보내거나 등록하기 전에는 꼭 나에게 내용을 보여 주고 확인받아 줘.',
         fields: [
           { key: 'tool', label: '도구', options: ['카카오톡 나와의 채팅방', '톡캘린더', '카카오맵', '웹 검색'] },
-          { key: 'task', label: '할 일', options: ['오늘 수업에서 배운 내용을 정리해서 카톡 나에게 보내 줘.', '다음 주 스터디 모임 일정을 톡캘린더에 등록해 줘.', '학교 근처 스터디 모임 장소 3곳을 찾아 줘.', '토마토 병해충 최신 정보를 찾아 출처와 함께 알려 줘.'] },
+          { key: 'task', label: '할 일', options: ['아래 수업 메모를 정리해서 카톡 나에게 보내 줘. [여기에 메모 붙여 넣기]', '다음 주 스터디 모임 일정을 톡캘린더에 등록해 줘.', '학교 근처 스터디 모임 장소 3곳을 찾아 줘.', '토마토 병해충 최신 정보를 찾아 출처와 함께 알려 줘.'] },
           { key: 'fmt', label: '형식', options: ['3줄 요약', '체크리스트', '표'] }
         ]
       }
@@ -1362,7 +1362,7 @@ window.LESSONS.push(
         '<ol><li>주제 후보 2개를 나란히 적기</li>' +
         '<li>후보마다 세 가지 기준에 ○·△·✕를 매기고 이유 쓰기: <b>실제로 겪는 문제인가?</b> · <b>AI 결과물을 만들 수 있나?</b> · <b>웹사이트 한 개로 보여 줄 만큼 범위가 작은가?</b></li>' +
         '<li>결과를 비교해 <b>내 주제 하나</b>를 골라, 오른쪽 카드로 한 장 계획 세우기</li></ol>' +
-        '<div class="callout ok">📝 <b>주제 한 문장 · 문제 · AI 결과물 · 사이트 구성</b>을 정리해 선생님께 제출해요.</div>',
+        '<div class="callout ok">📝 <b>주제 한 문장 · 문제 · AI 결과물 · 사이트 구성</b>을 정리해 <b>학교 온라인 강의실(LMS)</b>에 올려요.</div>',
       widget: {
         type: 'reveal', cols: 2, tap: '계획 카드 뒤집기',
         items: [

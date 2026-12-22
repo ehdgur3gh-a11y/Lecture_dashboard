@@ -273,12 +273,12 @@
     });
     box.querySelector('[data-act=ten]').addEventListener('click', function () {
       var before = calc().L; for (var i = 0; i < 10; i++) step();
-      draw('🔁 10번 반복 학습: 손실 ' + before.toFixed(3) + ' → <b>' + calc().L.toFixed(3) + '</b> — 이것이 바로 “학습(training)”입니다.');
+      draw('🔁 10번 반복 학습: 손실 ' + before.toFixed(3) + ' → <b>' + calc().L.toFixed(3) + '</b> — 이것이 바로 “학습(training)”이에요.');
     });
     box.querySelector('[data-act=reset]').addEventListener('click', function () {
       s = { x1: 0.9, x2: 0.8, w1: 0.2, w2: -0.6, b: -0.3, t: 1, hist: [] }; draw('처음 상태로 돌아왔어요. 아직 학습 전이라 엉뚱한 예측을 해요.');
     });
-    draw('아직 학습 전입니다. 빨갛고 둥근데도 사과라고 잘 못 맞혀요. <b>① 순전파</b>를 눌러 보세요.');
+    draw('아직 학습 전이에요. 빨갛고 둥근데도 사과라고 잘 못 맞혀요. <b>① 순전파</b>를 눌러 보세요.');
     return box;
   };
 
@@ -314,7 +314,7 @@
     var box = el('div', 'w');
     box.innerHTML = '<div class="btn-row" data-tap="모델 고르기">' + Object.keys(models).map(function (k) { return '<button type="button" class="chip-btn" data-m="' + k + '">' + models[k].name + '</button>'; }).join('') + '</div>' +
       '<div class="nn-grid" style="grid-template-columns:1.4fr 1fr"><svg class="fit-svg" viewBox="0 0 400 230"></svg><div class="ctrl-list">' +
-      '<button type="button" class="btn" data-act="test" data-tap="시험 데이터 보기">🧪 새 데이터(시험) 보기</button>' +
+      '<button type="button" class="btn" data-act="test" data-tap="새 데이터 보기">🧪 새 데이터(검증) 보기</button>' +
       '<div class="err-bars"><div class="err-row"><span>● 학습 오차</span><span class="bar"><i data-o="tr"></i></span><b data-o="trv"></b></div>' +
       '<div class="err-row"><span>◆ 새 데이터 오차</span><span class="bar"><i data-o="te"></i></span><b data-o="tev"></b></div></div>' +
       '<div class="verdict" data-o="v"></div></div></div>';
@@ -329,7 +329,7 @@
         '<path d="' + d + '" fill="none" stroke="' + m.col + '" stroke-width="3.5" stroke-linejoin="round"/>' +
         train.map(function (p) { return '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="5.5" fill="#2b59e8"/>'; }).join('') +
         (showTest ? test.map(function (p) { var x = X(p[0]), y = Y(p[1]); return '<rect x="' + (x - 5) + '" y="' + (y - 5) + '" width="10" height="10" transform="rotate(45 ' + x + ' ' + y + ')" fill="#ff3f74"/>'; }).join('') : '') +
-        '<text x="30" y="24" font-size="12" fill="#6a7389">● 학습 데이터' + (showTest ? '  ◆ 시험 데이터' : '') + '</text>';
+        '<text x="30" y="24" font-size="12" fill="#6a7389">● 학습 데이터' + (showTest ? '  ◆ 새 데이터' : '') + '</text>';
       var tr = mse(train, m.fn), te = mse(test, m.fn), mx = 25;
       box.querySelector('[data-o=tr]').style.cssText = 'width:' + Math.min(100, tr / mx * 100) + '%;background:#2b59e8';
       box.querySelector('[data-o=trv]').textContent = tr.toFixed(1);
@@ -339,7 +339,7 @@
       v.innerHTML = showTest ? m.v : '먼저 학습 오차를 보고, <b>🧪 새 데이터</b>를 눌러 새 데이터 오차도 확인하세요.';
       v.style.background = showTest ? m.vc : 'var(--surface)';
       qsa('[data-m]', box).forEach(function (b) { b.classList.toggle('on', b.dataset.m === cur); });
-      box.querySelector('[data-act=test]').textContent = showTest ? '🙈 시험 데이터 숨기기' : '🧪 새 데이터(시험) 보기';
+      box.querySelector('[data-act=test]').textContent = showTest ? '🙈 새 데이터 숨기기' : '🧪 새 데이터(검증) 보기';
     }
     qsa('[data-m]', box).forEach(function (b) { b.addEventListener('click', function () { cur = b.dataset.m; draw(); }); });
     box.querySelector('[data-act=test]').addEventListener('click', function () { showTest = !showTest; draw(); });
@@ -350,7 +350,7 @@
   /* --- 토큰 나누기 --- */
   W.tokens = function (w) {
     var box = el('div', 'w');
-    box.innerHTML = '<div class="w-title">✂️ 문장을 입력하면 토큰으로 잘라 봅니다</div>' +
+    box.innerHTML = '<div class="w-title">✂️ 문장을 입력하면 토큰으로 잘라 봐요</div>' +
       '<div data-tap="문장 입력하기"><input class="tok-in" type="text" value="' + (w.text || '인공지능은 농업을 바꾸고 있습니다.') + '"></div>' +
       '<div class="tok-out"></div><div class="result" data-o="cnt"></div>' +
       '<div class="small muted">※ 실제 LLM 토크나이저를 단순하게 흉내 낸 예시예요. 실제로는 자주 나오는 글자 조각을 사전으로 만들어 씁니다.</div>';
@@ -387,7 +387,7 @@
         return '<span class="att-w' + (j === it.focus ? ' focus' : '') + '" style="background:rgba(122,77,255,' + (j === it.focus ? 0 : a * 0.9).toFixed(2) + ');color:' + (a > 0.5 && j !== it.focus ? '#fff' : 'inherit') + '">' + wd + '</span>';
       }).join('');
       var maxJ = 0; it.att.forEach(function (a, j) { if (j !== it.focus && a > it.att[maxJ]) maxJ = j; });
-      box.querySelector('.result').innerHTML = '빨간 테두리 <b>“' + it.words[it.focus] + '”</b>가 가장 주목한 단어: <b>“' + it.words[maxJ] + '”</b> → 의미: <b>' + it.meaning + '</b>';
+      box.querySelector('.result').innerHTML = '빨간 테두리 단어 <b>“' + it.words[it.focus] + '”</b> → 가장 많이 참고한 단어: <b>“' + it.words[maxJ] + '”</b> → 의미: <b>' + it.meaning + '</b>';
     }
     qsa('[data-i]', box).forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.i); }); });
     show(0);
@@ -404,7 +404,7 @@
       box.querySelector('.nw-sent').innerHTML = sent.map(function (s, i) { return i === sent.length - 1 && newWord ? '<span class="new">' + s + '</span>' : s; }).join(' ') + (node && node.choices ? ' <span class="muted">___</span>' : ' ✅');
       var bars = box.querySelector('.nw-bars');
       if (!node || !node.choices) {
-        bars.innerHTML = '<div class="result">문장 완성! 같은 시작이어도 뽑을 때마다 다른 문장이 나올 수 있어요. 이것이 생성형 AI의 답이 매번 조금씩 다른 이유입니다.</div>';
+        bars.innerHTML = '<div class="result">문장 완성! 같은 시작이어도 뽑을 때마다 다른 문장이 나올 수 있어요. 이것이 생성형 AI의 답이 매번 조금씩 다른 이유예요.</div>';
         box.querySelector('[data-act=sample]').disabled = true; return;
       }
       box.querySelector('[data-act=sample]').disabled = false;
@@ -626,8 +626,8 @@
       '<div class="rng"><label>온도</label><input type="range" min="0" max="45" step="1" data-k="temp"><output data-o="temp"></output></div>' +
       '<div class="rng"><label>토양 수분</label><input type="range" min="0" max="100" step="1" data-k="soil"><output data-o="soil"></output></div>' +
       '<div class="rng"><label>공기 습도</label><input type="range" min="10" max="100" step="1" data-k="hum"><output data-o="hum"></output></div></div>' +
-      '<div class="gh" data-o="gh">🏠</div><button class="btn" type="button" data-act="ai" data-tap="AI 판단 실행">🤖 AI 제어 판단</button></div>' +
-      '<div class="col"><div class="w-title">AI의 판단 결과</div><div class="farm-acts" data-o="acts"><div class="result">센서 값을 확인하고 <b>AI 제어 판단</b>을 눌러 보세요.</div></div></div></div>';
+      '<div class="gh" data-o="gh">🏠</div><button class="btn" type="button" data-act="ai" data-tap="자동 제어 판단 실행">🤖 자동 제어 판단</button></div>' +
+      '<div class="col"><div class="w-title">자동 제어 판단 결과</div><div class="farm-acts" data-o="acts"><div class="result">센서 값을 확인하고 <b>자동 제어 판단</b>을 눌러 보세요.</div></div></div></div>';
     function units(k) { return k === 'temp' ? '℃' : '%'; }
     function sync() { ['temp', 'soil', 'hum'].forEach(function (k) { box.querySelector('[data-k=' + k + ']').value = s[k]; box.querySelector('[data-o=' + k + ']').textContent = s[k] + units(k); }); }
     function decide() {
@@ -639,10 +639,10 @@
       else if (s.soil > 80) a.push(['⛔', '관수 중지 · 배수 확인', '물이 너무 많으면 뿌리가 숨을 못 쉬어요.', 'alert']);
       if (s.hum > 85) a.push(['🌀', '환기팬 가동 · 제습', '습도가 높으면 잿빛곰팡이병 같은 병이 잘 생겨요.', '']);
       else if (s.hum < 40) a.push(['💨', '가습(포그) 짧게 가동', '너무 건조하면 잎이 시들고 기공이 닫혀요.', '']);
-      if (!a.length) a.push(['✅', '현재 상태 유지', '모든 값이 적정 범위예요. 계속 모니터링합니다.', 'good']);
+      if (!a.length) a.push(['✅', '현재 상태 유지', '모든 값이 적정 범위예요. 계속 지켜봐요.', 'good']);
       box.querySelector('[data-o=gh]').textContent = a.some(function (x) { return x[3] === 'alert'; }) ? '🏠⚠️' : a[0][3] === 'good' ? '🏠🌱' : '🏠⚙️';
       box.querySelector('[data-o=acts]').innerHTML = a.map(function (x) { return '<div class="farm-act ' + x[3] + '"><span class="ic">' + x[0] + '</span><span><b>' + x[1] + '</b>' + x[2] + '</span></div>'; }).join('') +
-        '<div class="small muted">※ 교육용 규칙 예시입니다. 실제 스마트팜은 작물·생육 단계별 기준과 학습된 예측 모델을 함께 사용해요.</div>';
+        '<div class="small muted">※ 교육용 규칙 예시예요. 실제 스마트팜은 작물·생육 단계별 기준과 학습된 예측 모델을 함께 사용해요.</div>';
     }
     qsa('input[type=range]', box).forEach(function (i) { i.addEventListener('input', function () { s[i.dataset.k] = +i.value; sync(); }); });
     box.querySelector('[data-act=ai]').addEventListener('click', decide);
@@ -713,9 +713,9 @@
       } else if (peak >= 90) a.push(['⚠️', '수위 상승 주의 · 방류 준비', '예측 최고 ' + R(peak) + '%. 제방과 물넘이(여수로)를 점검하고 예보를 계속 확인하세요.', '']);
       if (mn < 20 || lmn < 12) a.push(['🚨', '심각 가뭄 대비 · 비상 용수 확보', '예측 최저 ' + R(mn) + '% (최악 ' + R(lmn) + '%). 관정·하천 양수 등 대체 용수를 준비하고, 급수 순서(작물 우선순위)를 정하세요.', 'alert']);
       else if (mn < 40) a.push(['💧', '가뭄 주의 · 절수 운영', '예측 최저 ' + R(mn) + '%. 격일 급수, 물꼬 관리 등으로 사용량을 줄이세요.', '']);
-      if (!a.length) a.push(['✅', '정상 운영', '14일 동안 저수율이 안정 범위(' + R(mn) + '~' + R(peak) + '%)예요. 예보가 바뀌면 매일 다시 예측합니다.', 'good']);
+      if (!a.length) a.push(['✅', '정상 운영', '14일 동안 저수율이 안정 범위(' + R(mn) + '~' + R(peak) + '%)예요. 예보가 바뀌면 매일 다시 예측해요.', 'good']);
       acts.innerHTML = a.map(function (x) { return '<div class="farm-act ' + x[3] + '"><span class="ic">' + x[0] + '</span><span><b>' + x[1] + '</b>' + x[2] + '</span></div>'; }).join('') +
-        '<div class="small muted">※ 교육용 단순 모델입니다. AI는 예측과 근거를 제시하고, <b>최종 결정은 관리자</b>가 내립니다.</div>';
+        '<div class="small muted">※ 교육용 단순 모델이에요. AI는 예측과 근거를 제시하고, <b>최종 결정은 관리자</b>가 내려요.</div>';
     }
     qsa('[data-sc]', box).forEach(function (b) {
       b.addEventListener('click', function () { var c = SC[+b.dataset.sc]; s.lvl = c.lvl; s.rain = c.rain; s.dem = c.dem; qsa('[data-sc]', box).forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); });
@@ -808,7 +808,7 @@
     if (id) {
       v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?enablejsapi=1' + (w.start ? '&start=' + w.start : '') + (w.end ? '&end=' + w.end : '') + '" title="' + (w.title || '수업 영상') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     } else {
-      v.innerHTML = '<div class="video-ph"><span class="ic">🎬</span><b>' + (w.title || '수업 영상') + '</b><span class="small">영상 링크를 넣으면 여기에서 바로 재생됩니다.<br><code>assets/data/' + (w.file || 'partX.js') + '</code> 의 <code>video.url</code> 에 유튜브 주소를 입력하세요.</span></div>';
+      v.innerHTML = '<div class="video-ph"><span class="ic">🎬</span><b>' + (w.title || '수업 영상') + '</b><span class="small">영상 링크를 넣으면 여기에서 바로 재생돼요.<br><code>assets/data/' + (w.file || 'partX.js') + '</code> 의 <code>video.url</code> 에 유튜브 주소를 입력하세요.</span></div>';
     }
     box.appendChild(v);
     if (id) {
@@ -862,18 +862,46 @@
     root.appendChild(pctl);
 
     var wraps = qsa('.slide-wrap', deck), cur = 0;
-    // 16:9 화면에서 내용이 넘치면 글자를 조금(최대 18%) 줄여 한 화면에 맞추기
+    // 16:9 화면에서 내용이 적으면 글자를 키우고(최대 24%), 넘치면 줄여(최대 22%) 한 화면에 맞추기.
+    // 키운 크기는 카드를 모두 펼친 상태에서 재고, 퀴즈 해설이 나올 자리도 남겨 둠 → 누를 때마다 글자 크기가 바뀌지 않음
+    function growStep(sec, body) {
+      if (sec.dataset.grow) return +sec.dataset.grow;
+      var step = 50;
+      if (!body.classList.contains('has-video') && !body.querySelector('.cover-l')) {
+        var flips = qsa('.flip:not(.open)', body);
+        flips.forEach(function (f) { f.classList.add('open'); });
+        var keep = body.querySelector('.w-quiz, .w-ox, .w-sort') ? 0.74 : body.querySelector('.w') ? 0.86 : 0.97;
+        for (var k = 51; k <= 62; k++) {
+          sec.style.setProperty('--fit', (k / 50).toFixed(2));
+          var top = body.getBoundingClientRect().top, bottom = 0;
+          [].forEach.call(body.children, function (x) { bottom = Math.max(bottom, x.getBoundingClientRect().bottom); });
+          if (bottom - top > body.clientHeight * keep || body.scrollWidth > body.clientWidth + 1) break;
+          step = k;
+        }
+        flips.forEach(function (f) { f.classList.remove('open'); });
+        sec.style.removeProperty('--fit');
+      }
+      sec.dataset.grow = step;
+      return step;
+    }
     function fitSlide(sec, floor) {
-      var body = sec.querySelector('.slide-body'); if (!body) return;
+      var body = sec.querySelector('.slide-body'); if (!body || !sec.offsetWidth) return;   // 숨은 슬라이드는 넘길 때(go) 맞춤
       sec.style.removeProperty('--fit');
       if (getComputedStyle(sec).aspectRatio === 'auto') return;
-      var step = 50, min = Math.round((floor || 0.82) * 50);   // 2%씩 줄이기
+      var step = growStep(sec, body), min = Math.round((floor || 0.82) * 50);   // 2%씩 줄이기
+      if (step > 50) sec.style.setProperty('--fit', (step / 50).toFixed(2));
       while (step > min && body.scrollHeight > body.clientHeight + 1) { step--; sec.style.setProperty('--fit', (step / 50).toFixed(2)); }
     }
     function fitAll() { qsa('.slide', deck).forEach(function (s) { fitSlide(s, 0.78); }); }
     fitAll();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
-    var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitAll, 150); });
+    var fitT;
+    function refit() { qsa('.slide', deck).forEach(function (s) { delete s.dataset.grow; }); fitAll(); }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refit);
+      // 한글 글꼴은 여러 조각으로 나뉘어 늦게 도착하기도 함 → 도착할 때마다 다시 맞춤
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { clearTimeout(fitT); fitT = setTimeout(refit, 60); });
+    }
+    window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(refit, 150); });
     deck.addEventListener('click', function (e) { var sec = e.target.closest('.slide'); if (sec) setTimeout(function () { fitSlide(sec, 0.78); }, 30); });
     // 다른 슬라이드로 넘어가면 재생 중인 영상을 멈춤
     function ytSend(f, msg) { try { f.contentWindow.postMessage(JSON.stringify(msg), '*'); } catch (e) { } }
@@ -891,6 +919,7 @@
       cur = Math.max(0, Math.min(total - 1, i));
       pauseVideos(wraps[cur]);
       wraps.forEach(function (w, j) { w.classList.toggle('active', j === cur); });
+      fitSlide(wraps[cur].querySelector('.slide'), 0.78);
       pctl.querySelector('.cnt').textContent = (cur + 1) + ' / ' + total;
       if (document.body.classList.contains('present')) window.scrollTo(0, 0);
       try { history.replaceState(null, '', location.pathname + location.search + '#s' + (cur + 1)); } catch (e) { }
@@ -898,7 +927,7 @@
     function setPresent(on) {
       document.body.classList.toggle('present', on);
       if (on) go(cur);
-      else { wraps[cur].scrollIntoView({ block: 'start' }); if (document.fullscreenElement) document.exitFullscreen().catch(function () { }); }
+      else { fitAll(); wraps[cur].scrollIntoView({ block: 'start' }); if (document.fullscreenElement) document.exitFullscreen().catch(function () { }); }
     }
     function toggleGuide() {
       var on = !document.body.classList.contains('guide');
@@ -955,10 +984,12 @@
     }, { passive: true });
     // 마우스가 멈추면 수업 모드 컨트롤 숨기기
     var idleT;
-    document.addEventListener('mousemove', function () {
+    function wake() {
       document.body.classList.remove('idle'); clearTimeout(idleT);
       idleT = setTimeout(function () { if (document.body.classList.contains('present')) document.body.classList.add('idle'); }, 2500);
-    });
+    }
+    document.addEventListener('mousemove', wake);
+    wake();
     // 읽기 모드에서 현재 보이는 슬라이드 추적
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (ents) {
@@ -967,6 +998,11 @@
       }, { threshold: 0.55 });
       wraps.forEach(function (w) { io.observe(w); });
     }
+    // 주소의 #s번호를 바꾸거나 링크로 들어와도 그 슬라이드로 이동
+    window.addEventListener('hashchange', function () {
+      var m = location.hash.match(/^#s(\d+)$/); if (!m) return;
+      if (document.body.classList.contains('present')) go(+m[1] - 1);
+    });
     // 시작 위치
     var h = location.hash.match(/^#s(\d+)/);
     if (h) cur = Math.min(total, +h[1]) - 1;
@@ -998,7 +1034,7 @@
         '<div class="panel"><h3>🧭 오늘의 흐름 <span class="agenda-total">⏱ 총 약 ' + lessonMinutes(L) + '분' + (COURSE.classMin ? ' / 수업 ' + COURSE.classMin + '분' : '') + '</span></h3><ul class="agenda">' + slides.slice(1).map(function (x, j) {
           return '<li><span class="an">' + L.n + '-' + (j + 2) + '</span><a href="#s' + (j + 2) + '" data-goto="' + (j + 1) + '">' + (x.type === 'end' ? '오늘의 정리' : x.title) + '</a>' +
             (x.optional ? '<span class="opt-tag">선택</span>' : '') + '<span class="am">' + minText(x, L) + '</span></li>';
-        }).join('') + '</ul>' + (slides.some(function (x) { return x.optional; }) ? '<p class="small muted" style="margin:.4em 0 0">‘선택’ 슬라이드는 시간이 부족하면 건너뛰어도 됩니다. (총 시간에서 제외)</p>' : '') + '</div></div></div>';
+        }).join('') + '</ul>' + (slides.some(function (x) { return x.optional; }) ? '<p class="small muted" style="margin:.4em 0 0">‘선택’ 슬라이드는 시간이 부족하면 건너뛰어도 돼요. (총 시간에서 제외)</p>' : '') + '</div></div></div>';
       wrap.appendChild(sec);
       return wrap;
     }

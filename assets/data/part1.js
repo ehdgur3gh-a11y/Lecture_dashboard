@@ -19,7 +19,7 @@ window.LESSONS.push(
         '<div class="flow">' +
         '<div class="box">Ⅰ 개요<small>1~5회차 · 정의·학습 방식·데이터</small></div><span class="arr">→</span>' +
         '<div class="box">Ⅱ 모델<small>6~11회차 · 신경망·학습 원리</small></div><span class="arr">→</span>' +
-        '<div class="box">Ⅲ 적용<small>12~19회차 · 데이터·이미지·영상·MCP</small></div><span class="arr">→</span>' +
+        '<div class="box">Ⅲ 적용<small>12~19회차 · 데이터·이미지·영상·자동화</small></div><span class="arr">→</span>' +
         '<div class="box">Ⅳ 응용<small>20~27회차 · 웹·농업·윤리·프로젝트</small></div></div>' +
         '<div class="cards c3">' +
         '<div class="card"><span class="ic">📐</span><h4>원리 이해</h4><p>AI·머신러닝·딥러닝이 무엇이고 <b>어떻게 배우는지</b> 핵심 원리를 이해한다.</p></div>' +
@@ -49,9 +49,9 @@ window.LESSONS.push(
       html:
         '<p class="lead">학기말까지 각자 <span class="hl">전공·생활 속 문제 하나를 AI로 다루는 웹사이트</span>를 만들어 공개하고 발표해요. 코딩은 AI 도구가 도와주고, 핵심은 <b>문제 정의와 결과 검증</b>이에요.</p>' +
         '<div class="cards c2">' +
-        '<div class="card"><span class="ic">🌐</span><h4>결과물</h4><p>1인 1사이트(GitHub Pages) + 수업에서 만든 <b>AI 결과물</b> 1개 이상(분석 그래프·이미지·모델 등)</p></div>' +
-        '<div class="card"><span class="ic">📋</span><h4>평가 항목</h4><p>① 문제와 근거 ② AI 사용 공개(도구·프롬프트) ③ AI 결과 확인 ④ 웹사이트 완성도(접속·구성·휴대폰) ⑤ 한계와 전달</p></div></div>' +
-        '<div class="callout ok">이 수업 사이트도 HTML + GitHub Pages로 만든 웹사이트예요. 만드는 방법은 20~21회차에 다뤄요. 매 회차 “내 웹사이트에 넣을 것”을 <b>아이디어 노트</b>에 모아 두세요.</div>',
+        '<div class="card"><span class="ic">🌐</span><h4>결과물</h4><p>1인 1사이트(<b>GitHub Pages</b>: 웹사이트를 무료로 공개해 주는 서비스) + 수업에서 만든 <b>AI 결과물</b> 1개 이상(분석 그래프·이미지·모델 등)</p></div>' +
+        '<div class="card"><span class="ic">📋</span><h4>평가 항목</h4><p>① 문제와 근거 ② AI 사용 공개(도구·프롬프트=AI에게 보낸 요청 글) ③ AI 결과 확인 ④ 웹사이트 완성도(접속·구성·휴대폰) ⑤ 한계와 전달</p></div></div>' +
+        '<div class="callout ok">이 수업 사이트도 같은 방법으로 만들었어요. 만드는 법은 20~21회차에 다뤄요. 매 회차 “내 웹사이트에 넣을 것”을 <b>아이디어 노트</b>(공책이나 휴대폰 메모장)에 모아 두세요.</div>',
       widget: {
         type: 'timeline', tap: '회차 누르기', intro: '단계를 눌러 회차별 진행 내용을 확인하세요.',
         items: [
@@ -60,7 +60,7 @@ window.LESSONS.push(
           { year: '17~19회차 (5/4~5/11)', title: '주제 확정', icon: '🎯', body: '17회차에 주제 후보를 내고, 19회차에 세 가지 기준으로 점검해 주제를 확정해요.' },
           { year: '20~21회차 (5/18·5/20)', title: '웹사이트 초안', icon: '🛠️', body: 'AI 코딩 도구로 HTML 초안을 만들고 GitHub Pages로 공개해요.' },
           { year: '22~25회차', title: '보완·점검', icon: '🔍', body: '농업 AI 내용을 보강하고, 저작권·개인정보·사실 확인 기준으로 내 사이트를 스스로 점검하고 고쳐요.' },
-          { year: '26~27회차 (6/8·6/10)', title: '개인 발표', icon: '🎤', body: '자기 사이트를 직접 시연하며 발표하고, 평가 항목에 따라 상호 평가해요.' }
+          { year: '26~27회차 (6/8·6/10)', title: '개인 발표', icon: '🎤', body: '자기 사이트를 직접 시연하며 발표하고, 평가 항목에 따라 동료 평가를 해요.' }
         ]
       }
     },
@@ -68,7 +68,7 @@ window.LESSONS.push(
       kicker: 'Q&A', title: '질의응답과 다음 시간 준비', min: 4,
       html:
         '<p class="lead">궁금한 점을 묻고, 다음 시간 준비 사항을 확인해요.</p>' +
-        '<div class="panel"><h3>📌 2회차 준비</h3><p style="margin:0">① 생성형 AI 챗봇 계정 만들기(ChatGPT·Claude·Gemini 중 1개 이상, 무료 플랜으로 시작 가능)<br>② 노트북(또는 태블릿) 지참<br>③ 2회차에는 수업 중 EBS 다큐 <b>SAPIENS 1부</b>(약 34분)를 보고 내 생각을 정리해요.</p></div>',
+        '<div class="panel"><h3>📌 2회차 준비</h3><p style="margin:0">① 생성형 AI 챗봇 계정 만들기(ChatGPT·Claude·Gemini 중 1개 이상, 무료 플랜으로 시작 가능)<br>② 노트북(또는 태블릿) 지참<br>③ 2회차에는 수업 중 EBS 다큐 <b>「AI 사피엔스」 1부</b>(약 34분)를 보고 내 생각을 정리해요.</p></div>',
       widget: {
         type: 'reveal', cols: 2, hint: '눌러서 답 보기 👆',
         items: [
@@ -91,8 +91,8 @@ window.LESSONS.push(
 
 /* ===================== 2회차 ===================== */
 {
-  n: 2, part: 'Ⅰ', title: '인공지능의 전반 이해와 AI·머신러닝·딥러닝',
-  subtitle: 'SAPIENS 1부로 AI의 쟁점을 짚고, 세 용어의 관계 정리하기',
+  n: 2, part: 'Ⅰ', title: '인공지능 큰 그림과 AI·머신러닝·딥러닝',
+  subtitle: '다큐 「AI 사피엔스」로 AI의 쟁점을 짚고, 세 용어의 관계 정리하기',
   tags: ['🎬 영상', '💭 생각 정리', '🧩 개념'],
   coverMin: 2, endMin: 2,
   hook: 'AI 전문가들은 왜 “속도를 늦추자”고 말할까? 그리고 그들이 말하는 “AI”는 정확히 무엇일까?',
@@ -106,27 +106,27 @@ window.LESSONS.push(
       kicker: 'OPENER', title: '오늘의 흐름: 영상 → 생각 정리 → 정의', min: 2,
       html:
         '<p class="lead">1회차에서 과목 흐름과 프로젝트를 확인했어요. 오늘은 AI를 둘러싼 <span class="hl">주장</span>을 먼저 보고, 그 주장에 쓰인 용어를 <b>정확히 정리</b>해요.</p>' +
-        '<div class="flow"><div class="box">SAPIENS 1부<small>34분 · 주장 메모</small></div><span class="arr">→</span><div class="box">생각 정리<small>주장의 유형·근거 평가</small></div><span class="arr">→</span><div class="box">AI·머신러닝·딥러닝<small>정의·규칙 vs 학습</small></div></div>' +
+        '<div class="flow"><div class="box">AI 사피엔스 1부<small>34분 · 주장 메모</small></div><span class="arr">→</span><div class="box">생각 정리<small>주장의 유형·근거 평가</small></div><span class="arr">→</span><div class="box">AI·머신러닝·딥러닝<small>정의·규칙 vs 학습</small></div></div>' +
         '<div class="callout">왜 보는가: 뉴스 속 “AI”는 범위가 모호해요. 오늘 배우는 정의로 영상의 주장을 다시 보면 <b>어떤 기술에 대한 어떤 주장인지</b>가 분명해져요.</div>',
       layout: 'stack'
     },
     {
-      kicker: 'VIDEO', title: 'SAPIENS 1부 영상 보기', min: 34, minText: '34분 (영상)',
+      kicker: 'VIDEO', title: '「AI 사피엔스」 1부 영상 보기', min: 34, minText: '34분 (영상)',
       html:
         '<p class="lead">영상을 보며 아래 <b>3가지</b>를 메모하세요. 영상이 끝난 뒤 내 생각을 정리할 때 써요.</p>' +
         '<div class="cards" style="grid-template-columns:1fr">' +
         '<div class="card"><h4>🔍 주장 1</h4><p>전문가들이 개발 <b>속도를 늦춰야 한다는 근거</b>는 무엇인가요? 기술적 위험인지 사회적 위험인지 구분하세요.</p></div>' +
         '<div class="card"><h4>🤖 주장 2</h4><p>AI가 사람 수준에 이른 <b>과제</b> 하나. 그 과제는 목표가 분명하고 데이터가 많은가요?</p></div>' +
         '<div class="card"><h4>💭 주장 3</h4><p>확인할 수 있는 <b>사실</b> 주장 하나와, 미래에 대한 <b>전망</b> 주장 하나</p></div></div>' +
-        '<p class="muted small">EBS 다큐프라임 · 약 34분. 영상이 안 보이면 영상 아래 <b>[유튜브에서 크게 보기]</b>를 누르세요.</p>',
+        '<p class="muted small">출처: EBS 다큐프라임 「AI 사피엔스」 1부 ‘외계 지능’(2026) 중 일부. 트랜스포머·알파폴드 같은 어려운 말은 넘어가도 괜찮아요.</p>',
       layout: 'split-r',
-      widget: { type: 'video', url: 'https://youtu.be/1ZSlB0GXeyI', title: 'SAPIENS 1부', file: 'part1.js' }
+      widget: { type: 'video', url: 'https://youtu.be/1ZSlB0GXeyI', title: 'AI 사피엔스 1부', file: 'part1.js' }
     },
     {
       kicker: 'THINK', title: '영상 속 주장 평가하기', min: 6,
       html:
         '<div class="big-q">AI 개발, 속도를 늦춰야 할까? — 근거로 판단하기</div>' +
-        '<ul><li><b>2분</b>: 메모한 주장 하나를 골라 <b>사실 / 전망 / 가치 판단</b> 중 무엇인지 정하고, 근거가 충분한지 평가해요.</li>' +
+        '<ul><li><b>2분</b>: 메모한 주장 하나를 골라 <b>사실 / 전망 / 가치 판단</b> 중 무엇인지 정하고, 근거가 충분한지 평가해요.<br><span class="small muted">사실 = 지금 확인할 수 있는 것 · 전망 = 앞으로의 예상 · 가치 판단 = “~해야 한다” 같은 주장</span></li>' +
         '<li><b>2분</b>: 그 주장이 농업 현장(관개 제어, 병해 진단, 수확 로봇 등)에도 맞는지 따져 보세요. 기준: 데이터를 모을 수 있는가, 틀리면 피해가 큰가, 책임은 누구에게 있는가.</li>' +
         '<li><b>2분</b>: 내 결론을 한 문장으로 적고 OX로 확인해요.</li></ul>' +
         '<div class="vs"><div><h4>🤖 현재 AI의 강점</h4><ul><li>많은 데이터에서 패턴 찾기</li><li>목표가 분명한 과제를 잘 해내기</li></ul></div><div><h4>🧑 사람의 역할</h4><ul><li>목표와 가치 정하기, 문제 정의</li><li>결과 검증과 책임</li></ul></div></div>',
@@ -134,7 +134,7 @@ window.LESSONS.push(
         type: 'ox', title: '✔ 생각 정리 OX',
         items: [
           { q: 'AI가 “슬퍼요” 같은 문장을 쓴다면, AI가 실제로 감정을 느낀다는 증거다.', a: 'X', e: '그런 문장은 학습한 글의 패턴에서 나온 것이에요. <b>겉으로 보이는 출력</b>과 <b>속마음</b>은 구분해야 해요.' },
-          { q: '같은 출처에서 데이터를 더 많이 모으면 데이터의 편향도 자연히 줄어든다.', a: 'X', e: '치우친 출처에서 더 모으면 치우침도 그대로예요. 양이 아니라 <b>대표성</b>의 문제예요(5회차).' },
+          { q: '같은 출처에서 데이터를 더 많이 모으면 데이터의 치우침(편향)도 자연히 줄어든다.', a: 'X', e: '치우친 출처에서 더 모으면 치우침도 그대로예요. 양보다 <b>골고루 모았는지</b>가 중요해요(5회차에서 자세히 배워요).' },
           { q: '바둑에서 사람을 이긴 AI라도, 그 실력이 농사 같은 다른 일로 자동으로 옮겨 가지는 않는다.', a: 'O', e: '대부분의 AI는 특정 과제와 데이터에 맞춰 학습돼요. 환경이 바뀌면 성능이 떨어질 수 있어요.' }
         ]
       }
@@ -207,7 +207,7 @@ window.LESSONS.push(
   n: 3, part: 'Ⅰ', title: '머신러닝의 학습 방법과 AI 역사',
   subtitle: '지도·비지도·강화학습, 그리고 AI가 걸어온 70여 년',
   tags: ['🧩 개념', '🕰️ 역사', '💭 생각 정리'],
-  hook: '신경망 아이디어는 1950년대부터 있었는데, 왜 2010년대에야 널리 쓰이게 되었을까?',
+  hook: '학습하는 신경망은 1950년대부터 있었는데, 왜 2010년대에야 널리 쓰이게 되었을까?',
   goals: [
     '지도·비지도·강화학습을 “무엇을 보고 배우는가”로 구분하고, 전공 사례를 분류할 수 있다.',
     '강화학습에서 보상을 어떻게 정하느냐가 결과를 바꾼다는 것을 설명할 수 있다.',
@@ -349,7 +349,7 @@ window.LESSONS.push(
         q: '신경망 아이디어가 오래전부터 있었는데도 2012년 전후에야 널리 쓰인 가장 큰 이유는?',
         options: ['신경망이라는 아이디어가 2012년에 처음 나와서', '많은 데이터와 GPU 같은 빠른 계산 장치가 갖춰져서', '사람이 작성한 규칙을 더 많이 넣을 수 있게 되어서', '인터넷이 2012년에 처음 생겨서'],
         answer: 1,
-        explain: '아이디어는 1950~80년대에 이미 있었어요. 깊은 신경망을 실제로 학습시킬 <b>데이터와 계산 능력</b>이 2010년 전후에 갖춰진 것이 결정적이었어요.',
+        explain: '아이디어는 1940~80년대에 이미 있었어요. 깊은 신경망을 실제로 학습시킬 <b>데이터와 계산 능력</b>이 2010년 전후에 갖춰진 것이 결정적이었어요.',
         hint: '타임라인에서 퍼셉트론(1958)과 알렉스넷(2012) 사이에 무엇이 달라졌는지 생각해 보세요.'
       }
     },
@@ -466,7 +466,7 @@ window.LESSONS.push(
       kicker: 'HOW IT WORKS', title: '생성형 AI는 어떻게 결과를 만드는가', min: 4,
       html:
         '<p class="lead">언어 모델(LLM)은 <span class="hl">다음 단어를 하나씩 예측</span>하는 일을 반복해 문장을 만들어요. 매번 후보 단어들의 확률을 계산하고 그중 하나를 뽑아요.</p>' +
-        '<div class="flow"><div class="box">하우스가</div><span class="arr">→</span><div class="box">너무</div><span class="arr">→</span><div class="box">더워서</div><span class="arr">→</span><div class="box">환기창을</div><span class="arr">→</span><div class="box">열었다</div></div>' +
+        '<div class="flow"><div class="box">하우스가 너무</div><span class="arr">→</span><div class="box">더워서</div><span class="arr">→</span><div class="box">환기창을</div><span class="arr">→</span><div class="box">열었다</div></div>' +
         '<div class="callout warn"><b>그래서</b> · 뽑기에 확률이 섞여 같은 질문에도 답이 달라져요.<br>· “그럴듯한 다음 단어”를 고를 뿐 사실을 확인하지 않아 <b>환각(hallucination)</b>이 생겨요. → 마지막 단계는 사람의 검토예요.</div>',
       widget: {
         type: 'steps', flow: true,
@@ -499,7 +499,7 @@ window.LESSONS.push(
       html:
         '<p class="lead">ChatGPT · Claude · Gemini 중 하나로 두 가지를 실험하세요.</p>' +
         '<div class="panel"><h3>🧪 실험 1 — 출력 변동</h3><p style="margin:0">“토마토 농장 홍보 문구를 한 줄로 써 줘”를 <b>두 번</b> 보내고 답을 비교하세요.</p></div>' +
-        '<div class="panel"><h3>🧪 실험 2 — 사실 검증</h3><p style="margin:0">우리 학과나 지역의 역사처럼 <b>잘 알려지지 않은 주제</b>를 묻고, 답에서 사실 주장 3개를 뽑아 <b>맞음 / 틀림 / 확인 불가</b>로 분류하세요.</p></div>' +
+        '<div class="panel"><h3>🧪 실험 2 — 사실 검증</h3><p style="margin:0">우리 학과나 지역의 역사처럼 <b>잘 알려지지 않은 주제</b>를 묻고, 답에서 사실 주장 2개(연도·이름·숫자 등)를 뽑아 학과·시청 홈페이지에서 찾아보고 <b>맞음 / 틀림 / 확인 불가</b>로 분류하세요.</p></div>' +
         '<p class="small muted">로그인이 어려우면 교수자 화면을 보며 따라와도 돼요.</p>',
       widget: {
         type: 'reveal', cols: 1, hint: '실험 후 눌러서 확인 👆',
@@ -512,14 +512,14 @@ window.LESSONS.push(
     {
       kicker: 'PROJECT', title: '🌐 내 웹사이트 — 소개 문구 프롬프트 설계', min: 10,
       html:
-        '<p class="lead">프롬프트에 <span class="hl">역할·대상·형식·조건</span>을 밝힐수록 원하는 답에 가까워져요. 웹사이트 첫 화면 소개 문구로 비교해 보세요.</p>' +
+        '<p class="lead">프롬프트(AI에게 보내는 요청 글)에 <span class="hl">역할·대상·형식·조건</span>을 밝힐수록 원하는 답에 가까워져요. 웹사이트 첫 화면 소개 문구로 비교해 보세요.</p>' +
         '<ul><li><b>① 최소 프롬프트</b>: “딸기 농장 소개 글 써 줘”</li>' +
         '<li><b>② 조립한 프롬프트</b>: 오른쪽 재료를 골라 복사 → AI에 붙여 넣기</li>' +
         '<li><b>③ 비교·평가</b>: 어느 쪽이 사이트에 적합한가? 근거 없는 사실 주장은 몇 개인가?</li></ul>' +
         '<p class="small muted">결과와 사용한 프롬프트를 아이디어 노트에 저장하세요 → 20~21회차 초안에 쓰고, 사이트에 프롬프트를 공개해요(평가 항목 ②).</p>',
       widget: {
         type: 'prompt', title: '🧩 소개 문구 프롬프트 조립하기',
-        template: '너는 웹사이트 문구 작가야. {who}에게 {topic}을(를) 소개하는 웹사이트 첫 화면 문구를 {form}(으)로 써 줘. 조건: {rule}.',
+        template: '너는 웹사이트 문구 작가야. {who}에게 보여 줄 웹사이트 첫 화면 소개 문구를 써 줘. 소개할 것: {topic}. 형식: {form}. 조건: {rule}.',
         fields: [
           { key: 'topic', label: '주제', options: ['우리 동네 딸기 농장', '학교 텃밭 동아리', '스마트팜 체험 프로그램'] },
           { key: 'who', label: '읽는 사람', options: ['중학생', '대학 신입생', '농산물 소비자'] },
@@ -553,8 +553,8 @@ window.LESSONS.push(
     '같은 분야에서도 두 모델은 함께 쓰인다 — 기준은 “답을 고르는가, 새로 만드는가”',
     'LLM은 다음 단어를 확률로 하나씩 뽑는다 → 답이 달라지고 환각이 생긴다 → <b>사실·출처·저작권·개인정보</b> 검토'
   ],
-  exit: '오늘 실험에서 생성형 AI가 틀린 사실 주장 하나를 들고, 왜 그런 오류가 생겼는지 “다음 단어 예측”의 관점에서 설명하세요.',
-  homework: '다음 시간 <b>Teachable Machine</b> 실습: 웹캠 있는 노트북이 있으면 가져오세요(없으면 휴대폰 사진으로 해요). 구분할 물건 2가지(예: 펜·지우개)도 챙겨요.'
+  exit: '오늘 실험에서 생성형 AI가 틀리게 말한 내용(없었다면 확인할 수 없었던 내용) 하나를 적고, 왜 그런 답이 나왔는지 “다음 단어 예측”의 관점에서 설명하세요.',
+  homework: '다음 시간 <b>Teachable Machine</b> 실습: 웹캠 있는 노트북이 있으면 가져오세요(없으면 물건마다 휴대폰 사진 50장쯤을 미리 찍어 노트북에 옮겨 오세요). 구분할 물건 2가지(예: 펜·지우개)도 챙겨요.'
 },
 
 /* ===================== 5회차 ===================== */
@@ -606,7 +606,7 @@ window.LESSONS.push(
     {
       kicker: 'DATA', title: '데이터 품질과 편향', min: 5,
       html:
-        '<div class="big-q">Garbage In, Garbage Out<br><span class="small" style="font-weight:600">모델은 학습 데이터에 담긴 것 이상을 배우지 못한다</span></div>' +
+        '<div class="big-q">Garbage In, Garbage Out<br><span class="small" style="font-weight:600">쓰레기를 넣으면 쓰레기가 나온다 — 모델은 학습 데이터에 담긴 것 이상을 배우지 못한다</span></div>' +
         '<div class="cards c2">' +
         '<div class="card"><span class="ic">📦</span><h4>양</h4><p>과제의 어려움에 비해 충분한가</p></div>' +
         '<div class="card"><span class="ic">🏷️</span><h4>라벨 정확도</h4><p>정답 표시(라벨)가 정확한가</p></div>' +
@@ -616,7 +616,7 @@ window.LESSONS.push(
         type: 'reveal', cols: 1, hint: '눌러서 무엇이 문제였는지 확인 👆',
         items: [
           { icon: '🐺', front: '늑대와 허스키를 구분하는 분류기', back: '늑대 사진이 모두 눈 배경이었더니, 모델이 동물이 아니라 <b>배경의 눈</b>을 보고 판정했어요. → 우연히 함께 나타난 것을 단서로 삼는 <b>지름길 학습</b>' },
-          { icon: '💼', front: '이력서를 평가하는 채용 AI', back: '아마존의 시험용 채용 AI가 남성 위주였던 과거 합격 기록으로 학습해 여성 지원자에게 불리하게 평가했고, 결국 폐기됐어요. → 과거의 치우친 결정이 정답에 담긴 <b>역사적 편향</b>' },
+          { icon: '💼', front: '이력서를 평가하는 채용 AI', back: '아마존의 시험용 채용 AI가 10년간 받은, 대부분 남성이 낸 이력서로 학습해 여성 지원자를 불리하게 평가했고, 결국 폐기됐어요. → 과거의 치우친 현실이 데이터에 담긴 <b>역사적 편향</b>' },
           { icon: '🌙', front: '맑은 낮 사진만 학습한 병해 진단 앱', back: '흐린 날·저녁 사진에서 오진이 늘어요. → 학습 환경과 사용 환경이 다른 문제. 실제 사용 조건을 데이터에 담아야 해요.' }
         ]
       }
@@ -625,7 +625,7 @@ window.LESSONS.push(
       kicker: 'PRACTICE', title: '라벨링 체험과 일치율', min: 7,
       html:
         '<p class="lead">라벨(정답 표시)은 사람이 붙여요. 기준이 모호하면 사람마다 라벨이 갈리고, 모델은 그 <span class="hl">혼란까지</span> 배워요.</p>' +
-        '<ul><li><b>2분</b>: 카드 앞면만 보고 “익음 / 덜 익음”을 적고, 망설인 카드에 표시하세요.</li>' +
+        '<ul><li><b>2분</b>: 토마토 카드 3장의 앞면만 보고 “익음 / 덜 익음”을 적고, 망설인 카드에 표시하세요. 다 적은 뒤 뒤집어요.</li>' +
         '<li>망설인 카드의 판정 기준을 한 문장으로 정하세요. 실무에서는 두 사람이 따로 라벨을 붙여 <b>일치율</b>로 기준이 분명한지 확인해요.</li></ul>' +
         '<div class="formula">일치율 = 두 사람의 답이 같은 개수 ÷ 전체 개수<br>예) 20개 중 16개 같음 → 16 ÷ 20 = 80%</div>',
       widget: {
@@ -653,7 +653,7 @@ window.LESSONS.push(
           { icon: '📷', title: '데이터 수집', body: '<b>웹캠</b> → <b>[길게 눌러서 녹화하기]</b>를 누른 채 물건을 여러 각도로 보여 줘요. 클래스마다 50장 이상.' },
           { icon: '🧠', title: '학습', body: '<b>모델 학습시키기</b>를 누르면, 틀린 정도를 줄이는 방향으로 모델이 스스로 고쳐 가요(원리는 6~7회차).' },
           { icon: '✅', title: '확인', body: '미리보기 창에 물건을 비추면 클래스별 확률(합 100%)이 나와요. 이 확률은 모델의 <b>자신감</b>이지 정답률이 아니에요.' },
-          { icon: '🔬', title: '데이터 실험', body: '사진 수를 줄이고, 배경·조명을 바꾸고, 학습하지 않은 물건을 비춰 보세요. 결과를 표에 기록해요.' }
+          { icon: '🔬', title: '데이터 실험', body: '① 한 클래스의 [⋮] 메뉴에서 샘플을 모두 지우고 10장만 다시 찍은 뒤 <b>[모델 학습시키기]를 다시</b> 눌러요. ② 배경·조명을 바꿔 비춰요. ③ 학습하지 않은 물건을 비춰요. 결과는 다음 화면의 표를 노트에 옮겨 적어요.' }
         ]
       }
     },
@@ -665,7 +665,7 @@ window.LESSONS.push(
         '<tr><td>📉 사진 수 (10장 vs 50장)</td><td>__________</td></tr>' +
         '<tr><td>🖼️ 배경·조명</td><td>__________</td></tr>' +
         '<tr><td>❓ 학습하지 않은 물건</td><td>__________</td></tr></table>' +
-        '<p class="small muted">생각해 볼 점: 미리보기에서 확인한 것은 학습 때와 같은 조건이에요. 이것으로 실력을 평가했다고 할 수 있을까요? → 다음 슬라이드</p>',
+        '<p class="small muted">생각해 볼 점: 처음 미리보기에서는 학습 때와 같은 물건을 같은 자리에서 비췄어요. 그때 잘 맞혔다고 실력이 좋다고 할 수 있을까요? → 다음 화면</p>',
       widget: {
         type: 'reveal', cols: 1, hint: '적은 뒤 눌러서 원리 확인 👆',
         items: [
@@ -719,7 +719,7 @@ window.LESSONS.push(
     {
       kicker: 'CHECK', title: 'Ⅰ부 마무리: 개념 총정리', min: 5,
       html:
-        '<p class="lead">2~5회차의 <b>AI의 큰 그림</b>을 정리해요. 다음 회차부터는 모델이 <span class="hl">어떻게 배우는지</span>(인공 뉴런, 오차 줄이기)를 들여다봐요.</p>' +
+        '<p class="lead">2~5회차에서 배운 <b>AI의 큰 그림</b>을 정리해요. 다음 회차부터는 모델이 <span class="hl">어떻게 배우는지</span>(인공 뉴런, 오차 줄이기)를 들여다봐요.</p>' +
         '<div class="flow"><div class="box">AI·ML·DL<small>2회차</small></div><span class="arr">→</span><div class="box">학습법·역사<small>3회차</small></div><span class="arr">→</span><div class="box">판별·생성<small>4회차</small></div><span class="arr">→</span><div class="box">데이터<small>5회차</small></div></div>',
       widget: [
         {

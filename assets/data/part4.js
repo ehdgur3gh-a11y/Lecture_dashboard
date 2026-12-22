@@ -5,12 +5,12 @@
     '  <h1>안녕하세요! 👋</h1>\n  <p>저는 <b>AI 수업</b>을 듣고 있어요.</p>\n  <ul>\n    <li>좋아하는 것: 딸기</li>\n    <li>관심 분야: 스마트팜</li>\n  </ul>\n' +
     '  <a href="https://github.com">깃허브 가기</a>\n</body>\n</html>';
   var EX_CARD =
-    '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<style>\n  body { font-family: sans-serif; background: #eef4ff; display: grid; place-items: center; min-height: 90vh; margin: 0; }\n' +
+    '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>\n  body { font-family: sans-serif; background: #eef4ff; display: grid; place-items: center; min-height: 90vh; margin: 0; }\n' +
     '  .card { background: white; padding: 24px 28px; border-radius: 16px; box-shadow: 0 8px 24px #0002; text-align: center; }\n' +
     '  .card h1 { margin: 8px 0 4px; color: #2b59e8; }\n  .emoji { font-size: 56px; }\n</style>\n</head>\n<body>\n  <div class="card">\n' +
     '    <div class="emoji">🧑‍🌾</div>\n    <h1>홍길동</h1>\n    <p>스마트팜을 공부하는 학생</p>\n    <p>💬 한 줄 소개를 여기에</p>\n  </div>\n</body>\n</html>';
   var EX_FARM =
-    '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<style>\n  body { font-family: sans-serif; margin: 0; }\n' +
+    '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>\n  body { font-family: sans-serif; margin: 0; }\n' +
     '  header { background: #2e8b3d; color: white; padding: 20px; text-align: center; }\n  section { padding: 16px 20px; }\n' +
     '  button { background: #ef6c24; color: white; border: 0; padding: 10px 18px; border-radius: 8px; font-size: 16px; }\n</style>\n</head>\n<body>\n' +
     '  <header><h1>🍅 햇살농장</h1><p>매일 아침 수확하는 신선한 토마토</p></header>\n  <section>\n    <h2>우리 농장 자랑</h2>\n    <p>스마트팜 센서로 온도와 습도를 관리해요.</p>\n' +
@@ -19,17 +19,17 @@
 
   /* CSS 미니 실습용 예시 */
   var CSS_TEXT =
-    '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<style>\n  /* 선택자 { 속성: 값; } */\n' +
+    '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>\n  /* 대상 { 속성: 값; } */\n' +
     '  body { font-family: sans-serif; padding: 20px; }\n  h1 { color: #2e8b3d; font-size: 40px; }\n  p { color: #555; font-size: 18px; }\n' +
     '  .point { background: #fff3b0; font-weight: bold; }\n</style>\n</head>\n<body>\n' +
     '  <h1>🍓 딸기 하우스</h1>\n  <p>오늘 하우스 온도는 <span class="point">24℃</span>예요.</p>\n  <p>위쪽 CSS의 색 코드와 숫자를 바꿔 보세요!</p>\n</body>\n</html>';
   var CSS_BOX =
-    '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<style>\n  body { font-family: sans-serif; background: #f3f7ee; padding: 24px; }\n' +
+    '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>\n  body { font-family: sans-serif; background: #f3f7ee; padding: 24px; }\n' +
     '  .box {\n    background: white;\n    padding: 20px;              /* 안쪽 여백 */\n    border: 3px solid #2e8b3d;  /* 테두리 */\n' +
     '    border-radius: 12px;        /* 둥근 모서리 */\n    box-shadow: 0 6px 16px #0002;\n  }\n</style>\n</head>\n<body>\n' +
     '  <div class="box">\n    <h2>🌱 오늘의 생육 일지</h2>\n    <p>토마토 두 번째 꽃송이가 피었어요.</p>\n  </div>\n</body>\n</html>';
   var CSS_FLEX =
-    '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<style>\n  body { font-family: sans-serif; padding: 20px; }\n' +
+    '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>\n  body { font-family: sans-serif; padding: 20px; }\n' +
     '  .row { display: flex; gap: 12px; flex-wrap: wrap; }  /* 나란히 놓기 */\n' +
     '  .card { flex: 1; min-width: 80px; background: #eef4ff; padding: 14px; border-radius: 12px; text-align: center; }\n' +
     '  .card b { display: block; font-size: 28px; color: #2b59e8; }\n</style>\n</head>\n<body>\n  <h2>📡 하우스 센서</h2>\n  <div class="row">\n' +
@@ -55,7 +55,7 @@ window.LESSONS.push(
   hook: '주소창에 주소를 입력하면, 화면이 뜨기까지 무슨 일이 일어날까?',
   goals: [
     '브라우저가 서버에 파일을 요청하고 받아서 화면에 보여 주는 과정을 설명할 수 있다.',
-    'HTML(구조)·CSS(모양)·JavaScript(동작)의 역할을 구분하고, AI가 만든 코드에서 글자·색·이미지 경로를 찾아 바꿀 수 있다.',
+    'HTML(구조)·CSS(모양)·JavaScript(동작)의 역할을 구분하고, AI가 만든 코드에서 글자·색·링크 주소를 찾아 바꿀 수 있다.',
     'AI가 만든 페이지를 요구 사항 대조·휴대폰 확인·구역별 설명 요청·개인정보 확인으로 검토하고, 대화로 수정할 수 있다.',
     '내 웹사이트의 첫 화면 시안을 AI와 함께 만든다.'
   ],
@@ -72,7 +72,7 @@ window.LESSONS.push(
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
             { icon: '➡️', front: '코드와 웹페이지는 어떤 사이인가요?', back: '사람이 쓴 <b>코드가 원인</b>, 화면에 보이는 <b>웹페이지가 결과</b>예요. 코드를 고치면 화면이 바뀌어요.' },
-            { icon: '🧱', front: '왜 HTML을 먼저 배우면 좋은가요?', back: '<b>쉽고</b>, 우리가 매일 보는 웹페이지를 만드는 <b>중요한</b> 언어라서예요. 짝꿍인 CSS와 자바스크립트는 다음 화면에서 만나요.' }
+            { icon: '🧱', front: '왜 HTML을 먼저 배우면 좋은가요?', back: '<b>쉽고</b>, 우리가 매일 보는 웹페이지를 만드는 <b>중요한</b> 언어라서예요. 함께 쓰는 CSS와 자바스크립트는 다음 화면에서 만나요.' }
           ]
         }
       ]
@@ -100,13 +100,13 @@ window.LESSONS.push(
     },
     {
       kicker: 'HANDS-ON', title: '직접 고쳐 보는 HTML', min: 10,
-      html: '<p class="small" style="margin:0">코드를 처음부터 쓰는 것이 목표가 아니라, AI가 만든 코드에서 <b>바꿀 곳을 찾아 고치는 것</b>이 목표예요. 먼저 <b>‘기본 구조’</b> 예시를 고친 뒤 [▶ 실행](Ctrl+Enter)으로 확인하세요. ① <code>&lt;h1&gt;</code>·<code>&lt;li&gt;</code> 이름표 사이의 글자를 내 주제로 바꾸기 ② 링크의 주소(<code>href="…"</code>)를 다른 주소로 바꾸기 ③ 코드를 AI에게 붙여 넣고 “각 줄이 화면의 어느 부분인지 설명해 줘”라고 물은 뒤, 설명이 미리보기와 일치하는지 대조하기.</p>',
+      html: '<p class="small" style="margin:0">코드를 처음부터 쓰는 것이 목표가 아니라, AI가 만든 코드에서 <b>바꿀 곳을 찾아 고치는 것</b>이 목표예요. 먼저 <b>‘기본 구조’</b> 예시를 고친 뒤 [▶ 실행](Ctrl+Enter)으로 확인하세요. ① <code>&lt;h1&gt;</code>·<code>&lt;li&gt;</code> 이름표 사이의 글자를 내 주제로 바꾸기 ② 링크의 주소(<code>href="…"</code>)를 다른 주소로 바꾸기(미리보기 안에서는 다른 사이트가 안 열릴 수 있어요. 정상이에요) ③ 코드를 AI에게 붙여 넣고 “각 줄이 화면의 어느 부분인지 설명해 줘”라고 물은 뒤, 설명이 미리보기와 일치하는지 대조하기.</p>',
       layout: 'stack',
       widget: { type: 'editor', examples: window.__EX }
     },
     {
       kicker: 'CSS MINI', title: 'CSS 읽고 조정하기: 색·크기·배치', min: 9,
-      html: '<p class="small" style="margin:0">CSS는 <code>대상 { 속성: 값; }</code> 형식의 <b>모양 규칙 목록</b>이에요. 값만 찾아 바꾸면 돼요. ① ‘글자 색·크기’ 예시에서 <code>h1</code>의 <code>color</code> 값 바꾸기(<code>green</code> 같은 이름이나 <code>#2e8b3d</code> 같은 색 코드) ② <code>font-size</code> 숫자 바꾸기 ③ 본문 색 <code>#555</code>를 <code>#bbb</code>로 바꿔 보기 — 배경과 색 차이가 작으면 읽기 어려워요 ④ ‘나란히 배치’ 예시의 <code>.row</code>에 <code>flex-direction: column;</code> 넣기 — 카드가 세로로 쌓여 휴대폰 화면에 맞아요.</p>',
+      html: '<p class="small" style="margin:0">CSS는 <code>대상 { 속성: 값; }</code> 형식의 <b>모양 규칙 목록</b>이에요. 값만 찾아 바꾸면 돼요. ① ‘글자 색·크기’ 예시에서 <code>h1</code>의 <code>color</code> 값 바꾸기(<code>green</code> 같은 이름이나 <code>#2e8b3d</code> 같은 색 코드) ② <code>font-size</code> 숫자 바꾸기 ③ 본문 색 <code>#555</code>를 <code>#bbb</code>로 바꿔 보기 — 배경과 색 차이가 작으면 읽기 어려워요 ④ ‘나란히 배치’ 예시의 <code>.row</code>의 중괄호 { } 안에 <code>flex-direction: column;</code> 넣기 — 카드가 세로로 쌓여 휴대폰 화면에 맞아요.</p>',
       layout: 'stack',
       widget: { type: 'editor', examples: window.__EX_CSS }
     },
@@ -114,7 +114,7 @@ window.LESSONS.push(
       kicker: 'AI CODING', title: 'AI에게 웹페이지 만들어 달라고 하기', min: 10,
       html:
         '<p class="lead">만들고 싶은 페이지를 <span class="hl">말로 설명</span>하면 AI가 HTML·CSS·JS 코드를 만들어 줘요. 목적·구성·조건이 구체적일수록 원하는 결과에 가까워져요.</p>' +
-        '<ol><li>프롬프트를 복사해 AI(ChatGPT·Claude·Gemini 등)에 붙여 넣기</li><li>받은 코드를 편집기(20-4)에 붙여 넣어 실행 확인</li><li>문제를 구체적으로 지적하며 <b>대화로 수정</b> (예: “휴대폰에서 제목이 잘려. 글자 크기를 줄여 줘”)</li><li>메모장에 붙여 넣고 <code>index.html</code>로 저장 (파일 형식 <b>모든 파일</b>, 인코딩 <b>UTF-8</b>)</li></ol>',
+        '<ol><li>프롬프트를 복사해 AI(ChatGPT·Claude·Gemini 등)에 붙여 넣기</li><li>받은 코드를 편집기(20-4)에 붙여 넣어 실행 확인</li><li>문제를 구체적으로 지적하며 <b>대화로 수정</b> (예: “휴대폰에서 제목이 잘려. 글자 크기를 줄여 줘”)</li><li>메모장에 붙여 넣고 <code>index.html</code>로 저장 (파일 형식 <b>모든 파일</b>, 인코딩 <b>UTF-8</b>). 맥·태블릿은 AI에게 “index.html 파일로 만들어 줘”라고 요청</li></ol>',
       widget: {
         type: 'prompt', title: '🧩 웹페이지 요청 만들기',
         template: '{kind} 웹페이지를 HTML 파일 하나로 만들어 줘. {content} 디자인은 {style}. {cond}',
@@ -152,7 +152,7 @@ window.LESSONS.push(
       kicker: '🌐 PROJECT', title: '내 첫 화면 시안 만들기', min: 10,
       html:
         '<p class="lead">내 웹사이트의 <span class="hl">첫 화면</span>을 AI와 함께 만들어요. 시안 2개를 만들어 비교하고, 선택 근거를 한 문장으로 적어요.</p>' +
-        '<ol><li>프롬프트의 [내 주제]를 바꿔 AI에게 요청</li><li>받은 코드를 편집기(20-4)에서 실행·검토</li><li>문제 위치와 원하는 결과를 구체적으로 지적하며 <b>2회 이상</b> 수정</li><li>더 나은 시안 1개를 골라 <code>index.html</code>로 저장</li></ol>' +
+        '<ol><li>프롬프트의 [내 주제]를 바꿔 AI에게 요청</li><li>받은 코드를 편집기(20-4)에서 실행·검토</li><li>더 나은 시안 1개를 골라, 문제 위치와 원하는 결과를 구체적으로 지적하며 <b>1회 이상</b> 수정</li><li><code>index.html</code>로 저장</li></ol>' +
         '<div class="callout">고른 시안은 다음 시간에 <b>GitHub Pages로 배포</b>하는 연습 파일이 돼요. 반드시 저장해 두세요.</div>',
       widget: {
         type: 'prompt', title: '🧩 첫 화면 요청 만들기',
@@ -196,7 +196,7 @@ window.LESSONS.push(
     '내 첫 화면 시안을 <b>index.html</b>로 저장해 두기'
   ],
   exit: 'AI가 만든 페이지를 배포하기 전 검토할 항목 2가지와, 각각을 어떻게 확인할지 쓰세요.',
-  homework: '① 오늘 고른 내 첫 화면 시안(<b>index.html</b>)을 저장해 오세요. ② 내 <b>GitHub(github.com) 계정</b>으로 로그인할 수 있게 준비해 오세요(아이디가 사이트 주소에 들어가므로 실명·학번은 피하는 것을 권장해요). 다음 시간에 사이트를 배포해요.'
+  homework: '① 오늘 고른 내 첫 화면 시안(<b>index.html</b>)을 저장해 오세요. ② 내 <b>GitHub(github.com) 계정</b>을 만들고 <b>이메일 인증</b>까지 마쳐 오세요(아이디가 사이트 주소에 들어가므로 실명·학번은 피하는 것을 권장해요). 다음 시간에 사이트를 배포해요.'
 },
 
 /* ===================== 21회차 ===================== */
@@ -220,7 +220,7 @@ window.LESSONS.push(
       widget: {
         type: 'ox',
         items: [
-          { q: '<code>&lt;img&gt;</code>의 <code>alt</code> 속성은 이미지가 정상적으로 보이면 필요 없다.', a: 'X', e: '스크린 리더 사용자는 alt를 들어요. 이미지 로드에 실패해도 대체 텍스트가 표시돼요.' },
+          { q: '<code>&lt;img&gt;</code>의 <code>alt</code> 속성은 이미지가 정상적으로 보이면 필요 없다.', a: 'X', e: '시각장애인이 쓰는 화면 읽기 프로그램이 alt를 소리로 읽어 줘요. 그림을 못 불러와도 이 설명이 대신 보여요.' },
           { q: '요청한 파일이 서버에 없으면 “404” 오류 화면이 뜬다.', a: 'O', e: '404는 “그 주소에 파일이 없다”는 뜻이에요. 배포 오류를 찾는 단서가 돼요.' },
           { q: 'CSS는 글자 색·크기·배치 같은 “모양”을 정한다.', a: 'O', e: 'HTML은 구조, CSS는 모양, JavaScript는 동작을 맡아요.' },
           { q: 'AI가 만든 페이지가 PC 미리보기에서 정상으로 보이면 검토는 끝난 것이다.', a: 'X', e: '휴대폰 화면, 빠진 내용, 개인정보는 따로 확인해요.' }
@@ -249,11 +249,11 @@ window.LESSONS.push(
       html:
         '<p class="lead"><b>Git</b>은 파일이 바뀐 기록을 남겨 주는 도구, <b>GitHub</b>는 그 기록과 파일을 인터넷에 보관하는 서비스예요. <b>GitHub Pages</b>는 올린 파일을 그대로 보여 주는 <span class="hl">정적 호스팅</span>이에요.</p>' +
         '<div class="panel"><h3>📚 핵심 용어</h3><ul class="small" style="margin:0"><li><b>저장소(repository)</b>: 프로젝트 파일과 바뀐 기록을 담는 폴더</li><li><b>커밋(commit)</b>: “지금 상태를 저장”하는 것. 메시지와 함께 기록이 쌓여, 나중에 이전 상태를 볼 수 있어요.</li><li><b>정적 호스팅</b>: 올린 파일을 그대로 보내 줌(서버에서 저장·계산은 못 함)</li></ul></div>' +
-        '<div class="callout warn">주소 형식 <code>https://아이디.github.io/저장소이름/</code> · 첫 화면 파일은 <b>index.html</b> · 반영까지 1~2분</div>',
+        '<div class="callout warn">주소 형식 <code>https://아이디.github.io/저장소이름/</code> · 첫 화면 파일은 <b>index.html</b> · 반영까지 보통 1~2분(길면 10분)</div>',
       widget: {
         type: 'steps',
         steps: [
-          { icon: '👤', title: '로그인', body: 'github.com에 로그인해요. (계정이 없으면 지금 가입 — 아이디가 주소에 들어가므로 실명·학번은 피하는 것을 권장)' },
+          { icon: '👤', title: '로그인', body: 'github.com에 로그인해요. (계정이 없으면 지금 가입하고 <b>메일함에서 이메일 인증</b>까지 마쳐야 저장소를 만들 수 있어요. 아이디가 주소에 들어가니 실명·학번은 피해요)' },
           { icon: '📦', title: '저장소 만들기', body: '오른쪽 위 <b>+ → New repository</b> → 이름 입력(예: my-page) → <b>Public</b> 선택 → Create repository' },
           { icon: '⬆️', title: '파일 올리고 커밋', body: '빈 저장소 화면의 <b>uploading an existing file</b> 링크(또는 <b>Add file → Upload files</b>) → <b>index.html</b> 끌어다 놓기 → 커밋 메시지를 “첫 화면 시안 추가”처럼 변경 내용이 드러나게 쓰고 <b>Commit changes</b>' },
           { icon: '⚙️', title: 'Pages 켜기', body: '<b>Settings → Pages</b> → Source: Deploy from a branch → Branch: <b>main</b>, 폴더: <b>/(root)</b> → Save' },
@@ -273,7 +273,7 @@ window.LESSONS.push(
           q: 'GitHub Pages(정적 호스팅)만으로는 구현할 수 <b>없는</b> 기능은?',
           options: ['버튼을 누르면 사진이 바뀌는 갤러리', '방문자가 남긴 의견을 서버에 저장해 모두에게 보여 주는 게시판', '휴대폰 화면 폭에 따라 바뀌는 배치', '다른 사이트로 연결되는 링크'],
           answer: 1,
-          explain: '정적 호스팅은 파일을 보내 줄 뿐, 방문자의 글을 서버에 저장하지 못해요. 나머지는 방문자의 브라우저에서 처리돼서 가능해요.',
+          explain: '정적 호스팅은 파일을 보내 줄 뿐, 방문자의 글을 서버에 저장하지 못해요. 의견을 받고 싶다면 구글 폼 같은 설문 링크를 연결하면 돼요. 나머지는 방문자의 브라우저에서 처리돼서 가능해요.',
           hint: '그 기능이 처리되는 곳이 서버인지, 방문자의 브라우저인지 생각해 보세요.'
         }
       ]
@@ -294,7 +294,7 @@ window.LESSONS.push(
         type: 'reveal', cols: 4, hint: '눌러서 넣는 방법 보기 👆',
         items: [
           { icon: '📊', front: '데이터 분석 차트', back: '12~13회차처럼 AI에게 그래프를 받아 <b>그림 파일</b>로 저장해 넣고, 그래프에서 알 수 있는 점을 1~2줄로 적어요.' },
-          { icon: '🎨', front: 'AI 이미지', back: '첫 화면 대표 그림·로고로 좋아요. 이미지 파일을 저장소에 함께 올리고 <code>&lt;img&gt;</code>로 넣어요.' },
+          { icon: '🎨', front: 'AI 이미지', back: '첫 화면 대표 그림·로고로 좋아요. 이미지 파일(예: hero.png)을 index.html과 같은 곳에 올리고, AI에게 “첫 화면에 hero.png를 넣어 줘”라고 요청해요.' },
           { icon: '🎬', front: 'AI 영상', back: '브라우저로 올리는 파일은 <b>25MB 이하</b>여야 해요. 짧게 줄이거나 영상 사이트 링크로 연결해요.' },
           { icon: '🤖', front: '챗봇·자동화', back: '자동화 시나리오를 <b>①→②→③ 흐름</b>으로 그리고, 실제 대화·실행 화면을 캡처해 넣어요.' }
         ]
@@ -304,13 +304,13 @@ window.LESSONS.push(
       kicker: 'MY BUILD', title: '내 웹사이트 만들고 배포하기', min: 18,
       html:
         '<p class="lead">이제 각자 <span class="hl">프로젝트 사이트</span>를 만들어요. 앞에서 연습한 순서를 그대로 반복하면 돼요.</p>' +
-        '<div class="panel"><h3>✅ 오늘 수업 안에 끝낼 것</h3><ul><li>5개 구역이 보이는 <b>index.html</b> 초안 (내용은 아직 빈칸이어도 OK)</li><li>GitHub Pages <b>공개 주소</b>가 내 휴대폰에서도 열림</li><li>주소를 수업 게시판에 올리기</li></ul></div>' +
+        '<div class="panel"><h3>✅ 오늘 수업 안에 끝낼 것</h3><ul><li>5개 구역이 보이는 <b>index.html</b> 초안 (내용은 아직 빈칸이어도 OK)</li><li>GitHub Pages <b>공개 주소</b>가 내 휴대폰에서도 열림</li><li>주소를 학교 온라인 강의실(LMS)에 올리기</li></ul></div>' +
         '<div class="callout warn">이미지 파일 이름은 <b>영어·숫자</b>로, 코드 속 이름과 <b>대소문자까지 똑같이</b> 맞춰요. GitHub Pages는 대소문자를 구분하므로, 다르면 그림이 표시되지 않아요.</div>',
       widget: {
         type: 'steps', intro: '각자 내 계정으로 진행해요. 막히면 화면을 캡처해 AI에게 묻거나 손을 들어 질문하세요.',
         steps: [
           { icon: '📦', title: '내 저장소 만들기', body: '내 계정에서 <b>New repository</b> → 이름 예: <code>smartfarm-site</code> → <b>Public</b> → Create' },
-          { icon: '🧩', title: 'AI로 초안 만들기', body: '지난 시간 고른 <b>첫 화면 시안</b>을 AI에게 붙여 넣고, “이 아래에 <b>문제·AI로 해결·한계·만든 사람</b> 구역을 이어서 만들어 줘”라고 요청해요. 올리기 전에 편집기(20-4)에서 먼저 확인해요.' },
+          { icon: '🧩', title: 'AI로 초안 만들기', body: '지난 시간 고른 <b>첫 화면 시안</b>을 AI에게 붙여 넣고, “이 아래에 <b>문제·AI로 해결·한계·만든 사람</b> 구역을 이어서 만들고, <b>합친 전체 코드</b>를 줘”라고 요청해요. 올리기 전에 편집기(20-4)에서 확인해요. (내 그림은 편집기에서 안 보이는 것이 정상이에요)' },
           { icon: '⬆️', title: '올리고 Pages 켜기', body: 'index.html과 이미지 파일을 함께 업로드 → 의미 있는 커밋 메시지로 Commit → <b>Settings → Pages</b> → main, /(root) → Save' },
           { icon: '📱', title: '휴대폰 확인', body: '1~2분 뒤 공개 주소를 휴대폰으로 열어 봐요. 깨진 곳은 위치와 증상을 구체적으로 적어 AI에게 수정을 요청해요.' },
           { icon: '🔄', title: '방문자처럼 확인', body: '브라우저의 <b>시크릿 창</b>에서도 주소를 열어 봐요. GitHub에 로그인하지 않은 상태에서 열려야 누구나 볼 수 있게 배포된 거예요.' }
@@ -326,7 +326,7 @@ window.LESSONS.push(
       widget: {
         type: 'reveal', cols: 3, hint: '눌러서 해결 방법 보기 👆',
         items: [
-          { icon: '😵', front: '404 페이지가 떠요', back: '404 = 그 주소에 파일이 없음. 파일 이름이 정확히 소문자 <b>index.html</b>인지(<code>Index.html</code>·<code>index.html.txt</code> 아닌지) 확인하고 1~2분 기다려요.' },
+          { icon: '😵', front: '404 페이지가 떠요', back: '404 = 그 주소에 파일이 없음. 파일 이름이 정확히 소문자 <b>index.html</b>인지(<code>Index.html</code>·<code>index.html.txt</code> 아닌지) 확인하고, 길면 10분까지 기다려요.' },
           { icon: '🖼️', front: '그림이 안 보여요', back: '이미지도 저장소에 올렸는지, 코드 속 경로와 파일 이름이 <b>대소문자·확장자</b>까지 같은지 확인해요. GitHub Pages는 대소문자를 구분해요.' },
           { icon: '🔤', front: '한글이 깨져요', back: '코드에 <code>&lt;meta charset="utf-8"&gt;</code>이 있는지, 파일을 <b>UTF-8</b>로 저장했는지 확인해요.' },
           { icon: '🔁', front: '고쳤는데 그대로예요', back: '<b>Commit</b>까지 했는지 확인하고, 브라우저가 예전 화면을 기억할 수 있으니 1~2분 뒤 강력 새로고침(Ctrl+F5)해요.' },
@@ -338,7 +338,7 @@ window.LESSONS.push(
     {
       kicker: '🌐 SELF CHECK', title: '주소 올리고 내 사이트 첫 점검하기', min: 4,
       html:
-        '<p class="lead">내 주소를 <b>수업 게시판</b>에 올리고, <b>처음 온 방문자의 눈</b>으로 내 사이트를 점검해요.</p>' +
+        '<p class="lead">내 주소를 <b>학교 온라인 강의실(LMS)</b>에 올리고, <b>처음 온 방문자의 눈</b>으로 내 사이트를 점검해요.</p>' +
         '<div class="panel"><h3>📝 점검 메모</h3><ul><li>👍 잘된 점 1개 — 어느 구역의 무엇이, 왜 좋은지</li><li>💡 고칠 점 1개 — 구체적 위치와 고칠 방법</li></ul></div>',
       widget: {
         type: 'reveal', cols: 3, hint: '눌러서 점검 메모 예시 보기 👆',
@@ -410,8 +410,8 @@ window.LESSONS.push(
       ]
     },
     {
-      kicker: 'HANDS-ON', title: '스마트팜 AI 제어 체험', min: 7,
-      html: '<p class="small" style="margin:0">센서 값을 바꾸고 <b>🤖 AI 제어 판단</b>을 눌러 보세요. 이 시뮬레이터는 “몇 도 넘으면 창 열기” 같은 <b>기준값 규칙</b>으로 작동해요. ① 여름 한낮(36℃), 겨울 새벽(5℃), 적정 상태(24℃·토양 수분 55%·습도 65%)를 비교하세요. ② 온도를 28℃와 29℃로 바꿔 결과가 갑자기 바뀌는 것을 확인하고, 온도가 기준 근처에서 오르내리면 실제 하우스에서 어떤 일이 생길지 생각해 보세요.</p>',
+      kicker: 'HANDS-ON', title: '스마트팜 자동 제어 체험', min: 7,
+      html: '<p class="small" style="margin:0">센서 값을 바꾸고 <b>🤖 자동 제어 판단</b>을 눌러 보세요(값을 바꿀 때마다 다시 눌러요). 이 시뮬레이터는 “몇 도 넘으면 창 열기” 같은 <b>기준값 규칙</b>으로 작동해요. ① 여름 한낮(36℃), 겨울 새벽(5℃), 적정 상태(24℃·토양 수분 55%·습도 65%)를 비교하세요. ② 온도를 28℃와 29℃로 바꿔 결과가 갑자기 바뀌는 것을 확인하고, 온도가 기준 근처에서 오르내리면 실제 하우스에서 어떤 일이 생길지 생각해 보세요.</p>',
       layout: 'stack',
       widget: { type: 'farm' }
     },
@@ -459,7 +459,7 @@ window.LESSONS.push(
     },
     {
       kicker: 'HANDS-ON', title: '저수지 관리자가 되어 보기', min: 9,
-      html: '<p class="small" style="margin:0">상황을 고르거나 값을 바꾸면 <b>14일 저수율 예측선</b>이 그려져요. 세 상황을 각각 실행하고 <b>🤖 AI 예측·판단</b>의 권고가 바뀌는 조건(현재 저수율·7일 강수·용수 수요)을 찾아보세요. 연한 띠(예측 범위)가 넓을 때 권고를 그대로 따를지 근거를 들어 정해 보세요. ※ 교육용 단순 물수지 모델이에요.</p>',
+      html: '<p class="small" style="margin:0">상황을 고르거나 값을 바꾸면 <b>14일 저수율 예측선</b>이 그려져요. 세 상황을 각각 실행하고 <b>🤖 AI 예측·판단</b>의 권고가 바뀌는 조건(현재 저수율·7일 강수·용수 수요)을 찾아보세요. 연한 띠(예측 범위)가 넓을 때 권고를 그대로 따를지 근거를 들어 정해 보세요. ※ 물의 드나듦만 계산하는 교육용 단순 모델이에요.</p>',
       layout: 'stack',
       widget: { type: 'reservoir' }
     },
@@ -507,14 +507,15 @@ window.LESSONS.push(
     {
       kicker: '🌐 PROJECT', title: '내 사이트에 쓸 농업 데이터 찾기', min: 8,
       html:
-        '<p class="lead">다음 시간 <span class="hl">AI 구역</span>을 만들 재료를 찾아요. 내 주제와 관련된 <b>공개 데이터</b>를 1개 이상 찾고, 제공 기관·기간·단위·이용 조건을 기록해 두세요.</p>' +
+        '<p class="lead">다음 시간 <span class="hl">AI 구역</span>을 만들 재료를 찾아요. 내 주제와 관련된 <b>공개 데이터</b>를 1개 이상 찾고, 제공 기관·기간·단위·이용 조건을 기록해 두세요. 12회차에 찾은 데이터가 맞으면 그대로 써도 돼요.</p>' +
         '<ul><li>📂 <b>공공데이터포털</b>(data.go.kr): 기관별 공개 데이터</li><li>🌦️ <b>기상청 기상자료개방포털</b>: 기온·강수량</li><li>📈 <b>국가통계포털(KOSIS)</b>: 농가·생산량 통계</li></ul>' +
-        '<div class="callout warn">AI가 알려 준 사이트·데이터 이름은 <b>직접 열어 확인</b>해요. 존재하지 않는 자료를 그럴듯하게 지어낼 수 있어요(환각).</div>',
+        '<div class="callout warn">AI가 알려 준 사이트·데이터 이름은 <b>직접 열어 확인</b>해요. 존재하지 않는 자료를 그럴듯하게 지어낼 수 있어요(환각).</div>' +
+        '<p class="small muted" style="margin:0">프롬프트를 복사한 뒤 <b>[내 주제]</b>를 내 주제로 바꿔서 보내요.</p>',
       widget: {
         type: 'prompt', title: '🧩 데이터 찾기 요청 만들기',
         template: '나는 “[내 주제]”를 주제로 웹사이트를 만들고 있어. {task} {src} {cond}',
         fields: [
-          { key: 'task', label: '할 일', options: ['내 주제와 관련 있는 공개 데이터(통계·기상·물 관리 등)의 이름과 찾을 수 있는 곳을 알려 줘.', '이런 데이터로 그릴 수 있는 그래프 아이디어 3가지를 제안해 줘.', '오늘 배운 스마트팜·저수지 예측 AI와 내 주제의 연결점을 정리해 줘.'] },
+          { key: 'task', label: '할 일', options: ['내 주제와 관련 있는 공개 데이터(통계·기상·물 관리 등)의 이름과 찾을 수 있는 곳을 알려 줘.', '이런 데이터로 그릴 수 있는 그래프 아이디어 3가지를 제안해 줘.', '스마트팜·저수지 예측 AI와 내 주제의 연결점을 정리해 줘.'] },
           { key: 'src', label: '자료', options: ['공공기관 자료 위주로 알려 줘.', '대학생이 바로 내려받을 수 있는 자료 위주로 알려 줘.'] },
           { key: 'cond', label: '조건', options: ['확실하지 않은 자료 이름이나 주소에는 “확인 필요”라고 표시해 줘.', '표로 정리해 줘.'] }
         ]
@@ -588,7 +589,7 @@ window.LESSONS.push(
           { icon: '📸', title: '잎 사진 촬영', body: '증상이 보이는 잎을 가까이, 균일한 조명에서 찍어요.' },
           { icon: '🧠', title: 'AI 분석', body: '병 이름이 붙은 수많은 잎 사진으로 학습한 AI가 반점·색·질감을 살펴요.' },
           { icon: '🏷️', title: '진단 결과', body: '“잿빛곰팡이병 82% · 잎곰팡이병 11% · 기타 7%”처럼 병마다 확률을 보여 줘요.' },
-          { icon: '💊', title: '방제법 안내', body: '진단된 병에 맞는 관리 방법을 안내하고, 약제는 공식 등록 정보와 대조해요.' },
+          { icon: '💊', title: '방제법 안내', body: '진단된 병에 맞는 관리 방법을 안내하고, 약제는 공식 등록 정보(농약안전정보시스템)와 대조해요.' },
           { icon: '🧑‍🔬', title: '전문가 확인', body: '확률이 낮거나, 상위 두 후보의 확률이 비슷하거나, 피해가 크면 전문가에게 확인받아요.' }
         ]
       }
@@ -619,7 +620,7 @@ window.LESSONS.push(
         '<p class="small" style="margin:0">잎 1,000장(실제 병 50장, 정상 950장)을 진단한 결과예요.</p>' +
         '<table class="simple"><tr><th></th><th>AI: 병</th><th>AI: 정상</th></tr>' +
         '<tr><td>실제 병 (50)</td><td>40 (맞힘)</td><td>10 (놓침)</td></tr>' +
-        '<tr><td>실제 정상 (950)</td><td>60 (잘못 경보)</td><td>890</td></tr></table>' +
+        '<tr><td>실제 정상 (950)</td><td>60 (잘못된 경보)</td><td>890</td></tr></table>' +
         '<ul class="small" style="margin:0"><li><b>정밀도</b>: AI가 “병”이라 한 것 중 진짜 병의 비율 — “병”이라 한 100장 중 진짜 40장 → 40%</li><li><b>재현율</b>: 실제 병 중 AI가 찾아낸 비율 — 병 50장 중 40장 → 80%</li></ul>' +
         '<p class="small muted">모든 잎을 “정상”이라 답해도 1,000장 중 950장을 맞혀 정확도 95%예요. 그래서 정확도만 보지 않아요.</p>',
       widget: [
@@ -653,7 +654,7 @@ window.LESSONS.push(
         fields: [
           { key: 'role', label: '역할', options: ['20년 경력의 영농 상담가', '농산물 온라인 판매 마케터', '시설원예를 전공한 연구자'] },
           { key: 'crop', label: '작물', options: ['토마토', '딸기', '사과', '벼'] },
-          { key: 'task', label: '할 일', options: ['오늘 작업 메모를 영농 일지 형식으로 정리해 줘.', '직거래 판매 글을 따뜻한 말투로 써 줘.', '여름철 고온기 관리 요령을 알려 줘.', '초보 농부가 자주 하는 실수 5가지를 알려 줘.'] },
+          { key: 'task', label: '할 일', options: ['오늘 작업 메모(아침에 물 20분, 낮에 환기창 열기, 아래쪽 잎에 갈색 점 발견)를 영농 일지 형식으로 정리해 줘.', '직거래 판매 글을 따뜻한 말투로 써 줘.', '여름철 고온기 관리 요령을 알려 줘.', '초보 농부가 자주 하는 실수 5가지를 알려 줘.'] },
           { key: 'fmt', label: '형식', options: ['표로 정리해 줘.', '300자 이내로 써 줘.', '체크리스트로 만들어 줘.'] }
         ]
       }
@@ -664,14 +665,14 @@ window.LESSONS.push(
         '<p class="lead">생성형 AI는 그럴듯하게 틀릴 수 있어요. 특히 <span class="hl">안전·돈·인증</span>과 관련된 내용은 꼭 확인해요.</p>' +
         '<div class="flow">' +
         '<div class="box">❓ 출처 묻기<small>“근거 자료를 알려 줘”</small></div><span class="arr">→</span>' +
-        '<div class="box">📚 공식 자료 확인<small>농촌진흥청 ‘농사로’, 제품 라벨 등</small></div><span class="arr">→</span>' +
+        '<div class="box">📚 공식 자료 확인<small>농촌진흥청 ‘농사로’·‘농약안전정보시스템’, 제품 라벨</small></div><span class="arr">→</span>' +
         '<div class="box">🧑‍🔬 전문가<small>농업기술센터 상담</small></div></div>',
       widget: {
         type: 'ox',
         items: [
           { q: 'AI가 알려 준 농약 희석 배수를 제품 라벨 확인 없이 그대로 쓴다.', a: 'X', e: '농약은 작물별 <b>등록 기준과 라벨의 사용법</b>을 반드시 따라야 해요.' },
           { q: 'AI가 제시한 출처 링크가 실제로 열린다면, 그 페이지가 AI의 주장을 뒷받침한다고 볼 수 있다.', a: 'X', e: '링크가 존재해도 내용이 주장과 다를 수 있어요. 해당 문장·수치가 그 자료에 실제로 있는지 확인해요.' },
-          { q: 'AI가 쓴 판매 글에 “무농약 인증”이 들어 있어도, 인증을 받지 않았다면 지운다.', a: 'O', e: '사실과 다른 인증 표시는 소비자를 속이는 <b>허위 표시</b>가 돼요.' },
+          { q: '인증을 받지 않았는데 AI가 쓴 판매 글에 “무농약 인증”이 들어 있다면, 그 말을 지운다.', a: 'O', e: '사실과 다른 인증 표시는 소비자를 속이는 <b>허위 표시</b>가 돼요.' },
           { q: 'AI가 자신 있는 말투로 답하면 틀릴 가능성은 거의 없다.', a: 'X', e: '말투의 자신감과 정확성은 별개예요. 환각은 아주 그럴듯하게 나타나요.' }
         ]
       }
@@ -688,7 +689,7 @@ window.LESSONS.push(
           { text: '음성 메모를 영농 일지 형식으로 정리하기', bin: 0, why: '정리·요약은 AI가 잘해요. 오류의 영향이 작고 사람이 쉽게 고칠 수 있어요.' },
           { text: '저수지 사전 방류 최종 결정', bin: 1, why: '하류 주민 안전이 걸리고 되돌릴 수 없는 결정은 사람이 책임져요.' },
           { text: '농약 종류와 사용량 정하기', bin: 1, why: '사람과 환경의 안전에 직결돼요. 등록 기준과 라벨을 확인해요.' },
-          { text: '병을 거의 놓치지 않는(재현율 95%) 진단 AI로 1차 선별하고, “병” 판정만 사람이 재확인', bin: 0, why: '놓치는 병이 적어 1차 선별에 알맞고, 잘못된 경보는 사람이 걸러 내요.' },
+          { text: '잎 사진 수천 장에서 병이 의심되는 사진을 1차로 골라내기(재현율 95%인 AI)', bin: 0, why: '놓치는 병이 적어 1차 선별에 알맞아요. 골라낸 사진은 사람이 다시 확인해요.' },
           { text: '하우스 온도에 맞춰 환기창 자동 여닫기', bin: 0, why: '평소엔 자동으로 하고, 센서 고장이나 정한 범위를 벗어나면 사람에게 알려요.' },
           { text: '진단 확률이 애매할 때의 방제 결정', bin: 1, why: '추가 진단과 전문가 확인이 필요해요.' }
         ]
@@ -701,7 +702,7 @@ window.LESSONS.push(
         '<ul><li>📊 <b>데이터 차트</b>: 지난 시간 찾은 데이터로 AI 그래프 + 알 수 있는 점 3줄</li>' +
         '<li>🔎 <b>사례 분석</b>: 농업 AI 하나를 “문제 → 기술 → 효과 → 한계” 표로</li>' +
         '<li>✍️ <b>안내·홍보 글</b>: 생성형 AI 초안을 내 말투로 다듬기</li></ul>' +
-        '<p class="small" style="margin:0"><b>순서</b>: 프롬프트 복사 → AI 결과 확인·수정 → 새 구역과 내 index.html 전체를 AI에게 주고 <b>“알맞은 위치에 넣은 전체 코드를 줘”</b>라고 요청 → 받은 코드로 index.html을 통째로 바꾸기 → 다시 Commit → 휴대폰 확인</p>' +
+        '<p class="small" style="margin:0"><b>순서</b>: 프롬프트 복사 → <b>[내 주제]</b> 바꾸기(그래프라면 데이터도 붙여 넣기) → AI 결과 확인·수정 → 새 구역과 내 index.html 전체를 AI에게 주고 <b>“알맞은 위치에 넣은 전체 코드를 줘”</b>라고 요청 → 받은 코드로 index.html을 통째로 바꾸기 → 다시 Commit → 휴대폰 확인</p>' +
         '<div class="callout warn">AI가 쓴 숫자·사실은 <b>공식 자료로 확인</b>하고 출처를 적어 둬요. 25회차 점검이 쉬워져요.</div>',
       widget: {
         type: 'prompt', title: '🧩 내 사이트 구역 요청 만들기',
@@ -745,7 +746,7 @@ window.LESSONS.push(
       widget: {
         type: 'reveal', cols: 4,
         items: [
-          { icon: '⚖️', front: '편향 (Bias)', back: '특정 집단에게 <b>계속 불리하게 틀리는</b> 경향이에요. 주로 치우친 데이터에서 생겨요.' },
+          { icon: '⚖️', front: '편향 (Bias)', back: '특정 집단에게 <b>계속 불리하게 틀리는</b> 경향이에요. 주로 치우친 데이터나 잘못 고른 기준에서 생겨요.' },
           { icon: '©️', front: '저작권·라이선스', back: 'AI가 만든 결과물의 권리는 누구에게 있는지, 기존 작품과 <b>너무 비슷하지</b> 않은지 따져요.' },
           { icon: '🔐', front: '개인정보 (Privacy)', back: '입력한 대화는 <b>저장되어 AI 개선</b>에 쓰일 수 있어요. 최소한만 입력하고, 남의 정보는 넣지 않아요.' },
           { icon: '🛡️', front: '안전·책임', back: '<b>환각·딥페이크·악용</b>을 막고, 결과를 누가 책임지는지 분명히 해요.' }
@@ -781,7 +782,7 @@ window.LESSONS.push(
         template: '{who}의 모습을 {fmt} {cond}',
         fields: [
           { key: 'who', label: '직업', options: ['농부', '스마트팜 개발자', '농업 연구원', '대학 교수', '간호사'] },
-          { key: 'fmt', label: '형식', options: ['사진처럼 그림으로 그려 줘.', '짧은 이야기 속 인물로 소개해 줘.'] },
+          { key: 'fmt', label: '형식', options: ['사진처럼 그림으로 그려 줘.', '짧은 이야기로 묘사해 줘.'] },
           { key: 'cond', label: '조건', options: ['한 명만 만들어 줘.', '서로 다른 4명을 만들어 줘.', '서로 다른 4명을 만들되, 나이·성별·지역이 고르게 드러나게 해 줘.'] }
         ]
       }
@@ -807,7 +808,7 @@ window.LESSONS.push(
       kicker: 'COPYRIGHT', title: '저작권 OX — 이건 괜찮을까?', min: 7,
       html:
         '<div class="panel"><h3>📌 기억할 원칙</h3><ul><li>저작권은 <b>사람이 창작한 것</b>을 보호해요. 사람의 손길 없이 AI가 만든 결과물은 저작권을 인정받기 어려워요.</li>' +
-        '<li>사람이 AI 결과물을 직접 고르고 배치하고 고친 부분은 보호받을 수 있어요.</li>' +
+        '<li>AI 결과물 여러 개를 골라 새롭게 배치한 구성이나, 사람이 직접 고친 부분은 보호받을 수 있어요.</li>' +
         '<li>AI 서비스마다 <b>이용약관</b>(돈을 받고 써도 되는지 등)이 달라요.</li></ul></div>' +
         '<p class="small muted">※ 관련 법과 판결이 계속 바뀌고 있어요. 판매·광고에 쓸 때는 최신 안내를 확인하세요.</p>',
       widget: {
@@ -878,7 +879,8 @@ window.LESSONS.push(
       kicker: '🌐 PROJECT', title: '내 “AI 사용 원칙” 만들기', min: 8,
       html:
         '<p class="lead">오늘 배운 4가지 키워드로 내 사이트의 <span class="hl">AI 사용 원칙 3가지</span>를 정해요. 다음 시간 점검과 사이트 맨 아래 안내에 그대로 써요.</p>' +
-        '<div class="panel"><h3>📝 예시</h3><ol><li>AI로 만든 이미지·글·차트에는 “AI로 생성”이라고 표시한다.</li><li>AI가 쓴 숫자와 사례는 공식 자료로 확인하고 출처를 적는다.</li><li>만든 사람 정보는 이름(별명)과 한 줄 소개만 적는다.</li></ol></div>',
+        '<div class="panel"><h3>📝 예시</h3><ol><li>AI로 만든 이미지·글·차트에는 “AI로 생성”이라고 표시한다.</li><li>AI가 쓴 숫자와 사례는 공식 자료로 확인하고 출처를 적는다.</li><li>만든 사람 정보는 이름(별명)과 한 줄 소개만 적는다.</li></ol></div>' +
+        '<p class="small muted" style="margin:0">프롬프트를 복사한 뒤 <b>[내 주제]</b>를 내 주제로 바꿔서 보내요.</p>',
       widget: {
         type: 'prompt', title: '🧩 원칙 아이디어 얻기',
         template: '나는 “[내 주제]”를 주제로 웹사이트를 만들었고, AI를 {use} 썼어. {task} {fmt}',
@@ -891,7 +893,7 @@ window.LESSONS.push(
     }
   ],
   summary: [
-    '<b>편향</b>은 치우친 데이터에서 생긴다 → 고르게 모은 데이터 + <b>집단별 성적 확인</b>',
+    '<b>편향</b>은 치우친 데이터나 잘못 고른 기준에서 생긴다 → 고르게 모은 데이터 + <b>집단별 성적 확인</b>',
     '<b>저작권</b>은 사람의 창작을 보호한다 · AI 서비스의 이용약관 확인',
     '<b>라이선스</b>: CC(BY·NC·ND·SA)와 공공누리 — 표시된 조건을 읽고 지키기',
     '<b>개인정보 최소 입력 · 사실 확인 · AI 사용 공개 · 책임</b>, 딥페이크는 만들지도 퍼뜨리지도 않기',
@@ -953,7 +955,7 @@ window.LESSONS.push(
         '<div class="flow">' +
         '<div class="box">🙋 입장</div><span class="arr">→</span>' +
         '<div class="box">👥 관련된 사람<small>누가 이익·피해를 보나</small></div><span class="arr">→</span>' +
-        '<div class="box">📌 근거 2개<small>사실 1 + 원칙 1</small></div><span class="arr">→</span>' +
+        '<div class="box">📌 근거 2개<small>사실 1(실제 사고·통계) + 원칙 1(“공정해야 한다” 등)</small></div><span class="arr">→</span>' +
         '<div class="box">🤔 반대 의견과 답변</div><span class="arr">→</span>' +
         '<div class="box">✍️ 결론<small>“~라면 ~해야 한다”</small></div></div>',
       layout: 'stack',
@@ -981,7 +983,7 @@ window.LESSONS.push(
         items: [
           { q: '검색으로 찾은 농장 사진을 출처 없이 내 사이트 첫 화면에 써도 된다.', a: 'X', e: '검색 결과의 사진도 대부분 저작권이 있어요. 직접 찍거나 AI로 만들거나, 사용이 허락된 자료를 쓰고 출처를 적어요.' },
           { q: 'AI로 만든 대표 이미지 아래에 “AI로 생성한 이미지”라고 적어 둔다.', a: 'O', e: '보는 사람이 실제 사진으로 오해하지 않도록 투명하게 밝혀요.' },
-          { q: '만든 사람 소개에 연락하기 좋게 내 전화번호와 학번을 넣는다.', a: 'X', e: 'Public 사이트는 누구나 볼 수 있어요. 이름(또는 별명)과 한 줄 소개 정도만 적어요.' },
+          { q: '만든 사람 소개에 연락하기 좋게 내 전화번호와 학번을 넣는다.', a: 'X', e: '공개 사이트는 누구나 볼 수 있어요. 이름(또는 별명)과 한 줄 소개 정도만 적어요.' },
           { q: '출처 표시 조건이 붙은 공공누리 통계로 AI가 새 그래프를 그려 줬다면, 원래 자료의 출처는 적지 않아도 된다.', a: 'X', e: 'AI가 다시 그려도 원래 자료의 조건은 그대로 지켜야 해요. 숫자가 원래 자료와 같은지도 확인해요.' }
         ]
       }
@@ -1005,7 +1007,7 @@ window.LESSONS.push(
       kicker: 'FIX-UP', title: '점검 결과 고치고 다시 배포하기', min: 10,
       html:
         '<p class="lead">점검에서 찾은 문제를 <b>지금 바로</b> 고쳐요. 앞에서 만든 <span class="hl">안내 구역</span>도 함께 붙여 넣어요.</p>' +
-        '<div class="callout warn">다시 올릴 때도 파일 이름은 <b>index.html</b> 그대로 두고, 이미지 이름을 바꿨다면 코드 속 경로도 함께 바꿔요. 이미 커밋한 개인정보는 이력에 남아요. 심각하면 저장소를 지우고 새로 만들어요.</div>' +
+        '<div class="callout warn">다시 올릴 때도 파일 이름은 <b>index.html</b> 그대로 두고, 이미지 이름을 바꿨다면 코드 속 경로도 함께 바꿔요. 이미 커밋한 개인정보는 이력에 남아요. 심각하면 파일을 내 컴퓨터에 저장한 뒤 저장소를 지우고, 같은 이름으로 새로 만들어 Pages를 다시 켜요.</div>' +
         '<div class="callout ok">고친 뒤에는 다음 장에서 방문자의 눈으로 <b>최종 점검</b>해요.</div>',
       widget: {
         type: 'steps', intro: '걸린 곳이 많으면 개인정보 → 출처 → AI 표시 순으로 급한 것부터 고쳐요.',
@@ -1058,13 +1060,13 @@ window.LESSONS.push(
     '발표는 <b>1인당 시연 2~4분 + 질문 1분</b>: 문제(근거) → AI 활용 → 결과물(확인) → 한계 → 배운 점'
   ],
   exit: '내 사이트 점검에서 발견한 문제 한 가지와 그 근거, 발표 전에 고칠 점 한 가지는?',
-  homework: '26회차부터 개인 웹사이트 발표입니다. <b>내 웹사이트를 직접 열어 시연</b>하는 방식이에요(1인당 시연 2~4분 + 질문 1분). 사이트 주소를 확인하고, 오늘 적은 고칠 점을 반영한 뒤 문제 → AI 활용 → 결과물 → 한계 → 배운 점 순서로 시연 연습을 해 오세요.'
+  homework: '26회차부터 개인 웹사이트를 발표해요. <b>내 웹사이트를 직접 열어 시연</b>하는 방식이에요(1인당 시연 2~4분 + 질문 1분). 사이트 주소를 확인하고, 오늘 적은 고칠 점을 반영한 뒤 문제 → AI 활용 → 결과물 → 한계 → 배운 점 순서로 시연 연습을 해 오세요.'
 },
 
 /* ===================== 26회차 ===================== */
 {
   n: 26, part: 'Ⅳ', title: '종합 프로젝트 발표 1부',
-  subtitle: '내 웹사이트를 직접 열어 시연합니다',
+  subtitle: '내 웹사이트를 직접 열어 시연해요',
   tags: ['🎤 발표', '🌐 시연', '⭐ 평가'],
   hook: '동료들은 어떤 문제를, 어떤 AI로, 어떤 근거를 들어 해결했을까?',
   goals: [
@@ -1102,7 +1104,7 @@ window.LESSONS.push(
     },
     {
       kicker: 'TIMER', title: '발표 타이머', min: 55, minText: '약 55분 (개인 시연 + 질문)',
-      html: '<p class="small" style="margin:0">시연 시작과 함께 [시작]을 누르세요(기본 3분, 인원표에 맞춰 2~4분 선택). 시연이 끝나면 [다시]를 누르고 질문 시간 <b>1분</b>을 골라 이어서 써요. 다음 발표자는 질문 시간에 <b>미리 주소를 열어</b> 두세요.</p>',
+      html: '<p class="small" style="margin:0">시연 시작과 함께 [시작]을 누르세요(기본 3분, 인원표에 맞춰 2~4분 선택). 시연이 끝나면 <b>[1분]</b>을 고르고 <b>[시작]</b>을 눌러 질문 시간을 재요. 다음 발표자는 질문 시간에 <b>미리 주소를 열어</b> 두세요.</p>',
       layout: 'stack',
       widget: { type: 'timer', minutes: [1, 2, 3, 4], def: 3 }
     },
@@ -1161,7 +1163,7 @@ window.LESSONS.push(
     },
     {
       kicker: 'TIMER', title: '발표 타이머', min: 45, minText: '약 45분 (개인 시연 + 질문)',
-      html: '<p class="small" style="margin:0">시연 시작과 함께 [시작]을 누르세요(기본 3분, 1부와 같은 시간). 시연이 끝나면 [다시]를 누르고 질문 시간 <b>1분</b>을 골라 이어서 써요.</p>',
+      html: '<p class="small" style="margin:0">시연 시작과 함께 [시작]을 누르세요(기본 3분, 1부와 같은 시간). 시연이 끝나면 <b>[1분]</b>을 고르고 <b>[시작]</b>을 눌러 질문 시간을 재요.</p>',
       layout: 'stack',
       widget: { type: 'timer', minutes: [1, 2, 3, 4], def: 3 }
     },
@@ -1200,7 +1202,7 @@ window.LESSONS.push(
       widget: {
         type: 'ox', title: '✔ 마지막 OX 퀴즈',
         items: [
-          { q: '정상 95%·병 5%인 데이터에서 정확도 95%를 얻은 진단 모델은 쓸모 있는 모델이다.', a: 'X', e: '23회차 — 모두 “정상”이라 답해도 95%예요. 재현율·정밀도를 함께 봐야 해요.' },
+          { q: '정상 95%·병 5%인 데이터에서 정확도가 95%라면, 그것만으로 쓸모 있는 진단 모델이라고 할 수 있다.', a: 'X', e: '23회차 — 모두 “정상”이라 답해도 95%예요. 재현율·정밀도를 함께 봐야 해요.' },
           { q: '학습 데이터에서 오차가 0이면 새 데이터에서도 반드시 잘 맞힌다.', a: 'X', e: '8회차 — 과적합일 수 있어요. 학습에 쓰지 않은 검증·시험 데이터로 평가해야 해요.' },
           { q: 'GitHub Pages 같은 정적 호스팅만으로도 방문자 의견을 서버에 저장하는 게시판을 만들 수 있다.', a: 'X', e: '21회차 — 정적 호스팅은 파일을 그대로 보낼 뿐, 서버에서 저장·처리하지 않아요.' },
           { q: 'AI 결과를 보고 내린 결정이라도, 그 결과를 쓴 사람이 근거와 확인 과정을 설명할 책임이 있다.', a: 'O', e: '24회차 — AI는 책임질 수 없어요.' }
