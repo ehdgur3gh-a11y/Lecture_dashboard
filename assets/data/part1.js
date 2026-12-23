@@ -40,7 +40,7 @@ window.LESSONS.push(
         '<div class="cards c3">' +
         '<div class="card"><span class="ic">🖥️</span><h4>수업 사이트</h4><p>회차별 페이지로 진행해요. <b>P 키</b>(또는 ▶ 수업 모드)로 한 장씩 크게 보고, 화면의 <span class="tapn">1</span> <span class="tapn">2</span> 분홍 번호와 <b style="color:var(--tap)">👉 따라 해보기</b> 줄의 순서대로 눌러 실습해요.</p></div>' +
         '<div class="card"><span class="ic">🎒</span><h4>준비물</h4><p><b>노트북</b>(또는 태블릿) · 생성형 AI 챗봇 계정 1개 이상(ChatGPT·Claude·Gemini 중) · <b>GitHub 계정</b>은 20회차 전까지</p></div>' +
-        '<div class="card"><span class="ic">🗓️</span><h4>시간·장소</h4><p>화 12:00–13:15<br>목 09:00–10:15<br>농2-306</p></div></div>' +
+        '<div class="card"><span class="ic">🗓️</span><h4>시간·장소</h4><p>화 12:00–13:15<br>목 13:30–14:45<br>농2-306</p></div></div>' +
         '<div class="callout">순서는 회차마다 조금 달라요. 활동은 영상까지 약 60~70분이며, 남는 시간은 질의응답과 프로젝트 진행 점검에 써요. <b>평가 기준은 강의계획서를 참고</b>하세요.</div>',
       layout: 'stack'
     },
