@@ -338,7 +338,7 @@ window.LESSONS.push(
         template: '{role} 역할을 맡아 줘. 첨부한 데이터로 {chart} 그려 줘. 제목·축 이름·단위·데이터 출처를 넣고, {style} 웹사이트에서 그래프 아래에 넣을 해석 한 문장(인과로 단정하지 않게)도 써 줘.',
         fields: [
           { key: 'role', label: '역할', options: ['농업 데이터 분석가', '데이터 시각화 디자이너'] },
-          { key: 'chart', label: '그래프', options: ['막대그래프를', '꺾은선그래프를', '산점도를', '질문에 가장 알맞은 그래프를 골라 그 근거와 함께'] },
+          { key: 'chart', label: '그래프', options: ['막대그래프를', '꺾은선그래프를', '산점도를', '이 데이터에 가장 알맞은 그래프를 골라 그 근거와 함께'] },
           { key: 'style', label: '스타일', options: ['깔끔한 디자인으로 만들고,', '글자를 크게 해서 발표 화면에서도 잘 보이게 하고,', '색각 이상이 있어도 구분하기 쉬운 색으로 만들고,'] }
         ]
       }
@@ -576,10 +576,10 @@ window.LESSONS.push(
       kicker: 'VIDEO', title: '영상으로 보는 그림 AI의 원리', min: 3, minText: '약 3분 (영상)',
       html:
         '<p class="lead">그림 AI에게 같은 말을 해도 <b>매번 다른 그림</b>이 나와요. 그 이유를 찾아보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: EBS 다큐프라임 · 13:21~15:36 구간</p>',
+        '<p class="muted small" style="margin:0">출처: EBS 「특집 강연 - 멋진 신세계, AI」(2025) · 13:21~15:36 구간</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/AXDAeP9f680', start: 801, end: 936, title: 'EBS 다큐프라임: AI는 뽑기다', file: 'part3.js' },
+        { type: 'video', url: 'https://youtu.be/AXDAeP9f680', start: 801, end: 936, title: 'EBS 특집 강연: AI는 뽑기다', file: 'part3.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
@@ -916,10 +916,10 @@ window.LESSONS.push(
       kicker: 'VIDEO', title: '영상으로 보는 영상 생성 AI', min: 4, minText: '약 4분 (영상)',
       html:
         '<p class="lead">글을 쓰면 그림이 되고, 그림이 영상이 돼요. <b>어떤 순서</b>로 만드는지 보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: EBS 다큐프라임 · 8:47~12:06 구간</p>',
+        '<p class="muted small" style="margin:0">출처: EBS 「특집 강연 - 멋진 신세계, AI」(2025) · 8:47~12:06 구간</p>',
       layout: 'split-r',
       widget: [
-        { type: 'video', url: 'https://youtu.be/AXDAeP9f680', start: 527, end: 726, title: 'EBS 다큐프라임: 글이 그림이 되고, 그림이 영상이 된다', file: 'part3.js' },
+        { type: 'video', url: 'https://youtu.be/AXDAeP9f680', start: 527, end: 726, title: 'EBS 특집 강연: 글이 그림이 되고, 그림이 영상이 된다', file: 'part3.js' },
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
@@ -1167,10 +1167,10 @@ window.LESSONS.push(
       kicker: 'SIMULATION', title: '프로토콜 시뮬레이션: 요청 쪽지 직접 써 보기', min: 12,
       html:
         '<p class="lead">사용자와 MCP 구성요소의 일을 하나씩 직접 해 보며, 요청 하나를 <b>정해진 쪽지 양식</b>으로 처리해요. 형식이 정해져 있다는 것이 곧 프로토콜이에요.</p>' +
-        '<ol><li>오른쪽 카드로 네 역할(사용자·호스트·클라이언트·서버)이 하는 일을 확인해요.</li>' +
+        '<ol><li>오른쪽 카드로 네 가지 역할(사용자·호스트·클라이언트·서버)이 하는 일을 확인해요.</li>' +
         '<li><b>사용자</b>의 요청을 노트에 써요. 예: “내일 스터디 장소 3곳 찾아서 나에게 보내 줘”</li>' +
-        '<li><b>클라이언트</b>가 되어 쪽지를 양식대로 써요: <b>도구 이름</b> / <b>입력값</b>. 이어서 <b>서버</b>가 되어 <b>결과</b> 또는 <b>오류</b>를 써요.</li>' +
-        '<li>한 번 더: 필수 입력값이 빠졌을 때와 사용자가 승인을 거절했을 때, 쪽지가 어떻게 달라지는지 써요.</li></ol>' +
+        '<li><b>호스트</b>가 되어 쓸 도구와 입력값을 정하고, 사용자로서 <b>승인</b>해요. 그다음 <b>클라이언트</b>가 되어 쪽지를 써요: <b>도구 이름</b> / <b>입력값</b>. 이어서 <b>서버</b>가 되어 <b>결과</b> 또는 <b>오류</b>를 써요. (예시 요청은 장소 검색 → 메시지 보내기, 쪽지 2장이에요)</li>' +
+        '<li>한 번 더: 꼭 필요한 입력값(장소 검색의 검색어 등)이 빠지면 서버가 무엇을 돌려줄지, 사용자가 승인을 거절하면 어디에서 멈추는지 써요.</li></ol>' +
         '<div class="callout">💡 서버는 자기 도구 목록에 있는 일만 해요. 없는 도구나 형식이 맞지 않는 입력값이 오면 <b>오류</b>를 돌려줘요.</div>',
       widget: {
         type: 'reveal', cols: 2, tap: '역할 카드 뒤집기',
@@ -1297,7 +1297,7 @@ window.LESSONS.push(
         steps: [
           { icon: '🔑', title: 'PlayMCP 로그인', body: '<code>playmcp.kakao.com</code>에 접속해 <b>카카오 계정</b>으로 로그인해요.' },
           { icon: '🧰', title: '도구함에 담기', body: '목록에서 <b>카카오톡 나와의 채팅방</b>을 찾아 <b>도구함</b>에 담아요. (필요하면 톡캘린더 등도 추가)' },
-          { icon: '🔌', title: 'AI 앱에 연결', body: 'Claude <b>설정 → 커넥터</b>의 목록에서 <b>PlayMCP</b>를 찾아 추가해요. 목록에 없으면 [+ 추가] → <b>커스텀 커넥터 추가</b>를 눌러 이름 “PlayMCP”, 주소 <code>https://playmcp.kakao.com/mcp</code>를 입력해요.' },
+          { icon: '🔌', title: 'AI 앱에 연결', body: '<code>claude.ai/customize/connectors</code>에 접속해(또는 채팅창의 [+] → <b>커넥터</b>) 목록에서 <b>PlayMCP</b>를 찾아 추가해요. 목록에 없으면 [+ 추가] → <b>커스텀 커넥터 추가</b>를 눌러 이름 “PlayMCP”, 주소 <code>https://playmcp.kakao.com/mcp</code>를 입력해요.' },
           { icon: '✅', title: '로그인·권한 동의', body: '연결 버튼을 누르면 카카오 로그인 창이 떠요. <b>어떤 권한을 주는지 읽어 보고</b> 동의해요.' },
           { icon: '💬', title: '테스트', body: '왼쪽 🧪 문장을 그대로 붙여 넣기 → 도구 사용 승인 → 휴대폰 카카오톡 나와의 채팅방 확인' }
         ]
@@ -1388,7 +1388,8 @@ window.LESSONS.push(
       html:
         '<p class="lead">내 문제를 <b>MCP 자동화</b>로 더 쉽게 풀 수 있을까요? 직접 설계해 웹사이트의 <span class="hl">“자동화 아이디어” 코너</span>에 소개해요.</p>' +
         '<div class="flow"><div class="box">⏰ 언제<small>시작 신호</small></div><span class="arr">→</span><div class="box">🧰 어떤 도구로<small>MCP 서버</small></div><span class="arr">→</span><div class="box">✅ 사람 확인<small>보내기 전</small></div><span class="arr">→</span><div class="box" style="background:var(--pc-soft)">📬 결과<small>누구에게·어떤 형태</small></div></div>' +
-        '<div class="callout">웹사이트에는 <b>흐름 그림 + 필요한 최소 권한 + 기대 효과 + 한계·안전장치</b>를 적어요. 오늘 PlayMCP로 실제로 해 봤다면 <b>실행 화면 캡처</b>도 넣어요. (개인정보는 가리기)</div>',
+        '<div class="callout">웹사이트에는 <b>흐름 그림 + 필요한 최소 권한 + 기대 효과 + 한계·안전장치</b>를 적어요. 오늘 PlayMCP로 실제로 해 봤다면 <b>실행 화면 캡처</b>도 넣어요. (개인정보는 가리기)</div>' +
+        '<p class="small" style="margin:0">✏️ 복사한 프롬프트의 <b>[내 주제]</b>와 <b>아이디어</b> 부분은 내 내용으로 고쳐서 보내세요.</p>',
       widget: {
         type: 'prompt', title: '🧩 자동화 아이디어 소개 글 요청하기',
         template: '내 웹사이트에 넣을 “자동화 아이디어” 소개 글을 써 줘. 내 주제는 [내 주제]야. 아이디어: {when} AI가 {task}, 그 결과를 {out}. 실행 전에 사람이 확인하는 단계, 필요한 최소 권한, 기대 효과, 한계를 넣어서 {fmt} 정리해 줘.',

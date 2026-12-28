@@ -387,7 +387,7 @@
 
   /* --- 과적합 / 과소적합 --- */
   W.fit = function (w) {
-    var R = rng(7), f = function (x) { return 0.5 + 0.32 * Math.sin(2 * Math.PI * x); };
+    var R = rng(201), f = function (x) { return 0.5 + 0.32 * Math.sin(2 * Math.PI * x); };
     function pts(n, off) { var a = []; for (var i = 0; i < n; i++) { var x = (i + off + R() * 0.5) / n; a.push([x, f(x) + (R() - 0.5) * 0.22]); } return a; }
     var train = pts(11, 0.2).sort(function (a, b) { return a[0] - b[0]; }), test = pts(11, 0.45);
     function polyfit(P, d) {
@@ -614,7 +614,7 @@
       var rows = []; for (var r = 0; r < N; r++) rows.push(grid.slice(r * N, r * N + N).map(function (v) { return v ? '<b>1</b>' : '0'; }).join(' '));
       box.querySelector('.px-nums').innerHTML = '컴퓨터가 보는 그림 (12×12 = 144개 숫자)\n\n' + rows.join('\n');
       var keys = Object.keys(T), on = grid.some(Boolean);
-      box.querySelector('.guess').innerHTML = '<b>🤖 판단 모델의 추측</b>' + (on ? keys.map(function (k) { var p = Math.round(sim(k) * 100); return '<div class="err-row"><span>' + k + '</span><span class="bar"><i style="width:' + p + '%;background:#0b9e9b"></i></span><b>' + p + '%</b></div>'; }).join('') : '<span class="muted small">그림을 그리면 어떤 모양과 비슷한지 숫자로 비교해요.</span>');
+      box.querySelector('.guess').innerHTML = '<b>🤖 겹친 정도로 추측하기</b>' + (on ? keys.map(function (k) { var p = Math.round(sim(k) * 100); return '<div class="err-row"><span>' + k + '</span><span class="bar"><i style="width:' + p + '%;background:#0b9e9b"></i></span><b>' + p + '%</b></div>'; }).join('') : '<span class="muted small">그림을 그리면 어떤 모양과 비슷한지 숫자로 비교해요.</span>');
     }
     function paint(e) { var t = e.target.closest('[data-p]'); if (!t) return; grid[+t.dataset.p] = val; render(); }
     var gEl = box.querySelector('.px-grid');
