@@ -719,6 +719,7 @@ body.present.idle { cursor: none; }
 .s3d-hud { position: absolute; inset: .5em; pointer-events: none; --b: rgba(255, 255, 255, .9);
   background: linear-gradient(var(--b) 0 0) 0 0 / 1.3em 2px, linear-gradient(var(--b) 0 0) 0 0 / 2px 1.3em, linear-gradient(var(--b) 0 0) 100% 0 / 1.3em 2px, linear-gradient(var(--b) 0 0) 100% 0 / 2px 1.3em, linear-gradient(var(--b) 0 0) 0 100% / 1.3em 2px, linear-gradient(var(--b) 0 0) 0 100% / 2px 1.3em, linear-gradient(var(--b) 0 0) 100% 100% / 1.3em 2px, linear-gradient(var(--b) 0 0) 100% 100% / 2px 1.3em; background-repeat: no-repeat; }
 .s3d-hud span { position: absolute; background: rgba(23, 32, 51, .8); color: #fff; border-radius: 999px; padding: .1em .7em; font-size: .78em; font-weight: 700; }
+.s3d-hud .name { left: .7em; top: .6em; }
 .s3d-hud .rec { right: .7em; top: .6em; color: #ff8d8d; font-variant-numeric: tabular-nums; } .s3d-hud .rec i { font-style: normal; color: #fff; }
 .s3d-hud .cap { left: 50%; bottom: .6em; transform: translateX(-50%); white-space: nowrap; font-weight: 600; } .s3d-hud .cap b { color: #ffe08a; margin-right: .3em; }
 .s3d .fb { margin: 0; padding: 0 0 0 1.2em; line-height: 1.9; }
@@ -731,6 +732,8 @@ body.present.idle { cursor: none; }
 .s3d-lab.val { background: #c81e3c; font-variant-numeric: tabular-nums; }
 .s3d .s3d-lab b { color: inherit; }
 .s3d-lab i { font-style: normal; }
+.s3d-mood { position: absolute; left: .7em; top: .7em; pointer-events: none; padding: .2em .8em; border-radius: 999px; color: #fff; font-weight: 800; font-size: .92em; background: #b3261e; transition: background .3s; }
+.s3d-mood.good { background: #1c7a3f; } .s3d-mood.cold { background: #2c5cab; }
 .s3d-lab.blue { background: #1f5fd0; font-variant-numeric: tabular-nums; }
 .s3d-lab.teal { background: #086e6b; }
 .s3d-lab.mini { font-size: .68em; padding: .05em .45em; }

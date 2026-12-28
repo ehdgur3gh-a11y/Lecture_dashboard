@@ -85,18 +85,21 @@
   }
 
   /* ---------- 셰이더 ---------- */
-  var VS = '#version 300 es\nlayout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec3 c;uniform mat4 VP,MM,LP;out vec3 vN,vC,vW;out vec4 vL;' +
-    'void main(){vec4 w=MM*vec4(p,1.);vW=w.xyz;vN=mat3(MM)*n;vC=c;vL=LP*w;gl_Position=VP*w;}';
-  var FS = '#version 300 es\nprecision highp float;precision highp sampler2DShadow;in vec3 vN,vC,vW;in vec4 vL;uniform vec4 tint;uniform vec3 sun,eye,sunC,sky,gnd;uniform float emit,spec;uniform sampler2DShadow sh;out vec4 o;' +
+  // def = (잎 처짐, 줄기 휨, -, 부풀기) : 시들거나 자라는 식물   wind = (시간, 세기) : 바람에 물결치는 벼
+  var BEND = 'uniform vec4 def,wind;float hv;vec3 bend(){vec3 q=p+n*def.w;float r=length(q.xz);q.xz*=1.-.45*def.x;q.y-=def.x*r*1.15;q.x+=def.y*q.y*abs(q.y);q.y-=def.y*q.y*abs(q.y)*.5;if(def.x+def.y>0.)q.y=max(q.y,.03);return q;}vec4 blow(vec4 w){hv=sin(w.x*.85+w.z*.55-wind.x*2.6)*.7+sin(w.x*.31-w.z*.8-wind.x*1.5)*.3;float h=max(p.y,0.);w.x+=wind.y*h*h*(.55+hv);w.y-=wind.y*h*h*.3*abs(.55+hv);return w;}';
+  var VS = '#version 300 es\nlayout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec3 c;uniform mat4 VP,MM,LP;out vec3 vN,vC,vW;out vec4 vL;' + BEND +
+    'void main(){vec4 w=blow(MM*vec4(bend(),1.));vW=w.xyz;vN=mat3(MM)*n;vC=c*(1.+wind.y*1.5*hv*max(p.y,0.));vL=LP*w;gl_Position=VP*w;}';
+  var FS = '#version 300 es\nprecision highp float;precision highp sampler2DShadow;in vec3 vN,vC,vW;in vec4 vL;uniform vec4 tint;uniform vec3 sun,eye,sunC,sky,gnd;uniform float emit,spec,toon;uniform sampler2DShadow sh;out vec4 o;' +
     'void main(){vec3 N=normalize(vN),V=normalize(eye-vW);if(dot(N,V)<0.)N=-N;vec3 b=pow(vC*tint.rgb,vec3(2.2));float d=max(dot(N,sun),0.);' +
-    'vec3 s=vL.xyz*.5+.5;float k=0.;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)k+=texture(sh,vec3(s.xy+vec2(i,j)*.0009,s.z-.0022));k/=9.;' +
+    'vec3 s=vL.xyz*.5+.5;float k=0.;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)k+=texture(sh,vec3(s.xy+vec2(i,j)*.0009,s.z-.0022));k/=9.;if(toon>.5){k=step(.5,k);d=d>.62?1.05:d>.2?.72:.3;}' +
     'vec3 c=b*(mix(gnd,sky,N.y*.5+.5)+sunC*d*k)+sunC*spec*k*pow(max(dot(N,normalize(sun+V)),0.),48.);c=mix(c,b,emit);' +
     'o=vec4(pow(min(c,vec3(1.)),vec3(.4545))*tint.a,tint.a);}';
-  var VD = '#version 300 es\nlayout(location=0) in vec3 p;uniform mat4 VP,MM;void main(){gl_Position=VP*MM*vec4(p,1.);}';
+  var VD = '#version 300 es\nlayout(location=0) in vec3 p;layout(location=1) in vec3 n;uniform mat4 VP,MM;' + BEND + 'void main(){gl_Position=VP*blow(MM*vec4(bend(),1.));}';
   var FD = '#version 300 es\nprecision mediump float;void main(){}';
   var VP_ = '#version 300 es\nlayout(location=0) in vec4 p;layout(location=1) in vec4 c;layout(location=2) in float s;uniform mat4 VP;uniform float H;out vec4 vC;out float vS;void main(){gl_Position=VP*vec4(p.xyz,1.);gl_PointSize=p.w*H/gl_Position.w;vC=c;vS=s;}';
   var FP = '#version 300 es\nprecision mediump float;in vec4 vC;in float vS;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;float a=vC.a*(1.-smoothstep(vS,1.,d));o=vec4(vC.rgb*a,a);}';
 
+  var NO4 = [0, 0, 0, 0];
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- 무대: 캔버스·카메라·그림자·그리기 ---------- */
@@ -140,6 +143,7 @@
 
     var view, sunDir = norm(o.sun || [.5, 1, .45]), items, pts;
     st.draw = function (mesh, m, x) { items.push({ g: mesh, m: m || T(0, 0, 0), x: x || {} }); };
+    function shape(u, x) { var d = x.def || NO4, w = x.wind || NO4; gl.uniform4f(u.def, d[0], d[1], d[2], d[3]); gl.uniform4f(u.wind, w[0], w[1], 0, 0); }
     st.point = function (x, y, z, size, col, a, soft) { pts.push(x, y, z, size, col[0], col[1], col[2], a, soft == null ? 0 : soft); };
     function size() {
       var d = Math.min(window.devicePixelRatio || 1, 2) * quality, w = Math.round(host.clientWidth * d), h = Math.round(host.clientHeight * d);
@@ -158,19 +162,19 @@
       // 1) 그림자
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, SM, SM); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.useProgram(P.depth.p); gl.uniformMatrix4fv(P.depth.u.VP, false, L);
-      items.forEach(function (i) { if (i.x.cast === false || (i.x.a != null && i.x.a < 1 && !i.x.cast)) return; gl.uniformMatrix4fv(P.depth.u.MM, false, i.m); gl.bindVertexArray(i.g.vao); gl.drawArrays(gl.TRIANGLES, 0, i.g.n); });
+      items.forEach(function (i) { if (i.x.cast === false || (i.x.a != null && i.x.a < 1 && !i.x.cast)) return; shape(P.depth.u, i.x); gl.uniformMatrix4fv(P.depth.u.MM, false, i.m); gl.bindVertexArray(i.g.vao); gl.drawArrays(gl.TRIANGLES, 0, i.g.n); });
       // 2) 장면 (불투명 → 반투명)
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       var u = P.main.u; gl.useProgram(P.main.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.sh, 0);
       gl.uniformMatrix4fv(u.VP, false, view); gl.uniformMatrix4fv(u.LP, false, L); gl.uniform3fv(u.sun, sunDir); gl.uniform3fv(u.eye, eye);
-      gl.uniform3fv(u.sunC, st.sunC); gl.uniform3fv(u.sky, st.sky); gl.uniform3fv(u.gnd, st.gnd);
+      gl.uniform3fv(u.sunC, st.sunC); gl.uniform3fv(u.sky, st.sky); gl.uniform3fv(u.gnd, st.gnd); gl.uniform1f(u.toon, st.toon || 0);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       [false, true].forEach(function (glass) {
         if (glass) { gl.enable(gl.BLEND); gl.depthMask(false); }
         items.forEach(function (i) {
           var a = i.x.a == null ? 1 : i.x.a; if ((a < 1) !== glass || a <= 0) return;
           var c = i.x.c || W1; gl.uniform4f(u.tint, c[0], c[1], c[2], a); gl.uniform1f(u.emit, i.x.emit || 0); gl.uniform1f(u.spec, i.x.spec || 0);
-          gl.uniformMatrix4fv(u.MM, false, i.m); gl.bindVertexArray(i.g.vao); gl.drawArrays(gl.TRIANGLES, 0, i.g.n);
+          shape(u, i.x); gl.uniformMatrix4fv(u.MM, false, i.m); gl.bindVertexArray(i.g.vao); gl.drawArrays(gl.TRIANGLES, 0, i.g.n);
         });
       });
       // 3) 물방울·안개 같은 작은 점
@@ -288,7 +292,7 @@
      env = 센서 값(온도·토양 수분·습도), dev = 자동 제어 판단으로 켜진 장치
      ========================================================= */
   function farm(host) {
-    var st = Stage(host, { label: '토마토가 자라는 유리 온실. 천창·차광막·환기팬·관수·난방 장치가 판단 결과에 따라 움직이는 3D 그림', yaw: .62, pitch: .4, yawLim: 1.1, dist: 21, fov: .42, target: [0, .95, 0], radius: 7.4, sun: [-.35, 1, .55], aspect: 1.5 });
+    var st = Stage(host, { label: '토마토가 자라는 유리 온실. 천창·차광막·환기팬·관수·난방 장치가 판단 결과에 따라 움직이는 3D 그림', yaw: .62, pitch: .4, yawLim: 1.1, dist: 18.4, fov: .42, target: [0, .95, 0], radius: 7.4, sun: [-.35, 1, .55], aspect: 1.5 });
     if (!st) return null;
     var X = 4, Z = 2.2, EV = 1.9, RG = 3.1, an = Math.atan2(RG - EV, Z), SL = Math.hypot(RG - EV, Z), VL = 1.05, rd = rand(5);
     var white = hex('#f4f7fb'), steel = hex('#c9d2de');
@@ -322,6 +326,13 @@
     for (var i = 0; i < 11; i++) { var ang = i * 2.4, h = .22 + i * .088, r = .29 - i * .011; put(pl, ball(.2 - i * .006, 7, i % 2 ? hex('#4caf50') : hex('#3c9645'), .34), M(T(0, h, 0), RY(ang), RZ(-.38), T(r * .72, 0, 0), S(1.25, 1, .72))); }
     var fr = []; [[.17, .42, .15], [-.16, .55, .16], [.05, .7, .23], [.2, .82, -.06], [-.19, .36, -.1]].forEach(function (p) { put(fr, ball(.085, 10, hex('#e8392f')), T(p[0], p[1], p[2])); });
     var plantM = st.mesh(pl), fruitM = st.mesh(fr);
+    // 잘 자랄 때만 나타나는 열매·꽃·새잎 (아주 작게 만들어 두고 부풀림), 시들 때 떨어진 잎
+    var f2 = [], fl = [], lt = [];
+    [[.27, .3, .02], [-.05, .3, .26], [-.25, .72, .02], [.02, .92, .19], [.13, .6, -.23], [-.15, .88, -.12], [.27, .6, .06]].forEach(function (p) { put(f2, ball(.008, 8, hex('#f0402f')), T(p[0], p[1], p[2])); });
+    [[.12, 1.12, .1], [-.13, 1.04, .08], [.02, 1.2, -.08]].forEach(function (p) { put(fl, ball(.006, 6, hex('#ffd93b')), T(p[0], p[1], p[2])); });
+    for (i = 0; i < 7; i++) put(lt, ball(.1, 6, i % 2 ? hex('#8a5a2b') : hex('#a9762f'), .2), T(Math.sin(i * 2.4) * (.14 + i * .05), .03, Math.cos(i * 2.4) * .2));
+    var fruit2M = st.mesh(f2), flowerM = st.mesh(fl), litterM = st.mesh(lt);
+    var mood = document.createElement('div'); mood.className = 's3d-mood'; host.appendChild(mood);
     // 환기팬·난방기·커튼·해
     var FX = X + .02, FY = 1.12, FZ = -1.12, fan = [], bl = [];
     put(fan, box(.2, 1.24, 1.24, hex('#8794a6')), T(FX, FY, FZ)); put(fan, cyl(.55, .55, .05, 26, hex('#27303d')), M(T(FX + .085, FY, FZ), RZ(-Math.PI / 2)));
@@ -329,7 +340,7 @@
     var ht = []; put(ht, box(1, .85, .62, hex('#e2632c')), T(0, .45, 0)); put(ht, cyl(.09, .09, .75, 10, steel), T(.28, .85, 0)); put(ht, cyl(.12, .12, .8, 10, steel), M(T(0, .45, -.2), RX(-Math.PI / 2))); var heatM = st.mesh(ht), grill = st.mesh(box(.62, .4, .04)), cube = st.mesh(box(1, 1, 1)), sunM = st.mesh(ball(.62, 20)), disc = st.mesh(cyl(1, 1, .02, 26));
     var HX = -2.7, HZ = 3.25;
 
-    var env = { temp: 24, soil: 55, hum: 65 }, dev = {}, cur = { vent: 0, shade: 0, therm: 0, fog: 0, heat: 0, drip: 0, fan: 0, wet: .55, pud: 0, cold: 0, hot: 0, haze: 0, sag: 0, rev: 0 }, ph = 0, first = true;
+    var env = { temp: 24, soil: 55, hum: 65 }, dev = {}, cur = { vent: 0, shade: 0, therm: 0, fog: 0, heat: 0, drip: 0, fan: 0, wet: .55, pud: 0, cold: 0, hot: 0, haze: 0, sag: 0, grow: 0, frost: 0, rot: 0, mold: 0 }, ph = 0, first = true;
     var LB = {
       vent: st.label('천창 열림', [-1, 3.75, 1]), shade: st.label('차광막', [-3.1, 2.05, 2.1]), therm: st.label('보온 커튼', [1.2, 2.05, 2.1]), fog: st.label('안개 분무', [2.2, 2.75, .8]),
       heat: st.label('난방기 가동', [HX, 1.95, HZ]), drip: st.label('점적 관수', [.7, .42, 2.3]), fan: st.label('환기팬 가동', [FX, 2.25, FZ]), drain: st.label('관수 중지 · 배수', [1.1, .42, 2.3])
@@ -345,13 +356,28 @@
       var top = mix(mix(hex('#bfe0ff'), hex('#aebfd6'), cur.cold), hex('#7cc4ff'), cur.hot), bot = mix(mix(hex('#eef8ff'), hex('#e6ecf5'), cur.cold), hex('#ffe3a6'), cur.hot), c = function (v) { return 'rgb(' + v.map(function (n) { return Math.round(n * 255); }).join(',') + ')'; };
       host.style.background = 'linear-gradient(' + c(top) + ',' + c(bot) + ')';
     }
+    // 작물이 받는 스트레스 0~1. 기준값은 app.js의 자동 제어 판단과 같고, 장치가 켜지면 풀림
+    function stress() {
+      var T0 = env.temp, S0 = env.soil, H0 = env.hum;
+      return {
+        dry: S0 < 30 && !dev.drip ? clamp(.35 + (30 - S0) / 22, 0, 1) : 0, hot: T0 > 28 && !dev.fog && !dev.vent ? clamp(.15 + (T0 - 28) / 10, 0, 1) : 0,
+        cold: T0 < 10 && !dev.heat ? clamp(.35 + (10 - T0) / 8, 0, 1) : 0, rot: S0 > 80 && !dev.drain ? clamp(.4 + (S0 - 80) / 20, 0, 1) : 0,
+        air: H0 < 40 && !dev.fog ? clamp(.3 + (40 - H0) / 50, 0, 1) : 0, mold: H0 > 85 && !dev.fan ? clamp(.4 + (H0 - 85) / 20, 0, 1) : 0
+      };
+    }
+    var told = '';
+    function tell(s, w) {
+      var m = w <= 0 ? (s.mold ? ['bad', '🦠 습해서 곰팡이가 번져요'] : ['good', '🍅 쑥쑥 자라고 있어요']) : s.dry >= w ? ['bad', '🥀 물이 부족해 시들어요'] : s.hot >= w ? ['bad', s.hot < .5 ? '🥵 더워서 잘 자라지 못해요' : '🥵 너무 더워 잎이 타들어 가요'] : s.cold >= w ? ['cold', '🥶 추워서 냉해를 입어요'] : s.air >= w ? ['bad', '🍂 공기가 건조해 잎이 말라요'] : ['bad', '💧 물이 많아 뿌리가 상해요'];
+      if (told !== m[1]) { told = m[1]; mood.className = 's3d-mood ' + m[0]; mood.textContent = m[1]; }
+    }
     st.frame = function (dt, t) {
+      var sx0 = stress(), worst = Math.max(sx0.dry, sx0.hot, sx0.cold, sx0.rot, sx0.air); tell(sx0, worst);
       var goal = {
         vent: dev.vent ? 1 : 0, shade: dev.shade || 0, therm: dev.therm ? 1 : 0, fog: dev.fog || 0, heat: dev.heat ? 1 : 0, drip: dev.drip ? 1 : 0, fan: dev.fan ? 1 : 0,
         wet: clamp((env.soil + (dev.drip ? 28 : 0)) / 100, 0, 1), pud: env.soil > 80 && !dev.drain ? 1 : 0, cold: clamp((13 - env.temp) / 8, 0, 1), hot: clamp((env.temp - 27) / 11, 0, 1), haze: clamp((env.hum - 70) / 30, 0, 1) * (dev.fan ? .25 : 1),
-        sag: Math.max(clamp((32 - env.soil) / 25, 0, 1) * (dev.drip ? 0 : 1), clamp((env.temp - 36) / 9, 0, 1) * (dev.fog ? .3 : 1), clamp((8 - env.temp) / 10, 0, 1) * (dev.heat ? .3 : 1))
+        sag: Math.max(worst, sx0.mold * .3), grow: worst || sx0.mold ? 0 : 1, frost: sx0.cold, rot: sx0.rot, mold: sx0.mold
       }, moving = false;
-      for (var k in goal) { var slow = k === 'wet' || k === 'sag' || k === 'pud' ? 1.1 : 2.6, dlt = goal[k] - cur[k]; if (Math.abs(dlt) > .002) { cur[k] = first || reduced ? goal[k] : cur[k] + dlt * (1 - Math.exp(-dt * slow)); moving = true; } else cur[k] = goal[k]; }
+      for (var k in goal) { var slow = k === 'grow' ? (goal.grow > cur.grow ? .75 : 2) : k === 'wet' || k === 'sag' || k === 'pud' || k === 'frost' || k === 'rot' || k === 'mold' ? 1.2 : 2.6, dlt = goal[k] - cur[k]; if (Math.abs(dlt) > .002) { cur[k] = first || reduced ? goal[k] : cur[k] + dlt * (1 - Math.exp(-dt * slow)); moving = true; } else cur[k] = goal[k]; }
       first = false; if (moving) skyCss();
       ph += dt * cur.fan * 13; if (reduced) t = .4;
       st.sunC = mix(mix([1.05, .98, .86], [.7, .76, .9], cur.cold), [1.28, 1.06, .78], cur.hot);
@@ -359,12 +385,23 @@
       st.draw(bushM, null, { c: mix(W1, [1.5, 1.45, 1.6], cur.cold * .5) });
       st.draw(floorM); st.draw(frameM, null, { spec: .15 }); st.draw(bedM);
       st.draw(soilM, null, { c: mix(hex('#c39a6c'), hex('#5a3a24'), clamp(cur.wet * 1.15, 0, 1)) }); st.draw(hoseM);
+      // 싱싱한 초록 → 노랑 → 갈색으로 마름. 추우면 거무스름하게 얼고, 물이 많으면 누렇게 뜸
+      var w = cur.sag, leaf = w < .5 ? mix(W1, [2.1, 1.12, .7], w * 2) : mix([2.1, 1.12, .7], [1.75, .56, .5], w * 2 - 1);
+      leaf = mix(mix(leaf, [2.3, 1.25, .8], cur.rot * .9), [.95, .72, 1.25], cur.frost * .85); leaf = mix(mix(leaf, [1.7, 1.05, 1.5], cur.mold * .55), [1.02, 1.12, .95], cur.grow);
+      var red = mix(mix(W1, [.62, .75, .8], w), [1.05, 1, .9], cur.grow), size = .94 + cur.grow * .3 - w * .08;
       ROW.forEach(function (z, a) {
         COL.forEach(function (x, b) {
-          var s = a * 6 + b, sw = Math.sin(t * 2.6 + s * 1.7) * (.012 + .035 * cur.fan), m = M(T(x, .32, z), RY(s * 1.3), RZ(cur.sag * .3 + sw), RX(sw), S(1 + cur.sag * .08, 1 - cur.sag * .3, 1 + cur.sag * .08));
-          st.draw(plantM, m, { c: mix(W1, [1.35, 1.02, .55], cur.sag * .8) }); st.draw(fruitM, m, { spec: .3 });
+          var s = a * 6 + b, sw = Math.sin(t * 2.6 + s * 1.7) * (.012 + .035 * cur.fan), k = size * (.94 + .12 * frac(s * .618)), vary = clamp(w * (.85 + .3 * frac(s * .377)), 0, 1), m = M(T(x, .32, z), RY(s * 1.3), RZ(sw), RX(sw), S(k)), low = [vary * .95, vary * .5, 0];
+          st.draw(plantM, m, { c: leaf, def: low.concat(cur.grow * .035 - vary * .035) });
+          st.draw(fruitM, m, { c: red, spec: .3, def: low.concat(cur.grow * .035 - vary * .035) });
+          if (cur.grow > .02) { st.draw(fruit2M, m, { spec: .3, def: [0, 0, 0, cur.grow * .085] }); st.draw(flowerM, m, { def: [0, 0, 0, cur.grow * .045], emit: .3 }); }
+          if (vary > .4) st.draw(litterM, T(x, .32, z), { a: Math.min(.99, (vary - .4) * 3) });
         });
       });
+      // 잎에 번지는 잿빛 곰팡이
+      if (cur.mold > .05) for (var q0 = 0; q0 < 126; q0++) { var qp = q0 % 18, qa = q0 * 2.4; st.point(COL[qp % 6] + Math.sin(qa) * .3, .5 + frac(q0 * .618) * .75, ROW[qp / 6 | 0] + Math.cos(qa) * .3, .2, [.86, .87, .9], cur.mold > frac(q0 * .377) * .9 ? .95 : 0, .5); }
+      // 잘 자랄 때 반짝임
+      if (cur.grow > .3) for (var g0 = 0; g0 < 26; g0++) { var gu = frac(t * .35 + g0 * .171), gp = g0 % 18; st.point(COL[gp % 6] + Math.sin(g0 * 2.4) * .4, .7 + gu * 1.1, ROW[gp / 6 | 0] + Math.cos(g0 * 2.4) * .4, .11, [1, .95, .45], .9 * cur.grow * Math.sin(gu * Math.PI), .3); }
       // 환기팬
       st.draw(fanM); st.draw(bladeM, M(T(FX + .16, FY, FZ), RX(ph)));
       if (cur.fan > .05) for (var i = 0; i < 26; i++) { var u = frac(t * .75 + i * .137), a1 = i * 2.4, r1 = .12 + .4 * frac(i * .618); st.point(FX + .25 + u * 1.7, FY + Math.sin(a1) * r1 * (1 + u * .5), FZ + Math.cos(a1) * r1 * (1 + u * .5), .13, [1, 1, 1], .75 * cur.fan * (1 - u) * Math.min(1, u * 6), .1); }
@@ -394,7 +431,7 @@
       var day = 1 - cur.cold * .8;
       st.draw(sunM, M(T(-6.6, 3.5, -4.2), S(.85 + cur.hot * .4)), { c: mix(hex('#ffd54a'), hex('#ff8a2b'), cur.hot), emit: 1, cast: false, a: day < 1 ? Math.max(.01, day) : 1 });
       st.point(-6.6, 3.5, -4.2, 2.9 + cur.hot * 2.4, [1, .82, .4], .5 * day, 0);
-      var live = cur.fan > .02 || cur.drip > .02 || cur.fog > .02 || cur.heat > .02 || cur.vent > .02 || cur.cold > .05 || cur.haze > .03;
+      var live = cur.fan > .02 || cur.drip > .02 || cur.fog > .02 || cur.heat > .02 || cur.vent > .02 || cur.grow > .3 || cur.cold > .05 || cur.haze > .03;
       return !reduced && (moving || live) || moving;
     };
     skyCss();
@@ -663,43 +700,126 @@
      17회차: 영상 프롬프트의 카메라 움직임과 분위기
      ========================================================= */
   function film(host) {
-    var o = { label: '농부가 있는 토마토밭을 줌인, 드론, 고정, 트래킹 카메라로 찍어 보는 3D 장면', yaw: .25, pitch: .16, dist: 12, fov: .6, target: [0, 1, 0], radius: 10, sun: [-.55, .9, .7], aspect: 1.7 }, st = Stage(host, o);
+    var o = { label: '토마토 수확, 황금빛 벼, 드론 방제 장면을 줌인, 드론, 고정, 트래킹 카메라로 찍어 보는 3D 장면', yaw: .25, pitch: .16, dist: 12, fov: .6, target: [0, 1, 0], radius: 10, sun: [-.55, .9, .7], aspect: 1.7 }, st = Stage(host, o);
     if (!st) return null;
-    var g = [], rd = rand(3), i, x;
-    put(g, box(80, .2, 60, hex('#8cc264')), T(0, -.1, -8)); put(g, box(80, .02, 1.7, hex('#dcc296')), T(0, .01, 0));
+    var g = [], bk = [], rd = rand(3), i, x;
+    put(bk, box(80, .2, 60, hex('#8cc264')), T(0, -.1, -8)); put(g, box(80, .02, 1.7, hex('#dcc296')), T(0, .01, 0));
     var kinds = [tomato(rd, 6), tomato(rd, 6)];
     [-1.75, -3.3, -4.85].forEach(function (z) { put(g, box(30, .12, .8, hex('#8a6243')), T(0, .02, z)); for (x = -14; x <= 14; x += .85) put(g, kinds[rd() < .5 ? 0 : 1], M(T(x + rd() * .1, .06, z), RY(rd() * 6), S(.92 + rd() * .22))); });
     [1.9, 3].forEach(function (z) { put(g, box(30, .1, .7, hex('#8a6243')), T(0, .02, z)); for (x = -14; x <= 14; x += .7) put(g, ball(.24, 7, rd() < .5 ? hex('#7ccf5a') : hex('#5fb84a'), .72), T(x, .14, z)); });
-    for (i = 0; i < 7; i++) put(g, ball(7 + rd() * 3, 14, mix(hex('#5fa653'), hex('#8fbf8a'), rd()), .42), T(-27 + i * 9, -.8, -25 - rd() * 4));
-    for (i = 0; i < 26; i++) { x = -18 + i * 1.45; var s = .9 + rd() * .8; put(g, cyl(.12, .1, .6, 6, hex('#7a5236')), M(T(x, 0, -12 - rd() * 3), S(s))); put(g, cyl(.75, 0, 2, 8, hex('#2f7d46')), M(T(x, .45 * s, -12 - rd() * 3), S(s))); }
+    for (i = 0; i < 7; i++) put(bk, ball(7 + rd() * 3, 14, mix(hex('#5fa653'), hex('#8fbf8a'), rd()), .42), T(-27 + i * 9, -.8, -25 - rd() * 4));
+    for (i = 0; i < 26; i++) { x = -18 + i * 1.45; var s = .9 + rd() * .8; put(bk, cyl(.12, .1, .6, 6, hex('#7a5236')), M(T(x, 0, -12 - rd() * 3), S(s))); put(bk, cyl(.75, 0, 2, 8, hex('#2f7d46')), M(T(x, .45 * s, -12 - rd() * 3), S(s))); }
     put(g, box(3.4, 1.9, 2.6, hex('#c94f3d')), T(5.6, .95, -8.6)); [1, -1].forEach(function (k) { put(g, box(3.7, .12, 1.75, hex('#6b4438')), M(T(5.6, 2.35, -8.6 + k * .68), RX(k * .6))); }); put(g, box(1, 1.3, .06, hex('#f4ead8')), T(5.6, .65, -7.28));
-    var land = st.mesh(g);
+    var land = st.mesh(bk), tomatoes = st.mesh(g), rice, orchard, drone, rotor, apple = st.mesh(ball(.095, 9, hex('#e23b36')));
+    // 황금빛 논 (처음 누를 때 만듦)
+    function makeRice() {
+      var r = rand(11), q = [], c1 = hex('#b98a2c'), c2 = hex('#e2b33c'), c3 = hex('#f4cf62'), z, k;
+      put(q, box(60, .04, 34, hex('#a5822f')), T(0, .02, -6)); put(q, box(60, .16, .85, hex('#9db55a')), T(0, .06, 1.25));
+      for (z = -15; z < 7.4; z += z < -6 || z > 4 ? .5 : .36) {
+        if (z > .62 && z < 1.88) continue;
+        for (var wx = z < -6 ? 15 : 10.5, x = -wx; x < wx; x += z < -6 ? .42 : .3) {
+          var px = x + r() * .2, pz = z + r() * .22, h = .78 + r() * .24, col = mix(c1, c2, r());
+          for (k = 0; k < 3; k++) { var a = r() * 6.28, dx = Math.cos(a), dz = Math.sin(a), b = .035; tri(q, [px - dz * b, 0, pz + dx * b], [px + dz * b, 0, pz - dx * b], [px + dx * .15, h, pz + dz * .15], col); }
+          for (k = 0; k < 2; k++) { // 고개 숙인 이삭: 가는 줄기 끝이 아래로 휨
+            a = (k ? 2.6 : 0) + r() * 1.4 - .7; dx = Math.cos(a); dz = Math.sin(a); var L = .15 + r() * .07, w2 = .028, A = [px + dx * .05, h + .03, pz + dz * .05], C = [px + dx * L, h + .02, pz + dz * L], E2 = [px + dx * (L + .11), h - .17, pz + dz * (L + .11)];
+            tri(q, A, [C[0] - dz * w2, C[1], C[2] + dx * w2], [C[0] + dz * w2, C[1] + .02, C[2] - dx * w2], k ? c2 : c3); tri(q, [C[0] - dz * w2, C[1], C[2] + dx * w2], [C[0] + dz * w2, C[1] + .02, C[2] - dx * w2], E2, k ? c3 : c2);
+          }
+        }
+      }
+      return st.mesh(q);
+    }
+    // 사과 과수원과 농업용 드론
+    function makeOrchard() {
+      var r = rand(8), q = [], z, x, k;
+      [-6.6, -4.1, -1.6, 1.1].forEach(function (z, n) {
+        put(q, box(34, .03, 1.1, hex('#a9925f')), T(0, .02, z));
+        for (x = -14 + n % 2; x < 15; x += 2) {
+          var s = .9 + r() * .25, m = M(T(x + r() * .2, 0, z), RY(r() * 6), S(s));
+          put(q, cyl(.13, .09, .9, 7, hex('#7a5236')), m); [[0, 1.45, 0, .62], [.42, 1.2, .1, .42], [-.36, 1.22, .25, .44], [0, 1.2, -.42, .4]].forEach(function (b, j) { put(q, ball(b[3], 9, j % 2 ? hex('#4f9d45') : hex('#3f8b3d'), .85), M(m, T(b[0], b[1], b[2]))); });
+          for (k = 0; k < 9; k++) { var a = k * 2.4, y = .95 + k * .09, w = .62 - Math.abs(k - 3) * .045; put(q, ball(.085, 6, hex('#e23b36')), M(m, T(Math.cos(a) * w, y, Math.sin(a) * w))); }
+        }
+      });
+      return st.mesh(q);
+    }
+    function makeDrone() {
+      var q = [], dk = hex('#2f3947'); put(q, box(.62, .2, .5, hex('#f4f6fa')), T(0, 0, 0)); put(q, box(.4, .24, .36, hex('#4aa3e8')), T(0, -.2, 0)); put(q, box(.16, .1, .06, hex('#e23b36')), T(.2, 0, .27));
+      [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (p) { put(q, box(1.02, .06, .07, dk), M(T(p[0] * .34, .04, p[1] * .34), RY(-p[0] * p[1] * Math.PI / 4), T(p[0] * .1, 0, 0))); put(q, cyl(.075, .075, .17, 9, dk), T(p[0] * .74, .02, p[1] * .74)); });
+      [-.3, .3].forEach(function (z) { put(q, box(.05, .42, .05, dk), T(-.24, -.24, z)); put(q, box(.05, .42, .05, dk), T(.24, -.24, z)); put(q, box(.8, .05, .05, dk), T(0, -.45, z)); });
+      put(q, box(.06, .04, 1.7, dk), T(0, -.34, 0));
+      return st.mesh(q);
+    }
     // 농부 (앞 = +z)
     var skin = hex('#f0c39a'), blue = hex('#3565b8'), straw = hex('#ecc866');
     g = []; put(g, box(.5, .62, .3, hex('#f2efe6')), T(0, 1.2, 0)); put(g, box(.52, .42, .32, blue), T(0, .98, 0)); put(g, box(.3, .3, .03, blue), T(0, 1.27, .155)); put(g, cyl(.4, .4, .035, 20, straw), T(0, 1.81, 0)); put(g, cyl(.21, .15, .17, 16, straw), T(0, 1.83, 0)); var body = st.mesh(g);
     g = []; put(g, ball(.19, 14, skin), T(0, 1.72, 0)); [-.07, .07].forEach(function (e) { put(g, ball(.022, 6, hex('#2b2320')), T(e, 1.73, .175)); }); var head = st.mesh(g);
     g = []; put(g, box(.19, .7, .22, blue), T(0, -.35, 0)); put(g, box(.21, .14, .34, hex('#4a3a2c')), T(0, -.74, .05)); var leg = st.mesh(g);
     g = []; put(g, box(.13, .5, .15, hex('#f2efe6')), T(0, -.25, 0)); put(g, ball(.08, 8, skin), T(0, -.56, 0)); var arm = st.mesh(g);
-    g = []; put(g, cyl(.24, .29, .24, 14, hex('#b07b45')), T(0, 0, 0)); for (i = 0; i < 9; i++) put(g, ball(.085, 8, hex('#e23b36')), T(Math.sin(i * 2.4) * .06 * Math.sqrt(i), .25, Math.cos(i * 2.4) * .06 * Math.sqrt(i))); var basket = st.mesh(g), sunM = st.mesh(ball(1.1, 18));
+    g = []; put(g, cyl(.24, .29, .24, 14, hex('#b07b45')), T(0, 0, 0)); var basket = st.mesh(g), sunM = st.mesh(ball(1.1, 18));
     var MOOD = [{ sun: [1.2, .98, .72], sky: [.5, .47, .5], bg: ['#ffd9a0', '#fff3dc'], disc: '#fff0b8', y: 5.2 }, { sun: [1.2, .56, .3], sky: [.4, .32, .46], bg: ['#6b4f94', '#ff9f63'], disc: '#ff7a3c', y: 3.4 }, { sun: [1.08, 1.02, .92], sky: [.5, .56, .64], bg: ['#63b2ff', '#e2f3ff'], disc: '#fff6cf', y: 8 }];
-    var CAP = ['<b>줌인</b> 다가갈수록 인물에 집중돼요', '<b>드론 샷</b> 하늘에서 넓은 밭을 보여 줘요', '<b>고정</b> 카메라는 그대로, 사람만 움직여요', '<b>트래킹</b> 인물과 나란히 따라가요'];
-    var hud = document.createElement('div'); hud.className = 's3d-hud'; hud.innerHTML = '<span class="rec">● <i>0초</i></span><span class="cap"></span>'; host.appendChild(hud);
-    var sec = hud.querySelector('i'), cap = hud.querySelector('.cap'), shot = 0, mood = 0, tt = 0;
-    function look() { var m = MOOD[mood]; st.sunC = m.sun; st.sky = m.sky; host.style.background = 'linear-gradient(' + m.bg.join(',') + ')'; cap.innerHTML = CAP[shot]; }
+    var CAM = ['줌인', '드론 샷', '고정', '트래킹'], FARM = ['다가갈수록 인물에 집중돼요', '하늘에서 넓은 밭을 보여 줘요', '카메라는 그대로, 사람만 움직여요', '인물과 나란히 따라가요'];
+    var CAP = [FARM, FARM, ['다가갈수록 이삭이 크게 보여요', '하늘에서 넓은 논을 보여 줘요', '카메라는 그대로, 벼만 물결쳐요', '걷는 사람과 나란히 따라가요'], ['다가갈수록 드론에 집중돼요', '하늘에서 과수원 전체를 보여 줘요', '카메라는 그대로, 드론만 움직여요', '드론과 나란히 따라가요']];
+    var NAME = ['🎬 예시 장면', '🍅 토마토 수확', '🌾 황금빛 벼', '🚁 드론 방제'], STYLE = ['', 'saturate(1.45) contrast(1.12)', 'saturate(1.55) brightness(1.06)'];
+    var hud = document.createElement('div'); hud.className = 's3d-hud'; hud.innerHTML = '<span class="name"></span><span class="rec">● <i>0초</i></span><span class="cap"></span>'; host.appendChild(hud);
+    var sec = hud.querySelector('i'), cap = hud.querySelector('.cap'), nameEl = hud.querySelector('.name'), shot = 0, mood = 0, tt = 0, sc = 0, len = 5, clock = 0;
+    function look() { var m = MOOD[mood]; st.sunC = m.sun; st.sky = m.sky; host.style.background = 'linear-gradient(' + m.bg.join(',') + ')'; cap.innerHTML = '<b>' + CAM[shot] + '</b> ' + CAP[sc][shot]; nameEl.textContent = NAME[sc]; }
     look();
     st.frame = function (dt) {
-      tt = reduced ? 3 : (tt + dt) % 6.2; var u = Math.min(1, tt / 5), e = u * u * (3 - 2 * u), walk = shot !== 0, fx = walk ? -4.6 + 9.2 * u : 0, mv = walk && u < 1 && !reduced;
-      if (shot === 0) { o.target = [0, .95 + .5 * e, 0]; o.dist = 14 - 10.2 * e; st.yaw = .3 - .12 * e; st.pitch = .17 - .09 * e; }
+      tt = reduced ? len * .6 : (tt + dt) % (len + 1.2); clock += reduced ? 0 : dt; var u = Math.min(1, tt / len), e = u * u * (3 - 2 * u);
+      sec.textContent = Math.floor(u * len) + '초';
+      st.draw(land); st.draw(sunM, T(-9, MOOD[mood].y, -30), { c: hex(MOOD[mood].disc), emit: 1, cast: false }); st.point(-9, MOOD[mood].y, -29, 7, hex(MOOD[mood].disc), .45, 0);
+      if (sc === 2) riceShot(u, e); else if (sc === 3) droneShot(u, e); else farmShot(u, e);
+      return !reduced;
+    };
+    // 농부: 걷기 + 팔 각도를 따로 줄 수 있음
+    function farmer(x, z, yaw, mv, armA, armB) {
+      var ph = mv ? tt * 6.5 : 0, sw = Math.sin(ph) * .5, bob = mv ? Math.abs(Math.cos(ph)) * .04 : Math.sin(clock * 2) * .008, F = M(T(x, .02 + bob, z), RY(yaw)), out = [];
+      st.draw(body, F); st.draw(head, F, { emit: .5 });
+      [-1, 1].forEach(function (k) { st.draw(leg, M(F, T(k * .13, .82, 0), RX(k * sw))); var A = M(F, T(k * .32, 1.46, 0), k < 0 ? armA || RX(-k * sw * .8) : armB || RX(-k * sw * .8)); st.draw(arm, A); out.push(M(A, T(0, -.6, 0))); });
+      return { F: F, hand: out };
+    }
+    function riceShot(u, e) {
+      if (!rice) rice = makeRice();
+      var walk = shot === 3, fx = -4.6 + 9.2 * u;
+      if (shot === 0) { o.target = [0, .8, .1 - .3 * e]; o.dist = 11.5 - 7.9 * e; st.yaw = .3 - .2 * e; st.pitch = .19 + .05 * e; }
+      else if (shot === 1) { o.target = [-2.5 + 5 * u, 0, -.6]; o.dist = 13; st.yaw = -.15 + .3 * u; st.pitch = 1.02; }
+      else if (shot === 2) { o.target = [0, 1.2, -1]; o.dist = 10; st.yaw = .1; st.pitch = .2; }
+      else { o.target = [fx + .3, 1.1, 1.25]; o.dist = 6.4; st.yaw = .42; st.pitch = .2; farmer(fx, 1.25, 1.35, u < 1 && !reduced); }
+      st.draw(rice, null, { wind: [clock, .3], cast: false });
+    }
+    function droneShot(u, e) {
+      if (!orchard) { orchard = makeOrchard(); drone = makeDrone(); rotor = st.mesh(cyl(.42, .42, .012, 22, W1)); }
+      var fx = shot === 0 ? -1.6 + 2.4 * u : -5.2 + 10.4 * u, y = 3.05 + Math.sin(clock * 2.2) * .06, z = -1.6;
+      if (shot === 0) { o.target = [fx * e, 1.4 + 1.25 * e, z]; o.dist = 13.5 - 8.7 * e; st.yaw = .35 - .1 * e; st.pitch = .16; }
+      else if (shot === 1) { o.target = [-3 + 6 * u, 0, -2.2]; o.dist = 13.5; st.yaw = -.12 + .24 * u; st.pitch = 1.1; }
+      else if (shot === 2) { o.target = [0, 1.95, z]; o.dist = 10.5; st.yaw = .05; st.pitch = .13; }
+      else { o.target = [fx, 2.2, z]; o.dist = 7.2; st.yaw = .4; st.pitch = .14; }
+      st.draw(orchard);
+      var D = M(T(fx, y, z), RY(.15), RZ(-.09)); st.draw(drone, D);
+      [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (p) { var R = M(D, T(p[0] * .74, .2, p[1] * .74)); st.draw(rotor, R, { c: hex('#dfe7f2'), a: .5, cast: false }); st.draw(rotor, M(R, RY(clock * 23 * p[0]), S(1, 1.6, .1)), { c: hex('#39424f') }); });
+      // 약제 분무: 날개 바람을 타고 아래로 퍼짐
+      for (var n = 0; n < 170; n++) { var v = clock * .85 + n * .618, a = v - Math.floor(v), s = (n % 13 / 6 - 1), old = a * 1.1; st.point(fx - old * (shot === 0 ? .5 : 1.5) + Math.sin(n * 1.7) * .16 * (1 + a * 2), y - .38 - a * 1.75, z + s * (.8 + a * .55), .1 + a * .28, [.93, .98, 1], .62 * (1 - a) * Math.min(1, a * 9), .1); }
+    }
+    function farmShot(u, e) {
+      var pick = sc === 1, walk = shot !== 0 && !(pick && shot === 2), fx = walk ? -4.6 + 9.2 * u : 0, mv = walk && u < 1 && !reduced;
+      if (shot === 0) { o.target = [0, .95 + .5 * e, 0]; o.dist = 14 - 10.2 * e; st.yaw = .3 - .12 * e; st.pitch = .17 - .09 * e; if (pick) { o.target = [.4 * e, .95 + .02 * e, -.2 * e]; o.dist = 14 - 8.6 * e; st.pitch = .17; } }
       else if (shot === 1) { o.target = [-3.5 + 7 * u, 0, -1.6]; o.dist = 13; st.yaw = -.15 + .3 * u; st.pitch = 1.12; }
       else if (shot === 2) { o.target = [0, 1.35, 0]; o.dist = 10.5; st.yaw = 0; st.pitch = .13; }
       else { o.target = [fx + .3, 1.15, 0]; o.dist = 6.2; st.yaw = .42; st.pitch = .12; }
-      sec.textContent = Math.floor(u * 5) + '초';
-      st.draw(land); st.draw(sunM, T(-9, MOOD[mood].y, -30), { c: hex(MOOD[mood].disc), emit: 1, cast: false }); st.point(-9, MOOD[mood].y, -29, 7, hex(MOOD[mood].disc), .45, 0);
+      st.draw(tomatoes);
+      if (pick) {
+        // 한 번에 1.25초: 따기(앞 절반) → 바구니에 담기(뒤 절반)
+        var N = tt / 1.25, n = Math.floor(N), c = N - n, sm = function (a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }, r = sm(0, .32, c) - sm(.42, .75, c), z = -.55, B, H, i;
+        if (walk) { H = farmer(fx, z, 1.35, mv, RX(-.95), M(RZ(.5 + r * .9), RX(-.95 + r * .5))); B = M(H.F, T(0, .98, .52)); }
+        else { H = farmer(0, z, 1.0 + r * 1.35, false, RX(-.75 - r * .75), RX(-.75 - r * .95)); B = M(T(.72, .02, .12), S(1.35)); }
+        st.draw(basket, B); var full = Math.min(9, (walk ? 3 : 2) + n);
+        for (i = 0; i < full; i++) st.draw(apple, M(B, T(Math.sin(i * 2.4) * .06 * Math.sqrt(i), .23 + (i > 5 ? .07 : 0), Math.cos(i * 2.4) * .06 * Math.sqrt(i))), { spec: .3 });
+        if (c > .3 && c < .98) { var h = H.hand[1], f = sm(.7, .97, c), P = [h[12] + (B[12] - h[12]) * f, h[13] - .02 + (B[13] + .3 - h[13]) * f + Math.sin(f * Math.PI) * .12, h[14] + (B[14] - h[14]) * f]; st.draw(apple, M(T(P[0], P[1], P[2]), S(1.15)), { spec: .3 }); }
+        return;
+      }
       var ph = mv ? tt * 6.5 : 0, sw = Math.sin(ph) * .5, bob = mv ? Math.abs(Math.cos(ph)) * .04 : Math.sin(tt * 2) * .008, F = M(T(fx, .02 + bob, 0), RY(walk ? 1.35 : .12));
-      st.draw(body, F); st.draw(head, F, { emit: .5 }); [-1, 1].forEach(function (k) { st.draw(leg, M(F, T(k * .13, .82, 0), RX(k * sw))); st.draw(arm, M(F, T(k * .32, 1.46, 0), RX(-.95), RZ(-k * .22))); }); st.draw(basket, M(F, T(0, .98, .52)));
-      return !reduced;
-    };
-    return { pick: function (key, i) { if (key === 'camera') { shot = i; tt = 0; } else if (key === 'mood') mood = i; else return; look(); st.wake(); }, stage: st };
+      st.draw(body, F); st.draw(head, F, { emit: .5 }); [-1, 1].forEach(function (k) { st.draw(leg, M(F, T(k * .13, .82, 0), RX(k * sw))); st.draw(arm, M(F, T(k * .32, 1.46, 0), RX(-.95), RZ(-k * .22))); }); var B0 = M(F, T(0, .98, .52)); st.draw(basket, B0); for (var j = 0; j < 9; j++) st.draw(apple, M(B0, T(Math.sin(j * 2.4) * .06 * Math.sqrt(j), .25, Math.cos(j * 2.4) * .06 * Math.sqrt(j))), { spec: .3 });
+    }
+    return { pick: function (key, i) { if (key === 'scene') { sc = i; tt = 0; } else if (key === 'camera') { shot = i; tt = 0; } else if (key === 'mood') mood = i; else if (key === 'len') { len = i ? 8 : 5; tt = 0; } else if (key === 'style') { st.toon = i === 2 ? 1 : 0; host.querySelector('canvas').style.filter = STYLE[i]; } else return; look(); st.wake(); }, stage: st };
   }
 
   window.S3D = { slope: slope, farm: farm, reservoir: reservoir, conv: conv, net: net, frames: frames, shots: shots, rgb: rgb, film: film, PIC: PIC, SLOPE: SLOPE, CONV: CONV };

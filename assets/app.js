@@ -772,7 +772,11 @@
       box.querySelector('[data-o=acts]').innerHTML = a.map(function (x) { return '<div class="farm-act ' + x[3] + '"><span class="ic">' + x[0] + '</span><span><b>' + x[1] + '</b>' + x[2] + '</span></div>'; }).join('') +
         '<div class="small muted">※ 교육용 규칙 예시예요. 실제 스마트팜은 작물·생육 단계별 기준과 학습된 예측 모델을 함께 사용해요.</div>';
     }
-    qsa('input[type=range]', box).forEach(function (i) { i.addEventListener('input', function () { s[i.dataset.k] = +i.value; sync(); }); });
+    qsa('input[type=range]', box).forEach(function (i) { i.addEventListener('input', function () {
+      s[i.dataset.k] = +i.value; sync();
+      if (sc) sc.dev({});   // 값이 바뀌면 장치를 끄고, 작물이 어떻게 되는지 먼저 보여 줌
+      box.querySelector('[data-o=acts]').innerHTML = '<div class="result">값이 바뀌었어요. 작물이 어떻게 변하는지 보고 <b>자동 제어 판단</b>을 눌러요.</div>';
+    }); });
     box.querySelector('[data-act=ai]').addEventListener('click', decide);
     sync();
     return box;
