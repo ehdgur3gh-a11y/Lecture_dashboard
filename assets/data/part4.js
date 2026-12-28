@@ -239,7 +239,7 @@ window.LESSONS.push(
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
             { icon: '📝', front: '파일을 올리기 전에 무엇을 바꿨나요?', back: '파일 이름을 <b>index.html</b>로 바꿨어요. 깃허브는 이 이름의 파일을 <b>첫 화면</b>으로 보여 줘요.' },
-            { icon: '⚙️', front: '파일을 올린 뒤에는 어디로 가나요?', back: '저장소의 <b>Settings → Pages</b>에서 <b>main</b>을 고르고 Save를 눌러요. 조금 기다리면 <b>내 홈페이지 주소</b>가 생겨요.' }
+            { icon: '⚙️', front: '파일을 올린 뒤에는 어디로 가나요?', back: '저장소의 <b>Settings → Pages</b>에서 <b>main</b>을 고르고 Save를 눌러요. 조금 기다리면 <b>내 홈페이지 주소</b>가 생겨요. 영상은 Actions에서 주소를 찾지만, 같은 Pages 화면에서도 보여요.' }
           ]
         }
       ]
