@@ -723,7 +723,7 @@ body.present.idle { cursor: none; }
 .s3d-hud .cap { left: 50%; bottom: .6em; transform: translateX(-50%); white-space: nowrap; font-weight: 600; } .s3d-hud .cap b { color: #ffe08a; margin-right: .3em; }
 .s3d .fb { margin: 0; padding: 0 0 0 1.2em; line-height: 1.9; }
 .px-wrap.has-color { grid-template-columns: auto 16em minmax(0, 1fr); }
-.fit-svg + .ctrl-list .err-row { grid-template-columns: 6.8em 1fr 2.6em; }
+.fit-svg + .ctrl-list .err-row { grid-template-columns: 8.2em 1fr 2.6em; }
 .guess .err-row { grid-template-columns: 5.5em 1fr 3em; }
 .px-color .btn-row { gap: .4em; }
 .s3d-lab { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .25s; white-space: nowrap; font-size: .8em; font-weight: 800; line-height: 1.3; padding: .15em .6em; border-radius: 999px; background: rgba(23, 32, 51, .86); color: #fff; }
