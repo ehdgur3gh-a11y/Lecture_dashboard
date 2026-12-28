@@ -2,6 +2,8 @@
    3D 장면 — 외부 라이브러리 없이 WebGL2로 그림
    S3D.slope(칸) : 7회차 경사 하강법 산골짜기
    S3D.farm(칸)  : 22회차 스마트팜 온실
+   S3D.reservoir(칸) : 22회차 저수지 단면   S3D.conv(칸) : 14회차 합성곱
+   S3D.net(칸) : 6회차 신경망             S3D.frames(칸) : 16회차 영상 = 사진 묶음
    WebGL2가 안 되는 기기에서는 null을 돌려줌 → app.js가 평면 그림을 대신 보여 줌
    ========================================================= */
 (function () {
@@ -193,7 +195,7 @@
     var raf = 0, last = 0, time = 0, visible = false, slowN = 0;
     function loop(now) {
       raf = 0; if (!visible || lost || !size()) { last = 0; return; }
-      var gap = last ? now - last : 16, dt = Math.min(gap / 1000, .05); last = now; time += dt;
+      var gap = last ? now - last : 16, dt = Math.min(gap / 1000, .1); last = now; time += dt;
       // 느린 컴퓨터: 초당 22장보다 느린 상태가 이어지면 화질을 한 단계씩 낮춤
       if (gap > 45 && gap < 400) { if (++slowN > 24 && quality > .5) { quality -= .25; slowN = 0; } } else if (slowN) slowN--;
       if (render(dt, time)) raf = requestAnimationFrame(loop); else last = 0;
@@ -398,5 +400,183 @@
     return { env: function (e) { env = { temp: e.temp, soil: e.soil, hum: e.hum }; st.wake(); }, dev: function (d) { dev = d; sync(); }, stage: st };
   }
 
-  window.S3D = { slope: slope, farm: farm, SLOPE: SLOPE };
+  /* =========================================================
+     22회차: 저수지 단면 모형 (앞쪽을 잘라 수위가 바로 보임)
+     set(값) = 오늘 상태, play(예측) = 14일 예측을 물 높이로 재생
+     ========================================================= */
+  function reservoir(host) {
+    var st = Stage(host, { label: '옆을 잘라 물 높이가 보이는 저수지와 제방, 아래쪽 논을 나타낸 3D 그림', yaw: .4, pitch: .36, yawLim: .9, dist: 17.4, fov: .4, target: [.75, 1.68, 0], radius: 8.4, sun: [.25, 1, .7], aspect: 2.2 });
+    if (!st) return null;
+    var X0 = -5, X1 = 6.6, Z0 = -2.8, Z1 = 2.4, NX = 116, NZ = 40, rd = rand(9), base = -.35;
+    var LY = function (v) { return .3 + v / 100 * 2.1; }, CREST = 2.85;
+    function sm(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+    function prof(x) { // 바닥 → 제방 → 하류
+      if (x < -1.2) return .3 + 2.75 * Math.pow((-1.2 - x) / 3.8, 1.3);
+      if (x < .6) return .3; if (x < 1.9) return .3 + (x - .6) / 1.3 * (CREST - .3); if (x < 2.4) return CREST; if (x < 3.9) return CREST - (x - 2.4) / 1.5 * (CREST - .3); return .3;
+    }
+    function inSpill(x, z) { return x > 1.5 && z > .16 && z < 1.22; }
+    function hgt(x, z) {
+      var k = sm((-z - 1) / 1.75), hill = .3 + k * (x > 2.4 ? 2.5 : 3.3) + k * (Math.sin(x * 1.7 + z * 2) * .22 + Math.sin(x * 3.1 - z * 1.3) * .12), h = Math.max(prof(x), hill);
+      if (inSpill(x, z)) h = x < 2.6 ? LY(100) : Math.min(prof(x) - .13, LY(100));
+      return h;
+    }
+    var g = [], c = { mud: hex('#b08d68'), rock: hex('#9aa1a8'), road: hex('#cdbf9f'), grass: hex('#7fbf5f'), hill: hex('#5fa653'), conc: hex('#c3c8ce'), field: hex('#a9cc7a') };
+    function col(x, z, y) {
+      if (inSpill(x, z)) return c.conc;
+      if (z < -1.25 && y > prof(x) + .08) return x < 1 && y < LY(100) ? c.mud : c.hill;
+      if (x < .6) return y < LY(102) ? c.mud : c.grass; if (x < 1.9) return c.rock; if (x < 2.4) return c.road; if (x < 3.9) return c.grass; return c.field;
+    }
+    var V = [], i, j, dx = (X1 - X0) / NX, dz = (Z1 - Z0) / NZ;
+    for (i = 0; i <= NX; i++) { V[i] = []; for (j = 0; j <= NZ; j++) { var x = X0 + i * dx, z = Z0 + j * dz; V[i][j] = [x, hgt(x, z), z]; } }
+    function face(a, b, d) { var x = (a[0] + b[0] + d[0]) / 3, z = (a[2] + b[2] + d[2]) / 3, y = (a[1] + b[1] + d[1]) / 3, k = .95 + rd() * .1; tri(g, a, b, d, col(x, z, y).map(function (v) { return Math.min(1, v * k); })); }
+    for (i = 0; i < NX; i++) for (j = 0; j < NZ; j++) { face(V[i][j], V[i + 1][j], V[i + 1][j + 1]); face(V[i][j], V[i + 1][j + 1], V[i][j + 1]); }
+    function wall(p, q) { var dam = p[0] > .55 && p[0] < 3.9, a = dam ? hex('#b9a27e') : hex('#a97b55'), m = [Math.min(p[1], .3) - .25, Math.min(q[1], .3) - .25]; quad(g, p, q, [q[0], m[1], q[2]], [p[0], m[0], p[2]], a); quad(g, [p[0], m[0], p[2]], [q[0], m[1], q[2]], [q[0], base, q[2]], [p[0], base, p[2]], hex('#8d6243')); }
+    for (i = 0; i < NX; i++) { wall(V[i][NZ], V[i + 1][NZ]); wall(V[i][0], V[i + 1][0]); } for (j = 0; j < NZ; j++) { wall(V[0][j], V[0][j + 1]); wall(V[NX][j], V[NX][j + 1]); }
+    var tree = put(put([], cyl(.045, .035, .2, 6, hex('#7a5236')), T(0, 0, 0)), cyl(.23, 0, .55, 7, hex('#2f7d46')), T(0, .14, 0));
+    for (i = 0; i < 70; i++) { x = X0 + .3 + rd() * (X1 - X0 - .6); z = Z0 + .15 + rd() * .95; if (hgt(x, z) < LY(112)) continue; put(g, tree, M(T(x, hgt(x, z) - .03, z), S(.8 + rd() * .6))); }
+    [[5.9, -.95, .3], [5.0, -1.15, -.2]].forEach(function (p) { put(g, box(.62, .42, .5, hex('#fbf3e4')), M(T(p[0], .5, p[1]), RY(p[2]))); [1, -1].forEach(function (s) { put(g, box(.7, .05, .38, hex('#c8553d')), M(T(p[0], .82, p[1]), RY(p[2]), T(0, 0, s * .15), RX(s * .62))); }); });
+    var land = st.mesh(g), cube = st.mesh(box(1, 1, 1));
+    // 논과 벼
+    var pad = [], rice = []; [[4.75, 1.82, 1.35, .95], [6.0, 1.82, .95, .95], [4.75, -.35, 1.35, .75], [6.0, -.2, .95, .55]].forEach(function (p) { put(pad, box(p[2], .05, p[3]), T(p[0], .315, p[1])); for (var a = -p[2] / 2 + .12; a < p[2] / 2; a += .16) for (var b = -p[3] / 2 + .1; b < p[3] / 2; b += .17) put(rice, cyl(.045, 0, .2, 4), T(p[0] + a, .33, p[1] + b)); });
+    var padM = st.mesh(pad), riceM = st.mesh(rice);
+    // 물넘이로 흐르는 물
+    var fl = [], px = null; for (x = 1.75; x <= X1 + .01; x += .1) { var y = hgt(x, .7) + .07; if (px) quad(fl, [px[0], px[1], .22], [x, y, .22], [x, y, 1.16], [px[0], px[1], 1.16], W1); px = [x, y]; } var flowM = st.mesh(fl);
+    var cl = []; [[0, 0, 0, .55], [.6, -.08, .1, .42], [-.6, -.1, 0, .4], [.2, .22, -.1, .42]].forEach(function (p) { put(cl, ball(p[3], 12, W1, .72), T(p[0], p[1], p[2])); }); var cloudM = st.mesh(cl), sunM = st.mesh(ball(.5, 18));
+    var bedX = function (y) { return y <= .3 ? -1.2 : -1.2 - 3.8 * Math.pow((y - .3) / 2.75, 1 / 1.3); }, damX = function (y) { return .6 + 1.3 * (y - .3) / (CREST - .3); };
+    var marks = [[90, '#2b59e8', '<i>홍수 </i>90%'], [40, '#e98a00', '<i>가뭄 </i>40%'], [20, '#e0434a', '<i>심각 </i>20%']].map(function (m) { var y = LY(m[0]), a = bedX(y), b = damX(y), l = st.label(m[2], [b + (m[0] === 40 ? 2 : .62), y - .13, Z1], 'mini'); l.on = true; l.el.style.background = m[1] === '#e98a00' ? '#9a5b00' : m[1] === '#e0434a' ? '#c0303a' : m[1]; return { y: y, a: a, b: b, c: hex(m[1]) }; });
+    var tag = st.label('', [0, 0, 0], 'blue'); tag.on = true;
+    var s = { lvl: 62, rain: 40 }, lv = 62, run = null, day = 0, wet = 0, cloud = .2, dry = 0, spill = 0, dark = 0, frac = function (v) { return v - Math.floor(v); };
+    function say() { tag.el.innerHTML = (run ? (day < .5 ? '오늘' : Math.round(day) + '일 뒤') : '오늘') + ' <b>' + Math.round(Math.min(lv, 118)) + '%</b>'; }
+    function sky() { var t = mix(hex('#bfe0ff'), hex('#8fa0b5'), dark), b = mix(hex('#f0f8ff'), hex('#d5dde8'), dark), f = function (v) { return 'rgb(' + v.map(function (n) { return Math.round(n * 255); }) + ')'; }; host.style.background = 'linear-gradient(' + f(t) + ',' + f(b) + ')'; }
+    st.frame = function (dt, t) {
+      var busy = false, rainNow = 0, e = 1 - Math.exp(-dt * 5);
+      if (run && !run.end) {
+        busy = true; day = reduced ? 14 : Math.min(14, day + dt / .5); var k = Math.min(13, Math.floor(day)), f = day - k;
+        lv = run.mid[k] + (run.mid[k + 1] - run.mid[k]) * f; rainNow = day < 14 ? run.rain[k] || 0 : 0; run.on(day); if (day >= 14) run.end = true;
+      } else if (!run) { if (Math.abs(s.lvl - lv) > .05) { lv += (s.lvl - lv) * (reduced ? 1 : e); busy = true; } else lv = s.lvl; }
+      say();
+      var goal = [rainNow > 1 ? clamp(rainNow / 60, .18, 1) : 0, run ? (rainNow > 1 ? 1 : .12) : clamp(s.rain / 200, .08, 1), clamp((44 - lv) / 24, 0, 1), clamp((lv - 100) / 5, 0, 1)], now = [wet, cloud, dry, spill];
+      now = now.map(function (v, n) { var d = goal[n] - v; if (Math.abs(d) < .004) return goal[n]; busy = true; return v + d * (reduced ? 1 : 1 - Math.exp(-dt * 4)); }); wet = now[0]; cloud = now[1]; dry = now[2]; spill = now[3];
+      dark = Math.max(wet, cloud * .45); sky(); if (reduced) t = .4;
+      st.sunC = mix([1.05, .98, .86], [.55, .58, .64], dark);
+      st.draw(land); st.draw(padM, null, { c: mix(mix(hex('#6f9f7a'), hex('#c9a877'), dry), hex('#4aa3e8'), spill) }); st.draw(riceM, null, { c: mix(hex('#5dbb46'), hex('#d1b04a'), dry) });
+      marks.forEach(function (m) { st.draw(cube, M(T((m.a + m.b) / 2, m.y, Z1 + .02), S(m.b - m.a, .035, .02)), { c: m.c, emit: 1, cast: false }); });
+      var y = LY(Math.min(lv, 118)), wh = Math.max(.02, y - .05);
+      st.draw(cube, M(T((X0 + 2.12) / 2 + .005, .05 + wh / 2, (Z0 + Z1) / 2), S(2.12 - X0 - .03, wh, Z1 - Z0 - .02)), { c: mix(hex('#3f97e6'), hex('#5f86a8'), dark * .5), a: .8, spec: .7 });
+      if (spill > .02) {
+        st.draw(flowM, null, { c: hex('#58aef0'), a: .85 * spill, spec: .6 });
+        st.draw(cube, M(T(5.25, .3 + .1 * spill, .2), S(2.68, .12 * spill, 4.36)), { c: hex('#5a9fd6'), a: .62 * spill, spec: .5 });
+        for (i = 0; i < 46; i++) { var u = frac(t * .5 + i * .173), xx = 1.9 + u * 3.4; st.point(xx, hgt(xx, .7) + .13, .3 + frac(i * .618) * .8, .16, [1, 1, 1], .8 * spill * Math.sin(u * Math.PI), .1); }
+      }
+      if (wet > .03) for (i = 0; i < 150 * clamp(wet + .25, 0, 1); i++) { u = frac(t * 1.5 + i * .377); xx = X0 + .3 + frac(i * .618) * (X1 - X0 - .6); var zz = Z0 + .3 + frac(i * .287) * (Z1 - Z0 - .5), yy = 4.3 - u * 4.1; if (yy < hgt(xx, zz)) continue; for (var n = 0; n < 3; n++) st.point(xx, yy + n * .06, zz, .055, [.2, .5, .92], .8, .3); }
+      [[-3.2, 4.5, -.9, 1.15], [-.3, 4.75, -.3, 1.3], [2.8, 4.55, -.8, 1.15], [5.2, 4.7, -.4, .95]].forEach(function (p, n) { var k = clamp(cloud * 4 - n * .7, 0, 1); if (k > .02) st.draw(cloudM, M(T(p[0] + Math.sin(t * .2 + n) * .12, p[1], p[2]), S(p[3] * k)), { c: mix([1, 1, 1], [.55, .6, .68], dark), cast: false }); });
+      if (dark < .75) { st.draw(sunM, T(5.6, 4.1, -4.6), { c: hex('#ffd54a'), emit: 1, cast: false }); st.point(5.6, 4.1, -4.6, 2.4, [1, .84, .4], .5 * (1 - dark), 0); }
+      tag.at = [-.7, y + .12, Z1];
+      return busy || !reduced && (wet > .03 || spill > .02);
+    };
+    return { set: function (v) { s = v; run = null; day = 0; st.wake(); }, play: function (r, on) { lv = r.mid[0]; day = 0; run = { mid: r.mid, rain: r.rain, on: on }; st.wake(); }, stage: st };
+  }
+
+  /* =========================================================
+     14회차: 합성곱 — 밝기 = 막대 높이, 커널(−1, 0, 1)이 한 칸씩 이동
+     ========================================================= */
+  var CONV = { px: [20, 20, 20, 220, 220, 220, 120, 120, 120], k: [-1, 0, 1], out: function (c) { return CONV.px[c + 1] - CONV.px[c - 1]; } };
+  function conv(host) {
+    var st = Stage(host, { label: '밝기를 높이로 나타낸 막대 아홉 개 위로 커널이 지나가며 앞줄에 계산 결과 막대를 세우는 3D 그림', yaw: .26, pitch: .46, yawLim: .9, dist: 15.4, fov: .42, target: [0, 1.5, .4], radius: 6.8, sun: [-.4, 1, .55], aspect: 1.9 });
+    if (!st) return null;
+    var PZ = -1.1, OZ = 2.1, BL = .72, PB = 1.2, cube = st.mesh(box(1, 1, 1)), X = function (i) { return i - 4; }, PH = function (v) { return .12 + v / 220 * 1.75; }, OH = function (v) { return v / 200 * 1.35; };
+    var g = []; put(g, box(9.4, PB, 1.3, hex('#dfe5f0')), T(0, PB / 2, PZ)); put(g, box(7.5, .05, 1, hex('#8793ab')), T(0, BL, OZ)); [-3.6, 3.6].forEach(function (x) { put(g, box(.09, BL + .16, .09, hex('#8793ab')), T(x, BL / 2 - .08, OZ)); }); put(g, box(7.5, .06, 1.2, hex('#dfe5f0')), T(0, -.13, OZ)); var baseM = st.mesh(g);
+    g = []; [-1.5, 1.5].forEach(function (x) { [-.56, .56].forEach(function (z) { put(g, box(.07, 2.2, .07), T(x, 1.1, z)); }); }); [0.02, 2.2].forEach(function (y) { [-.56, .56].forEach(function (z) { put(g, box(3.07, .07, .07), T(0, y, z)); }); [-1.5, -.5, .5, 1.5].forEach(function (x) { put(g, box(.07, .07, 1.12), T(x, y, 0)); }); }); var kF = st.mesh(g);
+    CONV.px.forEach(function (v, i) { var l = st.label(v, [X(i), PB + PH(v) + .06, PZ + .2], 'mini'); l.on = true; });
+    var kl = CONV.k.map(function (v) { var l = st.label('×' + (v < 0 ? '−1' : v), [0, 2.5, PZ], 'teal'); l.on = true; return l; }), ol = [], oh = [];
+    for (var c = 1; c < 8; c++) { ol[c] = st.label('', [X(c), 0, OZ], 'mini'); oh[c] = 0; }
+    var kx = X(1), cur = 0, teal = hex('#0b9e9b'), pink = hex('#e0265e');
+    st.frame = function (dt) {
+      var busy = false, tx = X(Math.max(1, cur)), e = reduced ? 1 : 1 - Math.exp(-dt * 7);
+      if (Math.abs(tx - kx) > .003) { kx += (tx - kx) * e; busy = true; } else kx = tx;
+      st.draw(baseM);
+      CONV.px.forEach(function (v, i) { var h = PH(v), b = .2 + v / 255 * .78; st.draw(cube, M(T(X(i), PB + h / 2, PZ), S(.86, h, .86)), { c: [b, b, b * 1.03] }); });
+      for (var c = 1; c < 8; c++) {
+        var on = c < cur || (c === cur && Math.abs(tx - kx) < .12), v = CONV.out(c), goal = on ? OH(v) : 0;
+        if (Math.abs(goal - oh[c]) > .003) { oh[c] += (goal - oh[c]) * e; busy = true; } else oh[c] = goal;
+        if (Math.abs(oh[c]) > .01) st.draw(cube, M(T(X(c), BL + oh[c] / 2, OZ), S(.78, Math.abs(oh[c]) + .05, .78)), { c: v > 0 ? teal : pink });
+        else if (on) st.draw(cube, M(T(X(c), BL + .05, OZ), S(.78, .06, .78)), { c: hex('#f4f7fb') });
+        ol[c].on = on; ol[c].at = [X(c), BL + Math.max(0, oh[c]) + .12, OZ + .4]; if (on) ol[c].el.textContent = v < 0 ? '−' + -v : v;
+      }
+      st.draw(kF, T(kx, PB, PZ), { c: teal, emit: .35 }); st.draw(cube, M(T(kx, PB + 1.1, PZ), S(3, 2.16, 1.1)), { c: [.45, .9, .88], a: .2, cast: false });
+      kl.forEach(function (l, i) { l.at = [kx - 1 + i, PB + 2.42, PZ]; });
+      return busy;
+    };
+    return { at: function (c) { cur = c; st.wake(); }, stage: st };
+  }
+
+  /* =========================================================
+     6회차: 신경망 3–4–4–2 (단계 버튼을 누르면 신호가 다음 층으로 흐름)
+     ========================================================= */
+  function net(host) {
+    var st = Stage(host, { label: '잎 사진이 입력층, 은닉층 두 개, 출력층을 차례로 지나며 신호가 흐르는 입체 신경망 그림', yaw: .5, pitch: .25, yawLim: 1, dist: 16.8, fov: .42, target: [-.45, 1.65, 0], radius: 8.6, sun: [.2, 1, .7], aspect: 2 });
+    if (!st) return null;
+    var LX = [-3.6, -.9, 1.8, 4.5], sq = [[2.35, -.85], [2.35, .85], [.75, -.85], [.75, .85]], N = [[[2.65, 0], [1.55, 0], [.45, 0]], sq, sq, [[2.25, 0], [.85, 0]]].map(function (l, i) { return l.map(function (p) { return [LX[i], p[0], p[1]]; }); });
+    var col = [hex('#4f7bff'), hex('#8a5cff'), hex('#8a5cff'), hex('#f07a35')], ballM = st.mesh(ball(.34, 22)), slab = st.mesh(box(.07, 3.35, 2.9)), links = [];
+    for (var k = 0; k < 3; k++) { var g = []; N[k].forEach(function (a) { N[k + 1].forEach(function (b) { var d = sub(b, a), l = Math.hypot(d[0], d[1], d[2]); put(g, cyl(.024, .024, l, 6), M(T(a[0], a[1], a[2]), RY(Math.atan2(-d[2], d[0])), RZ(Math.acos(clamp(d[1] / l, -1, 1)) * -1))); }); }); links.push(st.mesh(g)); }
+    // 픽셀로 된 잎 사진
+    var art = ['.........', '......gg.', '....gggg.', '...ggbgg.', '..gggbbg.', '..ggggg..', '.gbggg...', '.gggg....', 'g........'], C = { '.': hex('#e6eefc'), g: hex('#4faf55'), b: hex('#9a5a2c') }, lf = [], cells = [];
+    put(lf, box(2.35, 2.35, .08, hex('#ffffff')), T(0, 0, -.06)); art.forEach(function (r, y) { r.split('').forEach(function (ch, x) { put(lf, box(.225, .225, ch === '.' ? .05 : .13, C[ch]), T((x - 4) * .245, (4 - y) * .245, 0)); if (ch !== '.') cells.push([(x - 4) * .245, (4 - y) * .245, C[ch]]); }); });
+    var leafM = st.mesh(lf), LM = M(T(-6.55, 1.55, 0), RY(.62)), cos = Math.cos(.62), sin = Math.sin(.62);
+    var names = ['입력층', '은닉층 1', '은닉층 2', '출력층'].map(function (n, i) { var l = st.label(n, [LX[i], 3.42, 0]); l.on = true; return l; });
+    var res = [st.label('탄저병 <b>0.91</b>', [5.35, 2.75, 0], 'val'), st.label('정상 <b>0.09</b>', [5.2, 1.2, 0], 'mini')];
+    var cur = -1, lit = [0, 0, 0, 0], t0 = 0, act = [[.9, .5, .7], [.95, .35, .8, .55], [.4, .95, .7, .3], [.91, .09]], frac = function (v) { return v - Math.floor(v); };
+    st.frame = function (dt, t) {
+      var busy = false; t0 += dt;
+      lit = lit.map(function (v, i) { var goal = i < cur || (i === cur && (t0 > .75 || reduced)) ? 1 : 0, d = goal - v; if (Math.abs(d) < .005) return goal; busy = true; return reduced ? goal : v + d * (1 - Math.exp(-dt * 7)); });
+      st.draw(leafM, LM);
+      N.forEach(function (l, i) {
+        l.forEach(function (p, n) { var a = act[i][n], k = lit[i], s = 1 + k * (a - .5) * .5; st.draw(ballM, M(T(p[0], p[1], p[2]), S(s)), { c: mix(mix(hex('#ffffff'), col[i], .28), col[i], k * (.25 + .75 * a)), spec: .5, emit: k * a * .35 }); if (k > .05) st.point(p[0], p[1], p[2], 1.5, col[i], .4 * k * a, 0); });
+      });
+      links.forEach(function (m, i) { var k = lit[i + 1]; st.draw(m, null, { c: mix(hex('#b4bdd2'), col[i + 1], k * .75), cast: false }); });
+      LX.forEach(function (x, i) { st.draw(slab, T(x, 1.55, 0), { c: col[i], a: .13 + .1 * lit[i], cast: false }); });
+      // 신호
+      if (cur === 0) cells.forEach(function (c, i) { var u = frac(t0 * .8 - i * .021), q = N[0][i % 3], s = [-6.55 + c[0] * cos + .1, 1.55 + c[1], -c[0] * sin + .1]; if (t0 * .8 < i * .021) return; st.point(s[0] + (q[0] - s[0]) * u, s[1] + (q[1] - s[1]) * u, s[2] + (q[2] - s[2]) * u, .24, c[2], Math.sin(u * Math.PI), .5); });
+      if (cur > 0) N[cur - 1].forEach(function (a, i) { N[cur].forEach(function (b, j) { var u = frac(t0 * .85 + (i * 3 + j) * .031), z = act[cur - 1][i]; st.point(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, .2 + .14 * z, col[cur], Math.sin(u * Math.PI) * .95, .45); }); });
+      names.forEach(function (l, i) { l.el.classList.toggle('off', cur >= 0 && i !== cur); });
+      res.forEach(function (l) { l.on = cur === 3 && lit[3] > .5; });
+      return busy || cur >= 0 && !reduced;
+    };
+    return { step: function (i) { cur = i; t0 = 0; lit = lit.map(function (v, k) { return k < i ? 1 : 0; }); st.wake(); }, stage: st };
+  }
+
+  /* =========================================================
+     16회차: 영상 = 사진 묶음 (사진이 시간 순서로 쌓임)
+     ========================================================= */
+  function frames(host) {
+    var st = Stage(host, { label: '사진이 시간 순서대로 겹겹이 쌓여 영상이 되는 3D 그림', yaw: .72, pitch: .36, yawLim: .75, dist: 15.4, fov: .42, target: [.1, 1.2, 0], radius: 7, sun: [.5, 1, .6], aspect: 1.9 });
+    if (!st) return null;
+    var F = 12, mesh = [], W = 3.3, H = 1.95; // 토마토가 자라는 12장면을 되풀이해서 씀
+    for (var i = 0; i < F; i++) {
+      var q = i / (F - 1), g = [], ph = .25 + q * .85, gy = -H / 2 + .42;
+      put(g, box(W, H, .012, W1), T(0, 0, 0)); put(g, box(W - .2, H - .2, .004, hex('#cfe8ff')), T(0, 0, .008)); put(g, box(W - .2, .34, .004, hex('#9a6b46')), T(0, -H / 2 + .27, .012));
+      put(g, cyl(.15, .15, .004, 18, hex('#ffc933')), M(T(-1.2 + q * 2.4, .45 + Math.sin(q * Math.PI) * .22, .012), RX(Math.PI / 2))); put(g, box(.06, ph, .004, hex('#2e8b3d')), T(0, gy + ph / 2, .016));
+      for (var l = 0; l < 1 + q * 4; l++) put(g, box(.34, .13, .004, hex('#4caf50')), M(T((l % 2 ? .19 : -.19), gy + .16 + l * .2, .02), RZ(l % 2 ? .45 : -.45))); if (q > .8) put(g, cyl(.11, .11, .004, 14, hex('#e0434a')), M(T(.02, gy + ph, .024), RX(Math.PI / 2)));
+      mesh.push(st.mesh(g));
+    }
+    var plate = st.mesh(box(1, .1, 1)), tag = st.label('', [0, 0, 0], 'val'), time = st.label('시간의 흐름 →', [0, 0, 0], 'mini'), n = 1, shown = 1, gap = .2, sel = 0, pick = 0; tag.on = true;
+    st.frame = function (dt) {
+      var busy = false, e = reduced ? 1 : 1 - Math.exp(-dt * 4), g1 = n > 1 ? 6 / n : .2;
+      if (shown !== n) { busy = true; var v = Math.max(18, Math.abs(n - shown) * 1.6 + n * .25) * dt; shown = reduced || Math.abs(n - shown) <= v ? n : shown + Math.sign(n - shown) * v; }
+      if (Math.abs(g1 - gap) > .0002) { gap += (g1 - gap) * e; busy = true; } else gap = g1;
+      if (Math.abs(pick - sel) > .003) { sel += (pick - sel) * e; busy = true; } else sel = pick;
+      var m = Math.ceil(shown), len = Math.max(.6, gap * Math.max(1, m - 1)), z0 = Math.min(3, len / 2);
+      st.draw(plate, M(T(0, -.06, z0 - len / 2), S(W + .5, 1, len + .7)), { c: hex('#dbe2ee') });
+      for (var i = 0; i < m; i++) {
+        var z = z0 - i * gap, on = i % 15 === 7, late = clamp((i - (shown - Math.max(2, n * .07))) / Math.max(2, n * .07), 0, 1), y = H / 2 + .02 + (shown < n ? late * late * 1.8 : 0) + (on ? sel * 1.35 : 0), k = i % 2 ? 1 : .86, d = on ? 0 : sel * .5;
+        st.draw(mesh[Math.floor(i * F / Math.max(F, m)) % F], T(0, y, z), { c: [k * (1 - d), k * (1 - d), k * (1 - d)], emit: .4, cast: m < 60 || i % 5 === 2 || on });
+      }
+      var tot = pick ? Math.round(n / 15) : Math.round(shown); tag.el.innerHTML = tot + '장 ≈ <b>' + tot * 3 + 'MB</b>'; tag.at = [0, H + .25 + sel * 1.4, z0 - len * .3];
+      time.on = n > 1; time.at = [W / 2 + .75, .05, z0 - len * .5];
+      return busy;
+    };
+    return { show: function (count, p) { if (count > shown && !p) { shown = Math.min(shown, count); } n = count; pick = p ? 1 : 0; st.wake(); }, stage: st };
+  }
+
+  window.S3D = { slope: slope, farm: farm, reservoir: reservoir, conv: conv, net: net, frames: frames, SLOPE: SLOPE, CONV: CONV };
 })();

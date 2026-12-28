@@ -650,11 +650,21 @@ body.present.idle { cursor: none; }
 }
 
 /* 저수지 예측 */
-.res-grid { display: grid; grid-template-columns: 1.15fr 1.4fr 1fr; gap: .9em; align-items: start; }
-.res-grid .rng { grid-template-columns: 1fr 3.8em; } .res-grid .rng label { grid-column: 1 / -1; margin-bottom: -.3em; }
-.res-grid .farm-act { font-size: .85em; padding: .4em .6em; }
+.w-res { gap: .6em; }
+.res-ctrl { display: grid; grid-template-columns: 1fr auto; gap: .9em; align-items: center; }
+.res-vals { display: grid; grid-template-columns: 1fr 1fr auto; gap: .3em 1.4em; align-items: center; }
+.res-vals .rng { grid-template-columns: 1fr auto; gap: 0 .5em; } .res-vals .rng label { grid-column: 1; } .res-vals .rng output { grid-row: 1; grid-column: 2; } .res-vals .rng input { grid-column: 1 / -1; width: 100%; }
+.res-dem { display: grid; gap: .2em; font-size: .9em; font-weight: 700; }
+.res-view { display: grid; grid-template-columns: 1.45fr 1fr; gap: .8em; align-items: start; }
+.res-view.solo { grid-template-columns: 1fr; } .res-view.solo .s3d { display: none; } .res-view.solo .res-svg { height: 12.6em; }
+.res-view .col { gap: .3em; }
+.res-acts { display: flex; flex-wrap: wrap; min-height: 6.6em; align-content: flex-start; }
+.res-acts .farm-act { flex: 1 1 20em; font-size: .88em; padding: .4em .6em; }
+.res-acts > .small, .res-acts > .result { flex-basis: 100%; }
+.res-view .res-svg { height: 14em; }
 .res-svg { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: .7em; }
-@media (max-width: 859px) { .res-grid { grid-template-columns: 1fr; } }
+@media (max-width: 859px) { .res-view, .res-ctrl { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .res-vals { grid-template-columns: 1fr; } }
 
 /* 수업 시간 표시 */
 .min-tag, .opt-tag { flex: none; margin-top: .35em; border-radius: 999px; padding: .1em .6em; font-size: .78em; font-weight: 700; white-space: nowrap; }
@@ -700,9 +710,18 @@ body.present.idle { cursor: none; }
 .s3d.drag canvas { cursor: grabbing; }
 .s3d-slope { height: 16.5em; }
 .s3d-farm { height: 27em; }
+.s3d-res { height: 15.8em; }
+.s3d-conv, .s3d-frames { height: 16em; }
+.s3d-net { height: 17em; }
 .s3d-lab { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .25s; white-space: nowrap; font-size: .8em; font-weight: 800; line-height: 1.3; padding: .15em .6em; border-radius: 999px; background: rgba(23, 32, 51, .86); color: #fff; }
 .s3d-lab.on { opacity: 1; }
 .s3d-lab.val { background: #c81e3c; font-variant-numeric: tabular-nums; }
+.s3d .s3d-lab b { color: inherit; }
+.s3d-lab i { font-style: normal; }
+.s3d-lab.blue { background: #1f5fd0; font-variant-numeric: tabular-nums; }
+.s3d-lab.teal { background: #086e6b; }
+.s3d-lab.mini { font-size: .68em; padding: .05em .45em; }
+.s3d-lab.off { opacity: .5; }
 .s3d.flat { display: grid; place-items: center; }
 .s3d.flat svg { width: 100%; height: 100%; display: block; }
 .lr-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; }
@@ -712,7 +731,11 @@ body.present.idle { cursor: none; }
 .lr-btn small { color: var(--ink-2); font-size: .8em; font-variant-numeric: tabular-nums; }
 .lr-btn:hover, .lr-btn.on { border-color: var(--pc); }
 .lr-btn.on { background: var(--pc-soft); }
-.w-slope .result { min-height: 4.4em; }
+.w-slope .result, .w-conv .result, .w-frames .result { min-height: 4.4em; }
+.lr-row.c4 { grid-template-columns: repeat(4, 1fr); }
+.lr-row.c4 .ic { grid-row: auto; font-size: 1.2em; }
+.lr-row.c4 .lr-btn { padding: .5em; column-gap: .35em; } .lr-row.c4 b { font-size: .9em; white-space: nowrap; }
+.s3d .gh { font-size: 2.2em; }
 @media (max-width: 859px) {
   .s3d-farm { height: 18em; }
   .slide-body.left-last > .col { display: contents; }
@@ -720,7 +743,10 @@ body.present.idle { cursor: none; }
   .slide-body.left-last > .col:not(.prose) > * { order: 1; }
 }
 @media (max-width: 600px) {
-  .s3d-slope { height: 14em; }
+  .lr-row.c4 { grid-template-columns: 1fr 1fr; }
+  .s3d-lab i { display: none; }
+  .s3d-conv .s3d-lab { font-size: .6em; padding: .05em .35em; }
+  .s3d-slope, .s3d-conv, .s3d-frames, .s3d-net, .s3d-res { height: 14em; }
   .s3d-farm { height: 16em; }
   .lr-btn { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: .5em .3em; }
   .lr-btn .ic { grid-row: auto; }

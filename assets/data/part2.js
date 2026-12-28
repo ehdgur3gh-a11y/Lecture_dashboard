@@ -100,7 +100,7 @@ window.LESSONS.push(
     {
       kicker: 'STRUCTURE', title: '뉴런을 층으로 쌓으면 신경망', min: 6,
       html:
-        '<svg viewBox="0 0 420 210" style="width:100%;background:var(--surface-2);border-radius:.8em" role="img" aria-label="입력층, 은닉층 2개, 출력층으로 구성된 신경망 그림">' +
+        '<div class="s3d s3d-net" data-scene="net"><svg viewBox="0 0 420 210" role="img" aria-label="입력층, 은닉층 2개, 출력층으로 구성된 신경망 그림">' +
         '<g stroke="#c4cbe0" stroke-width="1.3">' +
         [40, 90, 140].map(function (y1) { return [30, 80, 130, 180].map(function (y2) { return '<line x1="60" y1="' + (y1 + 15) + '" x2="170" y2="' + (y2 + 0) + '"/>'; }).join(''); }).join('') +
         [30, 80, 130, 180].map(function (y1) { return [30, 80, 130, 180].map(function (y2) { return '<line x1="170" y1="' + y1 + '" x2="280" y2="' + y2 + '"/>'; }).join(''); }).join('') +
@@ -111,7 +111,7 @@ window.LESSONS.push(
         [75, 135].map(function (y) { return '<circle cx="380" cy="' + y + '" r="13" fill="#ffe8dc" stroke="#ef6c24" stroke-width="2"/>'; }).join('') +
         '<text x="60" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#2b59e8">입력층</text>' +
         '<text x="225" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#7a4dff">은닉층 (여러 개 = 딥러닝)</text>' +
-        '<text x="380" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#ef6c24">출력층</text></svg>' +
+        '<text x="380" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#ef6c24">출력층</text></svg></div>' +
         '<p class="small muted">층마다 뉴런이 같은 계산(가중합 → 활성화)을 해요. 입력·출력층 사이의 <b>은닉층</b>을 여러 개 쌓아 학습하면 딥러닝이에요.</p>',
       widget: {
         type: 'steps', flow: true, intro: '잎 사진 한 장이 신경망을 거쳐 병명 확률이 되는 과정을 따라가 보세요.',

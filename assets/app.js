@@ -161,6 +161,7 @@
       var last = i >= w.steps.length - 1;
       next.innerHTML = last ? (w.loop ? '🔁 다시 반복' : '✔ 완료') : (w.nextLabel || '다음 단계 ▶');
       next.disabled = last && !w.loop;
+      box.dispatchEvent(new CustomEvent('ai-step', { bubbles: true, detail: i }));
     }
     next.addEventListener('click', function () { show(cur + 1 >= w.steps.length ? 0 : cur + 1); });
     box.querySelector('[data-act=reset]').addEventListener('click', function () { show(-1); });
@@ -322,6 +323,47 @@
         });
       });
     });
+    return box;
+  };
+
+  /* --- 합성곱: 커널을 한 칸씩 옮기기 --- */
+  W.conv = function (w) {
+    var P = [20, 20, 20, 220, 220, 220, 120, 120, 120], cur = 0, timer = null, box = el('div', 'w w-conv');
+    box.innerHTML = '<div class="w-title">📊 뒷줄 = 픽셀 밝기 · 앞줄 = 계산 결과</div><div class="s3d s3d-conv" data-o="view"></div>' +
+      '<div class="btn-row"><button type="button" class="btn" data-act="next" data-tap="커널 옮기기">커널 한 칸 옮기기 ▶</button><button type="button" class="btn ghost" data-act="auto">끝까지 자동</button><button type="button" class="btn ghost" data-act="reset">처음부터</button></div>' +
+      '<div class="result" data-o="read" aria-live="polite"></div>';
+    var host = box.querySelector('[data-o=view]'), read = box.querySelector('[data-o=read]'), next = box.querySelector('[data-act=next]'), auto = box.querySelector('[data-act=auto]'), sc = window.S3D && S3D.conv(host);
+    function sg(v) { return v < 0 ? '−' + -v : '' + v; }
+    function flat() { // 3D가 안 되는 기기: 평면 막대
+      host.classList.add('flat');
+      host.innerHTML = '<svg viewBox="0 0 400 210" role="img" aria-label="픽셀 밝기 막대와 합성곱 결과">' + P.map(function (v, i) { var h = 8 + v * .36; return '<rect x="' + (24 + i * 40) + '" y="' + (95 - h) + '" width="34" height="' + h + '" fill="rgb(' + v + ',' + v + ',' + v + ')" stroke="#6a7389"/><text x="' + (41 + i * 40) + '" y="108" font-size="11" text-anchor="middle">' + v + '</text>'; }).join('') +
+        '<rect x="' + (20 + (Math.max(1, cur) - 1) * 40) + '" y="4" width="122" height="108" fill="none" stroke="#0b7f7c" stroke-width="3" rx="4"/><line x1="60" x2="340" y1="172" y2="172" stroke="#6a7389"/>' +
+        P.map(function (_, c) { if (c < 1 || c > cur) return ''; var o = P[c + 1] - P[c - 1], h = Math.abs(o) * .2; return '<rect x="' + (24 + c * 40) + '" y="' + (o > 0 ? 172 - h : 172) + '" width="34" height="' + Math.max(2, h) + '" fill="' + (o < 0 ? '#e0265e' : '#0b7f7c') + '"/><text x="' + (41 + c * 40) + '" y="' + (o > 0 ? 168 - h : 168) + '" font-size="11" font-weight="700" text-anchor="middle">' + sg(o) + '</text>'; }).join('') + '</svg>';
+    }
+    function show(c) {
+      cur = c; if (sc) sc.at(c); else flat();
+      var a = P[c - 1], b = P[c], d = P[c + 1], o = d - a;
+      read.innerHTML = !c ? w.intro : '(−1)×' + a + ' + 0×' + b + ' + 1×' + d + ' = <b>' + sg(o) + '</b><br>' + (o > 0 ? '👉 <b>경계예요.</b> 오른쪽이 더 밝아서 양수가 나와요.' : o < 0 ? '👉 <b>경계예요.</b> 왼쪽이 더 밝아서 음수가 나와요.' : '밝기가 고르면 서로 지워져서 0이에요. 경계가 없어요.') + (c === 7 ? ' <b>(끝)</b>' : '');
+      next.disabled = auto.disabled = c >= 7; if (c >= 7) stop();
+    }
+    function stop() { clearInterval(timer); timer = null; auto.textContent = '끝까지 자동'; }
+    next.addEventListener('click', function () { stop(); show(Math.min(7, cur + 1)); });
+    auto.addEventListener('click', function () { if (timer) return stop(); auto.textContent = '⏸ 멈춤'; show(cur + 1); if (cur < 7) timer = setInterval(function () { show(cur + 1); }, 1500); });
+    box.querySelector('[data-act=reset]').addEventListener('click', function () { stop(); show(0); });
+    show(0);
+    return box;
+  };
+
+  /* --- 영상 = 사진 묶음 --- */
+  W.frames = function (w) {
+    var box = el('div', 'w w-frames');
+    box.innerHTML = '<div class="w-title">🎞️ 영상 = 시간 순서로 쌓은 사진</div><div class="s3d s3d-frames" data-o="view"></div><div class="lr-row c4" data-tap="사진 쌓아 보기">' + w.items.map(function (it, i) {
+      return '<button type="button" class="lr-btn" data-i="' + i + '"><span class="ic">' + it.icon + '</span><b>' + it.name + '</b></button>';
+    }).join('') + '</div><div class="result" data-o="read" aria-live="polite">' + w.intro + '</div>';
+    var host = box.querySelector('[data-o=view]'), sc = window.S3D && S3D.frames(host), btns = qsa('.lr-btn', box);
+    function flat(it) { host.classList.add('flat'); host.innerHTML = '<div class="gh">' + (it.pick ? '🎞️ → 🖼️' : it.n > 1 ? '🎞️' : '🖼️') + '<br><b>× ' + (it.pick || it.n) + '장</b></div>'; }
+    if (!sc) flat({ n: 1 });
+    btns.forEach(function (b) { b.addEventListener('click', function () { var it = w.items[+b.dataset.i]; btns.forEach(function (x) { x.classList.toggle('on', x === b); }); box.querySelector('[data-o=read]').innerHTML = it.text; if (sc) sc.show(it.n, !!it.pick); else flat(it); }); });
     return box;
   };
 
@@ -709,17 +751,23 @@
     var DEM = [{ n: '낮음', d: 0.3 }, { n: '보통', d: 0.8 }, { n: '높음(모내기)', d: 1.6 }];
     var RW = [0.05, 0.15, 0.3, 0.25, 0.15, 0.07, 0.03]; // 7일 예보 강수의 날짜별 배분
     var box = el('div', 'w');
+    box.classList.add('w-res');
     box.innerHTML =
       '<div class="btn-row" data-tap="상황 고르기">' + SC.map(function (c, i) { return '<button type="button" class="chip-btn" data-sc="' + i + '">' + c.n + '</button>'; }).join('') + '</div>' +
-      '<div class="res-grid"><div class="ctrl-list">' +
-      '<div class="ctrl-list" data-tap="값 직접 바꾸기">' +
-      '<div class="rng"><label>현재 저수율</label><input type="range" min="5" max="100" step="1" data-k="lvl"><output data-o="lvl"></output></div>' +
-      '<div class="rng"><label>7일 강수 예보</label><input type="range" min="0" max="400" step="5" data-k="rain"><output data-o="rain"></output></div>' +
-      '<div class="btn-row"><span class="small" style="font-weight:700">용수 수요</span>' + DEM.map(function (d, i) { return '<button type="button" class="chip-btn" data-dem="' + i + '">' + d.n + '</button>'; }).join('') + '</div></div>' +
+      '<div class="res-ctrl"><div class="res-vals" data-tap="값 직접 바꾸기">' +
+      '<div class="rng"><label>현재 저수율</label><input type="range" min="5" max="100" step="1" data-k="lvl" aria-label="현재 저수율"><output data-o="lvl"></output></div>' +
+      '<div class="rng"><label>7일 강수 예보</label><input type="range" min="0" max="400" step="5" data-k="rain" aria-label="7일 강수 예보"><output data-o="rain"></output></div>' +
+      '<div class="res-dem"><span>용수 수요</span><span class="btn-row">' + DEM.map(function (d, i) { return '<button type="button" class="chip-btn" data-dem="' + i + '">' + d.n + '</button>'; }).join('') + '</span></div></div>' +
       '<button class="btn" type="button" data-act="ai" data-tap="AI 예측·판단">🤖 AI 예측·판단</button></div>' +
-      '<div class="col"><svg class="res-svg" viewBox="0 0 400 225" data-o="svg" role="img" aria-label="14일 저수율 예측 그래프"></svg>' +
-      '<div class="small muted">실선 = 예측 저수율 · 연한 띠 = 예측 범위(불확실성) · 파란 막대 = 예보 강수</div></div>' +
-      '<div class="farm-acts" data-o="acts"></div></div>';
+      '<div class="res-view"><div class="s3d s3d-res" data-o="view"></div><div class="col"><svg class="res-svg" viewBox="0 0 400 225" data-o="svg" role="img" aria-label="14일 저수율 예측 그래프"></svg>' +
+      '<div class="small muted">실선 = 예측 저수율 · 연한 띠 = 예측 범위 · 파란 막대 = 예보 강수</div></div></div>' +
+      '<div class="farm-acts res-acts" data-o="acts"></div>';
+    var host = box.querySelector('[data-o=view]'), sc = window.S3D && S3D.reservoir(host);
+    if (!sc) box.querySelector('.res-view').classList.add('solo');   // 3D가 안 되면 그래프만 크게
+    function mark(d) { // 그래프 위에서 3D와 같은 날짜를 가리킴
+      var c = box.querySelector('[data-o=cur]'), r = sim(), k = Math.min(13, Math.floor(d)), v = r.mid[k] + (r.mid[k + 1] - r.mid[k]) * (d - k);
+      if (c) c.innerHTML = '<line x1="' + X(d) + '" x2="' + X(d) + '" y1="16" y2="205" stroke="#172033" stroke-width="1.2" opacity=".5"/><circle cx="' + X(d) + '" cy="' + Y(v) + '" r="6" fill="#e0265e" stroke="#fff" stroke-width="2"/>';
+    }
     function sim() {
       var k = 0.12, out = DEM[s.dem].d + 0.2, mid = [s.lvl], lo = [s.lvl], hi = [s.lvl], cin = 0, cout = 0, v = s.lvl, rain = [];
       for (var d = 1; d <= 14; d++) {
@@ -746,13 +794,14 @@
       g += '<circle cx="' + X(0) + '" cy="' + Y(s.lvl) + '" r="5" fill="#172033"/>';
       for (var d = 0; d <= 14; d += 2) g += '<text x="' + X(d) + '" y="220" text-anchor="middle" font-size="10" fill="#6a7389">' + (d === 0 ? '오늘' : d + '일') + '</text>';
       [0, 50, 100].forEach(function (v) { g += '<text x="34" y="' + (Y(v) + 3) + '" text-anchor="end" font-size="10" fill="#6a7389">' + v + '%</text>'; });
-      svg.innerHTML = g;
+      svg.innerHTML = g + '<g data-o="cur"></g>';
+      if (sc) sc.set({ lvl: s.lvl, rain: s.rain });
       box.querySelector('[data-o=lvl]').textContent = s.lvl + '%';
       box.querySelector('[data-o=rain]').textContent = s.rain + 'mm';
       box.querySelector('[data-k=lvl]').value = s.lvl; box.querySelector('[data-k=rain]').value = s.rain;
       qsa('[data-dem]', box).forEach(function (b) { b.classList.toggle('on', +b.dataset.dem === s.dem); });
       var acts = box.querySelector('[data-o=acts]');
-      if (!shown) { acts.innerHTML = '<div class="result">상황을 고르거나 값을 바꾼 뒤 <b>🤖 AI 예측·판단</b>을 눌러 보세요.</div>'; return; }
+      if (!shown) { acts.innerHTML = '<div class="result">상황을 고르거나 값을 바꾼 뒤 <b>🤖 AI 예측·판단</b>을 누르면 14일 동안의 물 높이를 미리 볼 수 있어요.</div>'; return; }
       var R = function (v) { return Math.round(v); };
       var peak = Math.max.apply(null, r.mid), hpk = Math.max.apply(null, r.hi), mn = Math.min.apply(null, r.mid), lmn = Math.min.apply(null, r.lo), a = [];
       if (hpk >= 100) {
@@ -770,7 +819,7 @@
     });
     qsa('input[type=range]', box).forEach(function (i) { i.addEventListener('input', function () { s[i.dataset.k] = +i.value; qsa('[data-sc]', box).forEach(function (x) { x.classList.remove('on'); }); draw(); }); });
     qsa('[data-dem]', box).forEach(function (b) { b.addEventListener('click', function () { s.dem = +b.dataset.dem; draw(); }); });
-    box.querySelector('[data-act=ai]').addEventListener('click', function () { shown = true; draw(); });
+    box.querySelector('[data-act=ai]').addEventListener('click', function () { shown = true; draw(); if (sc) sc.play(sim(), mark); });
     draw();
     return box;
   };
@@ -1120,6 +1169,13 @@
       body.appendChild(col);
     }
     sec.appendChild(body);
+    // html 안의 3D 칸(data-scene): 같은 슬라이드의 단계 버튼에 맞춰 움직임. 3D가 안 되면 안에 든 평면 그림을 그대로 둠
+    qsa('[data-scene]', body).forEach(function (h) {
+      var sc = window.S3D && S3D[h.dataset.scene] && S3D[h.dataset.scene](h);
+      if (!sc) { h.classList.add('flat'); return; }
+      qsa('svg', h).forEach(function (x) { x.remove(); });
+      body.addEventListener('ai-step', function (e) { sc.step(e.detail); });
+    });
     // 누르는 곳 번호 + 따라 해보기 바
     var taps = qsa('[data-tap]', sec);
     // 영상 슬라이드는 ‘영상 보기 → 볼 것 확인’ 순서로 번호를 매김

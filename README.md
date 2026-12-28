@@ -9,7 +9,7 @@ index.html            전체 회차 대시보드 (첫 화면)
 lesson.html           수업 페이지 (lesson.html?n=1 ~ 27)
 assets/style.css      디자인 (PC·태블릿·모바일 대응)
 assets/app.js         슬라이드 엔진 + 실습 위젯
-assets/scene3d.js     3D 장면 (7-6 경사 하강법, 22-4 스마트팜 온실) — 외부 라이브러리 없이 WebGL2
+assets/scene3d.js     3D 장면 (6-6 신경망, 7-6 경사 하강법, 14-5 합성곱, 16-3 영상 = 사진 묶음, 22-4 스마트팜 온실, 22-7 저수지) — 외부 라이브러리 없이 WebGL2
 assets/data/
   course.js           강의 제목, 파트 설명
   part1.js            Ⅰ 개요   1~5회차
