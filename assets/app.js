@@ -282,6 +282,49 @@
     return box;
   };
 
+  /* --- 경사 하강법: 산골짜기에서 공 굴리기 (3D, 안 되는 기기는 단면 그림) --- */
+  function slopeFlat(host) {
+    var D = window.S3D ? S3D.SLOPE : null; if (!D) return null;
+    var X = function (x) { return 200 + x * 52; }, Y = function (x) { return 185 - D.loss(x, 0) * 30; }, pts = [];
+    for (var i = -33; i <= 33; i++) pts.push(X(i / 10).toFixed(1) + ',' + Y(i / 10).toFixed(1));
+    host.classList.add('flat');
+    host.innerHTML = '<svg viewBox="0 0 400 210" role="img" aria-label="골짜기 단면에서 공이 내려가는 그림"><polygon points="' + pts.join(' ') + ' ' + X(3.3) + ',210 ' + X(-3.3) + ',210" fill="#8fce62"/><polyline points="' + pts.join(' ') + '" fill="none" stroke="#4d8f3d" stroke-width="3"/><text x="200" y="203" text-anchor="middle" font-size="12" fill="#23421c">🚩 손실이 가장 작은 곳</text><g></g></svg>';
+    var g = host.querySelector('g'), timer = null;
+    function draw(tr) { g.innerHTML = tr.map(function (p, i) { var l = i === tr.length - 1; return '<circle cx="' + X(p[0]) + '" cy="' + (Y(p[0]) - (l ? 10 : 0)) + '" r="' + (l ? 10 : 3) + '" fill="' + (l ? '#ef3b4e' : '#fff') + '"/>'; }).join(''); }
+    draw([D.start]);
+    return {
+      run: function (lr, step) {
+        clearInterval(timer); var tr = [D.start], n = 0; draw(tr);
+        timer = setInterval(function () {
+          var p = D.next(tr[tr.length - 1], lr), out = Math.abs(p[0]) > D.edge; tr.push(p); n++; if (!out) draw(tr);
+          var end = out || n >= D.steps; if (end) clearInterval(timer);
+          step(n, D.loss(p[0], p[1]), end, out);
+        }, 400);
+      }
+    };
+  }
+  W.slope = function (w) {
+    var box = el('div', 'w w-slope');
+    box.innerHTML = '<div class="w-title">🏔️ 산의 높이 = 손실 · 공의 위치 = 가중치</div><div class="s3d s3d-slope" data-o="view"></div>' +
+      '<div class="lr-row" data-tap="' + (w.tap || '학습률 골라 공 굴리기') + '">' + w.items.map(function (it, i) {
+        return '<button type="button" class="lr-btn" data-i="' + i + '"><span class="ic">' + it.icon + '</span><b>' + it.name + '</b><small>학습률 ' + it.lr + '</small></button>';
+      }).join('') + '</div><div class="result" data-o="read" aria-live="polite">' + w.intro + '</div>';
+    var host = box.querySelector('[data-o=view]'), read = box.querySelector('[data-o=read]'), btns = qsa('.lr-btn', box);
+    var sc = (window.S3D && S3D.slope(host)) || slopeFlat(host);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var it = w.items[+b.dataset.i];
+        btns.forEach(function (x) { x.classList.toggle('on', x === b); });
+        read.innerHTML = '출발! 발밑의 기울기를 재고 한 걸음씩 움직여요.';
+        if (sc) sc.run(it.lr, function (n, l, end, out) {
+          read.innerHTML = end ? '<b>' + it.icon + ' ' + (out ? n + '걸음 만에 산 밖으로 튕겨 나갔어요' : n + '걸음 뒤 손실 ' + l.toFixed(2)) + '</b> — ' + it.text : n + '걸음 · 손실 <b>' + l.toFixed(2) + '</b>';
+          if (end) b.querySelector('small').innerHTML = out ? '산 밖으로!' : n + '걸음 뒤 ' + l.toFixed(2);
+        });
+      });
+    });
+    return box;
+  };
+
   /* --- 과적합 / 과소적합 --- */
   W.fit = function (w) {
     var R = rng(7), f = function (x) { return 0.5 + 0.32 * Math.sin(2 * Math.PI * x); };
@@ -622,16 +665,21 @@
   W.farm = function () {
     var s = { temp: 33, soil: 25, hum: 88 };
     var box = el('div', 'w');
-    box.innerHTML = '<div class="farm-grid"><div class="ctrl-list"><div class="w-title">🌡️ 센서 값 (슬라이더로 바꿔 보기)</div><div class="ctrl-list" data-tap="센서 값 바꾸기">' +
+    box.innerHTML = '<div class="farm-grid"><div class="s3d s3d-farm" data-o="view"></div><div class="col"><div class="w-title">🌡️ 센서 값 (슬라이더로 바꿔 보기)</div><div class="ctrl-list" data-tap="센서 값 바꾸기">' +
       '<div class="rng"><label>온도</label><input type="range" min="0" max="45" step="1" data-k="temp"><output data-o="temp"></output></div>' +
       '<div class="rng"><label>토양 수분</label><input type="range" min="0" max="100" step="1" data-k="soil"><output data-o="soil"></output></div>' +
       '<div class="rng"><label>공기 습도</label><input type="range" min="10" max="100" step="1" data-k="hum"><output data-o="hum"></output></div></div>' +
-      '<div class="gh" data-o="gh">🏠</div><button class="btn" type="button" data-act="ai" data-tap="자동 제어 판단 실행">🤖 자동 제어 판단</button></div>' +
-      '<div class="col"><div class="w-title">자동 제어 판단 결과</div><div class="farm-acts" data-o="acts"><div class="result">센서 값을 확인하고 <b>자동 제어 판단</b>을 눌러 보세요.</div></div></div></div>';
+      '<button class="btn" type="button" data-act="ai" data-tap="자동 제어 판단 실행">🤖 자동 제어 판단</button>' +
+      '<div class="farm-acts" data-o="acts"><div class="result">센서 값을 확인하고 <b>자동 제어 판단</b>을 누르면 온실 장치가 움직여요.</div></div></div></div>';
+    var host = box.querySelector('[data-o=view]'), sc = window.S3D && S3D.farm(host);
+    if (!sc) { host.classList.add('flat'); host.innerHTML = '<div class="gh" data-o="gh">🏠</div>'; }
     function units(k) { return k === 'temp' ? '℃' : '%'; }
-    function sync() { ['temp', 'soil', 'hum'].forEach(function (k) { box.querySelector('[data-k=' + k + ']').value = s[k]; box.querySelector('[data-o=' + k + ']').textContent = s[k] + units(k); }); }
+    function sync() { ['temp', 'soil', 'hum'].forEach(function (k) { box.querySelector('[data-k=' + k + ']').value = s[k]; box.querySelector('[data-o=' + k + ']').textContent = s[k] + units(k); }); if (sc) sc.env(s); }
     function decide() {
-      var a = [];
+      var a = [], d = {};   // d = 3D 온실에서 움직일 장치
+      if (s.temp >= 35) { d.fog = 1; d.shade = 1; } else if (s.temp > 28) { d.vent = 1; d.shade = 0.5; } else if (s.temp < 10) { d.therm = 1; d.heat = 1; }
+      if (s.soil < 30) d.drip = 1; else if (s.soil > 80) d.drain = 1;
+      if (s.hum > 85) d.fan = 1; else if (s.hum < 40) d.fog = 1;
       if (s.temp >= 35) a.push(['🚨', '고온 경고 · 포그(안개) 냉방 + 차광막', '35℃ 이상은 작물이 심한 스트레스를 받아요.', 'alert']);
       else if (s.temp > 28) a.push(['🏠', '천창(환기창) 열기 · 차광막 50%', '토마토 적정 온도(낮 20~28℃)보다 높아요.', '']);
       else if (s.temp < 10) a.push(['🔥', '보온 커튼 닫기 · 난방기 가동', '10℃ 미만이면 생육이 멈추고 냉해 위험이 있어요.', 'alert']);
@@ -640,7 +688,7 @@
       if (s.hum > 85) a.push(['🌀', '환기팬 가동 · 제습', '습도가 높으면 잿빛곰팡이병 같은 병이 잘 생겨요.', '']);
       else if (s.hum < 40) a.push(['💨', '가습(포그) 짧게 가동', '너무 건조하면 잎이 시들고 기공이 닫혀요.', '']);
       if (!a.length) a.push(['✅', '현재 상태 유지', '모든 값이 적정 범위예요. 계속 지켜봐요.', 'good']);
-      box.querySelector('[data-o=gh]').textContent = a.some(function (x) { return x[3] === 'alert'; }) ? '🏠⚠️' : a[0][3] === 'good' ? '🏠🌱' : '🏠⚙️';
+      if (sc) sc.dev(d); else box.querySelector('[data-o=gh]').textContent = a.some(function (x) { return x[3] === 'alert'; }) ? '🏠⚠️' : a[0][3] === 'good' ? '🏠🌱' : '🏠⚙️';
       box.querySelector('[data-o=acts]').innerHTML = a.map(function (x) { return '<div class="farm-act ' + x[3] + '"><span class="ic">' + x[0] + '</span><span><b>' + x[1] + '</b>' + x[2] + '</span></div>'; }).join('') +
         '<div class="small muted">※ 교육용 규칙 예시예요. 실제 스마트팜은 작물·생육 단계별 기준과 학습된 예측 모델을 함께 사용해요.</div>';
     }
@@ -973,7 +1021,7 @@
     var tx = null, ty = 0;
     document.addEventListener('touchstart', function (e) {
       if (!document.body.classList.contains('present') || e.touches.length !== 1) { tx = null; return; }
-      if (e.target.closest('input, textarea, .px-grid, iframe, .tok-in')) { tx = null; return; }
+      if (e.target.closest('input, textarea, .px-grid, iframe, .tok-in, .s3d canvas')) { tx = null; return; }
       tx = e.touches[0].clientX; ty = e.touches[0].clientY;
     }, { passive: true });
     document.addEventListener('touchend', function (e) {
@@ -1079,6 +1127,12 @@
       body.classList.add('has-video');
       var isV = function (t) { return /youtu/.test(t.getAttribute('href') || ''); };
       taps = taps.filter(isV).concat(taps.filter(function (t) { return !isV(t); }));
+    }
+    // after: true → 왼쪽 열에 있어도 오른쪽 활동을 마친 뒤에 하는 활동 (번호와 휴대폰 순서가 뒤로 감)
+    if (leftW.some(function (w) { return w.after; })) {
+      body.classList.add('left-last');
+      var isL = function (t) { return !!t.closest('.col.prose'); };
+      taps = taps.filter(function (t) { return !isL(t); }).concat(taps.filter(isL));
     }
     if (taps.length || s.activity) {
       taps.forEach(function (t, j) { t.setAttribute('data-tapn', j + 1); });

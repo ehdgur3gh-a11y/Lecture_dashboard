@@ -693,3 +693,35 @@ body.present.idle { cursor: none; }
   .nx-link { display: inline-block; margin: 6px 0 0; }
 }
 .prose .formula { font-family: var(--font); letter-spacing: 0; }
+
+/* 3D 장면 (assets/scene3d.js) */
+.s3d { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: .7em; background: linear-gradient(#cfe6ff, #f2f8ff); }
+.s3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.s3d.drag canvas { cursor: grabbing; }
+.s3d-slope { height: 16.5em; }
+.s3d-farm { height: 27em; }
+.s3d-lab { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .25s; white-space: nowrap; font-size: .8em; font-weight: 800; line-height: 1.3; padding: .15em .6em; border-radius: 999px; background: rgba(23, 32, 51, .86); color: #fff; }
+.s3d-lab.on { opacity: 1; }
+.s3d-lab.val { background: #c81e3c; font-variant-numeric: tabular-nums; }
+.s3d.flat { display: grid; place-items: center; }
+.s3d.flat svg { width: 100%; height: 100%; display: block; }
+.lr-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; }
+.lr-btn { display: grid; grid-template-columns: auto 1fr; column-gap: .5em; align-items: center; text-align: left; border: 1.5px solid var(--line); background: var(--surface); border-radius: .7em; padding: .4em .7em; line-height: 1.3; }
+.lr-btn .ic { font-size: 1.5em; grid-row: span 2; }
+.lr-btn b { font-size: .95em; }
+.lr-btn small { color: var(--ink-2); font-size: .8em; font-variant-numeric: tabular-nums; }
+.lr-btn:hover, .lr-btn.on { border-color: var(--pc); }
+.lr-btn.on { background: var(--pc-soft); }
+.w-slope .result { min-height: 4.4em; }
+@media (max-width: 859px) {
+  .s3d-farm { height: 18em; }
+  .slide-body.left-last > .col { display: contents; }
+  .slide-body.left-last > .col.prose > .w { order: 2; }
+  .slide-body.left-last > .col:not(.prose) > * { order: 1; }
+}
+@media (max-width: 600px) {
+  .s3d-slope { height: 14em; }
+  .s3d-farm { height: 16em; }
+  .lr-btn { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: .5em .3em; }
+  .lr-btn .ic { grid-row: auto; }
+}
