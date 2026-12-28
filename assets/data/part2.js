@@ -155,7 +155,7 @@ window.LESSONS.push(
         '<div class="cards c3">' +
         '<div class="card accent"><span class="ic">🎯</span><h4>① 순전파</h4><p>입력 → <b>예측</b></p></div>' +
         '<div class="card accent"><span class="ic">📏</span><h4>② 손실</h4><p>예측과 정답의 <b>차이</b></p></div>' +
-        '<div class="card accent"><span class="ic">🔧</span><h4>③ 역전파</h4><p>차이를 줄이도록 <b>가중치 수정</b></p></div></div>',
+        '<div class="card accent"><span class="ic">🔧</span><h4>③ 역전파·수정</h4><p>가중치마다 <b>오차에 대한 책임</b>을 구해 조금씩 수정</p></div></div>',
       widget: {
         type: 'steps', flow: true, loop: true, arrow: '↻',
         steps: [
@@ -240,7 +240,7 @@ window.LESSONS.push(
       kicker: 'VIDEO', title: '영상으로 만나는 AI의 학습', min: 4, minText: '약 4분 (영상)',
       html:
         '<p class="lead">챗GPT 같은 AI도 처음에는 엉터리로 답해요. <b>무엇을 고치며</b> 나아지는지 찾아보세요.</p>' +
-        '<p class="muted small" style="margin:0">출처: 3Blue1Brown 한국어 · 처음~3:20 구간<br>‘역전파’는 오늘 뒤에서 배워요. 지금은 이름만 들어 두세요.</p>',
+        '<p class="muted small" style="margin:0">출처: 3Blue1Brown 한국어 · 처음~3:20 구간<br>‘역전파’는 지난 시간에 만난 말이에요. 오늘 뒤에서 더 자세히 배워요.</p>',
       layout: 'split-r',
       widget: [
         { type: 'video', url: 'https://youtu.be/HnvitMTkXro', end: 200, title: 'LLM 설명 (요약버전)', file: 'part2.js' },
@@ -341,7 +341,7 @@ window.LESSONS.push(
           steps: [
             { icon: '🐢', title: '학습률 0.1', body: 'w₂ = −0.6 − 0.1 × (−0.236) ≈ <b>−0.58</b>. 변화가 작아 느려요.' },
             { icon: '🚶', title: '학습률 1', body: 'w₂ = −0.6 − 1 × (−0.236) ≈ <b>−0.36</b>' },
-            { icon: '🏃', title: '학습률 2.5', body: 'w₂ = −0.6 + 0.59 ≈ <b>−0.01</b>. 다음 장(7-8) 시뮬레이터가 쓰는 학습률이에요.' },
+            { icon: '🏃', title: '학습률 2.5', body: 'w₂ = −0.6 + 0.59 ≈ <b>−0.01</b>. 다음 장(7-8) 시뮬레이터가 쓰는 학습률이에요. 앞 장의 산에서는 2.1도 너무 컸지만, 알맞은 학습률은 문제마다 달라서 여기서는 2.5도 괜찮아요.' },
             { icon: '✅', title: '함께 수정', body: '학습률 2.5로 w₁, w₂, b를 함께 고치면 예측 0.354 → <b>0.770</b>, 손실 0.417 → <b>0.053</b>. 다음 장 [② 역전파 학습]으로 확인해요.' }
           ]
         },
@@ -384,7 +384,7 @@ window.LESSONS.push(
     {
       kicker: 'PROJECT', title: '프로젝트 연결: 내 웹사이트 속 AI는 무엇을 배울까?', min: 4,
       html:
-        '<p class="lead">학기말 <b>개인 웹사이트</b>에 AI 결과물을 넣으려면, 문제를 <b>입력 · 정답 · 출력 · 손실</b>로 정리해 보면 AI가 무엇을 배워야 하는지 분명해져요. 모델을 직접 만들지 않아도 괜찮아요.</p>' +
+        '<p class="lead">학기말 <b>개인 웹사이트</b>에 넣을 AI 결과물을 생각하며, 문제를 <b>입력 · 정답 · 출력 · 손실</b>로 정리해 보세요. AI가 무엇을 배워야 하는지 분명해져요. 모델을 직접 만들지 않아도 괜찮아요.</p>' +
         '<div class="panel"><h3>✍️ 개인 활동 (3분)</h3><p style="margin:0">전공·생활의 문제 하나를 골라 <b>입력 · 정답 · 출력 · 손실 함수</b>를 적고, 왜 그 손실 함수인지 이유도 쓰세요. 8회차에 이어 써요.</p></div>',
       widget: {
         type: 'reveal', cols: 3,
@@ -868,7 +868,7 @@ window.LESSONS.push(
         {
           type: 'reveal', left: true, cols: 1, hint: '영상을 본 뒤 눌러서 확인 👆', tap: '볼 것 확인',
           items: [
-            { icon: '📶', front: '세 단계는 무엇이 다른가요?', back: '<b>답변형 AI</b>는 물으면 답하고, <b>워크플로우</b>는 <b>사람이 정한 순서</b>대로 움직이고(일정 등록도 가능), <b>에이전트</b>는 목표를 받아 <b>다음 할 일을 스스로</b> 정해요.' },
+            { icon: '📶', front: '세 단계는 무엇이 다른가요?', back: '<b>답변형 AI</b>는 물으면 답하고, <b>워크플로우</b>는 <b>사람이 정한 순서</b>대로 움직이고(일정 등록도 가능), <b>에이전트</b>는 목표를 받아 <b>다음 할 일을 스스로</b> 정해요. 행동까지 해도 순서가 미리 정해져 있으면 워크플로우예요.' },
             { icon: '🔁', front: '에이전트가 반복하는 세 가지는?', back: '<b>추론 → 행동 → 개선</b>이에요. 결과가 별로면 방법을 바꿔 다시 해요. 단, 결제나 전송처럼 <b>되돌리기 어려운 일은 사람이 확인</b>해야 해요.' }
           ]
         }

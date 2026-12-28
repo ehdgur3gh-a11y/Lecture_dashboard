@@ -344,6 +344,7 @@
       cur = c; if (sc) sc.at(c); else flat();
       var a = P[c - 1], b = P[c], d = P[c + 1], o = d - a;
       read.innerHTML = !c ? w.intro : '(−1)×' + a + ' + 0×' + b + ' + 1×' + d + ' = <b>' + sg(o) + '</b><br>' + (o > 0 ? '👉 <b>경계예요.</b> 오른쪽이 더 밝아서 양수가 나와요.' : o < 0 ? '👉 <b>경계예요.</b> 왼쪽이 더 밝아서 음수가 나와요.' : '밝기가 고르면 서로 지워져서 0이에요. 경계가 없어요.') + (c === 7 ? ' <b>(끝)</b>' : '');
+      next.textContent = c ? '커널 한 칸 옮기기 ▶' : '첫 자리 계산하기 ▶';
       next.disabled = auto.disabled = c >= 7; if (c >= 7) stop();
     }
     function stop() { clearInterval(timer); timer = null; auto.textContent = '끝까지 자동'; }
@@ -647,7 +648,7 @@
       box.querySelector('[data-o=main]').innerHTML = frame(cur);
       qsa('[data-f]', box).forEach(function (s) { s.classList.toggle('on', +s.dataset.f === cur); });
       qsa('[data-fps]', box).forEach(function (b) { b.classList.toggle('on', +b.dataset.fps === fps); });
-      box.querySelector('[data-o=read]').innerHTML = '프레임 ' + (cur + 1) + ' / ' + F + ' · 1초에 <b>' + fps + '장</b> 넘기는 중 ' + (fps <= 2 ? '→ 뚝뚝 끊겨 보여요' : fps >= 12 ? '→ 초당 프레임 수가 충분하면 연속 동작으로 지각돼요.' : '→ 조금씩 자연스러워져요');
+      box.querySelector('[data-o=read]').innerHTML = '프레임 ' + (cur + 1) + ' / ' + F + ' · 1초에 <b>' + fps + '장</b> 넘기는 중 ' + (fps <= 2 ? '→ 뚝뚝 끊겨 보여요' : fps >= 12 ? '→ 충분히 빨라서 움직이는 것처럼 보여요' : '→ 조금씩 자연스러워져요');
     }
     function play() {
       clearInterval(timer);
@@ -729,7 +730,7 @@
       else if (s.soil > 80) a.push(['⛔', '관수 중지 · 배수 확인', '물이 너무 많으면 뿌리가 숨을 못 쉬어요.', 'alert']);
       if (s.hum > 85) a.push(['🌀', '환기팬 가동 · 제습', '습도가 높으면 잿빛곰팡이병 같은 병이 잘 생겨요.', '']);
       else if (s.hum < 40) a.push(['💨', '가습(포그) 짧게 가동', '너무 건조하면 잎이 시들고 기공이 닫혀요.', '']);
-      if (!a.length) a.push(['✅', '현재 상태 유지', '모든 값이 적정 범위예요. 계속 지켜봐요.', 'good']);
+      if (!a.length) a.push(['✅', '현재 상태 유지', '장치를 움직일 기준을 넘은 값이 없어요. 계속 지켜봐요.', 'good']);
       if (sc) sc.dev(d); else box.querySelector('[data-o=gh]').textContent = a.some(function (x) { return x[3] === 'alert'; }) ? '🏠⚠️' : a[0][3] === 'good' ? '🏠🌱' : '🏠⚙️';
       box.querySelector('[data-o=acts]').innerHTML = a.map(function (x) { return '<div class="farm-act ' + x[3] + '"><span class="ic">' + x[0] + '</span><span><b>' + x[1] + '</b>' + x[2] + '</span></div>'; }).join('') +
         '<div class="small muted">※ 교육용 규칙 예시예요. 실제 스마트팜은 작물·생육 단계별 기준과 학습된 예측 모델을 함께 사용해요.</div>';
@@ -769,14 +770,14 @@
       if (c) c.innerHTML = '<line x1="' + X(d) + '" x2="' + X(d) + '" y1="16" y2="205" stroke="#172033" stroke-width="1.2" opacity=".5"/><circle cx="' + X(d) + '" cy="' + Y(v) + '" r="6" fill="#e0265e" stroke="#fff" stroke-width="2"/>';
     }
     function sim() {
-      var k = 0.12, out = DEM[s.dem].d + 0.2, mid = [s.lvl], lo = [s.lvl], hi = [s.lvl], cin = 0, cout = 0, v = s.lvl, rain = [];
+      var k = 0.12, out = DEM[s.dem].d + 0.2, mid = [s.lvl], lo = [s.lvl], hi = [s.lvl], cin = 0, cout = 0, v = s.lvl, rain = [], top = s.lvl;
       for (var d = 1; d <= 14; d++) {
         var r = d <= 7 ? s.rain * RW[d - 1] : 0; rain.push(r);
         var inflow = d >= 2 && d <= 8 ? s.rain * RW[d - 2] * k : 0; // 비가 온 다음 날 유입
         v = Math.max(0, v + inflow - out); cin += inflow; cout += out;
-        mid.push(v); hi.push(Math.min(118, v + cin * 0.35 + cout * 0.2)); lo.push(Math.max(0, v - cin * 0.35 - cout * 0.2));
+        top = Math.max(top, v + cin * 0.35 + cout * 0.2); mid.push(v); hi.push(Math.min(118, v + cin * 0.35 + cout * 0.2)); lo.push(Math.max(0, v - cin * 0.35 - cout * 0.2));
       }
-      return { mid: mid, lo: lo, hi: hi, rain: rain };
+      return { mid: mid, lo: lo, hi: hi, rain: rain, top: top };
     }
     var X = function (d) { return 40 + d * 24.5; }, Y = function (v) { return 205 - Math.min(v, 118) / 120 * 190; };
     function draw() {
@@ -804,8 +805,9 @@
       if (!shown) { acts.innerHTML = '<div class="result">상황을 고르거나 값을 바꾼 뒤 <b>🤖 AI 예측·판단</b>을 누르면 14일 동안의 물 높이를 미리 볼 수 있어요.</div>'; return; }
       var R = function (v) { return Math.round(v); };
       var peak = Math.max.apply(null, r.mid), hpk = Math.max.apply(null, r.hi), mn = Math.min.apply(null, r.mid), lmn = Math.min.apply(null, r.lo), a = [];
-      if (hpk >= 100) {
-        a.push(['🚨', '홍수 대비 · 사전 방류 권고', '예측 최고 ' + R(Math.min(peak, 118)) + '% (최악 ' + R(hpk) + '%). 비가 오기 전에 저수율을 약 ' + Math.max(40, R(s.lvl - (hpk - 88))) + '%까지 미리 낮춰 빈 공간을 확보하세요.', 'alert']);
+      if (hpk >= 100 && s.rain > 0) {
+        var goal = Math.max(40, R(s.lvl - (r.top - 88)));
+        a.push(['🚨', '홍수 대비 · 사전 방류 권고', '예측 최고 ' + R(Math.min(peak, 118)) + '% (최악 ' + R(hpk) + '%). 비가 오기 전에 저수율을 약 ' + goal + '%까지 미리 낮춰 빈 공간을 확보하세요.' + (r.top - (s.lvl - goal) >= 100 ? ' 그래도 넘칠 수 있으니 비가 오는 동안에도 방류가 필요해요.' : ''), 'alert']);
         a.push(['📢', '하류 지역에 방류 사전 알림', '갑작스러운 방류는 하류 농경지·마을 침수 위험이 있어요.', '']);
       } else if (peak >= 90) a.push(['⚠️', '수위 상승 주의 · 방류 준비', '예측 최고 ' + R(peak) + '%. 제방과 물넘이(여수로)를 점검하고 예보를 계속 확인하세요.', '']);
       if (mn < 20 || lmn < 12) a.push(['🚨', '심각 가뭄 대비 · 비상 용수 확보', '예측 최저 ' + R(mn) + '% (최악 ' + R(lmn) + '%). 관정·하천 양수 등 대체 용수를 준비하고, 급수 순서(작물 우선순위)를 정하세요.', 'alert']);
@@ -844,7 +846,7 @@
     var total = (w.def || (w.minutes || [5])[0]) * 60, left = total, t = null;
     var box = el('div', 'w');
     box.innerHTML = '<div class="btn-row" data-tap="발표 시간 고르기">' + (w.minutes || [3, 5, 7, 10]).map(function (m) { return '<button type="button" class="chip-btn" data-m="' + m + '">' + m + '분</button>'; }).join('') + '</div>' +
-      '<div class="timer-face">00:00</div><div class="btn-row"><button class="btn" type="button" data-act="go" data-tap="시작 / 멈춤">▶ 시작</button><button class="btn ghost" type="button" data-act="reset">↺ 다시</button><span class="small muted">남은 1분이 되면 주황색, 끝나면 빨간색으로 바뀝니다.</span></div>';
+      '<div class="timer-face">00:00</div><div class="btn-row"><button class="btn" type="button" data-act="go" data-tap="시작 / 멈춤">▶ 시작</button><button class="btn ghost" type="button" data-act="reset">↺ 다시</button><span class="small muted">1분 남으면 주황색, 끝나면 빨간색으로 바뀌어요.</span></div>';
     var face = box.querySelector('.timer-face'), go = box.querySelector('[data-act=go]');
     function fmt(s) { var m = Math.floor(Math.abs(s) / 60), x = Math.abs(s) % 60; return (s < 0 ? '+' : '') + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
     function render() {
@@ -983,11 +985,13 @@
     }
     function fitSlide(sec, floor) {
       var body = sec.querySelector('.slide-body'); if (!body || !sec.offsetWidth) return;   // 숨은 슬라이드는 넘길 때(go) 맞춤
-      sec.style.removeProperty('--fit');
+      sec.style.removeProperty('--fit'); body.style.overflowY = '';
       if (getComputedStyle(sec).aspectRatio === 'auto') return;
+      body.style.overflowY = 'hidden';   // 재는 동안 스크롤 막대가 폭을 줄이지 않게
       var step = growStep(sec, body), min = Math.round((floor || 0.82) * 50);   // 2%씩 줄이기
       if (step > 50) sec.style.setProperty('--fit', (step / 50).toFixed(2));
       while (step > min && body.scrollHeight > body.clientHeight + 1) { step--; sec.style.setProperty('--fit', (step / 50).toFixed(2)); }
+      if (body.scrollHeight > body.clientHeight + 2) body.style.overflowY = '';   // 정말 넘칠 때만 스크롤
     }
     function fitAll() { qsa('.slide', deck).forEach(function (s) { fitSlide(s, 0.78); }); }
     fitAll();
@@ -997,6 +1001,12 @@
       document.fonts.ready.then(refit);
       // 한글 글꼴은 여러 조각으로 나뉘어 늦게 도착하기도 함 → 도착할 때마다 다시 맞춤
       if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { clearTimeout(fitT); fitT = setTimeout(refit, 60); });
+    }
+    if (window.ResizeObserver) {
+      var late = new ResizeObserver(function (es) {
+        es.forEach(function (e) { var b = e.target.parentNode, sec = b && b.closest && b.closest('.slide'); if (sec && sec.offsetWidth && b.scrollHeight > b.clientHeight + 1) requestAnimationFrame(function () { fitSlide(sec, 0.78); }); });
+      });
+      qsa('.slide-body', deck).forEach(function (b) { [].forEach.call(b.children, function (c) { late.observe(c); }); });
     }
     window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(refit, 150); });
     deck.addEventListener('click', function (e) { var sec = e.target.closest('.slide'); if (sec) setTimeout(function () { fitSlide(sec, 0.78); }, 30); });
