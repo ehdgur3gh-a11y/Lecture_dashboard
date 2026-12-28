@@ -4,6 +4,7 @@
    S3D.farm(칸)  : 22회차 스마트팜 온실
    S3D.reservoir(칸) : 22회차 저수지 단면   S3D.conv(칸) : 14회차 합성곱
    S3D.net(칸) : 6회차 신경망             S3D.frames(칸) : 16회차 영상 = 사진 묶음
+   S3D.shots(칸) : 5회차 사진 찍은 위치    S3D.rgb(칸) : 14회차 색 세 장    S3D.film(칸) : 17회차 카메라 움직임
    WebGL2가 안 되는 기기에서는 null을 돌려줌 → app.js가 평면 그림을 대신 보여 줌
    ========================================================= */
 (function () {
@@ -578,5 +579,128 @@
     return { show: function (count, p) { if (count > shown && !p) { shown = Math.min(shown, count); } n = count; pick = p ? 1 : 0; st.wake(); }, stage: st };
   }
 
-  window.S3D = { slope: slope, farm: farm, reservoir: reservoir, conv: conv, net: net, frames: frames, SLOPE: SLOPE, CONV: CONV };
+  // 토마토 한 포기 (5회차·17회차에서 함께 씀)
+  function tomato(rd, n) {
+    var g = [], h = 1.35; put(g, cyl(.035, .028, h, 5, hex('#4f7f3a')), T(0, 0, 0)); put(g, cyl(.018, .018, h + .15, 4, hex('#b08a5b')), T(.07, 0, 0));
+    for (var i = 0; i < 9; i++) { var a = i * 2.4 + rd(), y = .22 + i * .13, r = .27 - i * .012; put(g, ball(.2 - i * .008, n, i % 2 ? hex('#4caf50') : hex('#358c40'), .38), M(T(0, y, 0), RY(a), RZ(-.35), T(r, 0, 0))); }
+    for (i = 0; i < 6; i++) { a = i * 2.1 + .5; put(g, ball(.085, n, i === 4 ? hex('#f0a13a') : hex('#e23b36')), T(Math.sin(a) * .24, .35 + i * .13, Math.cos(a) * .24)); }
+    return g;
+  }
+
+  /* =========================================================
+     5회차: 데이터의 대표성 — 사진을 찍은 위치가 고르게 퍼졌는지
+     ========================================================= */
+  function shots(host) {
+    var st = Stage(host, { label: '토마토 한 포기를 둘러싼 투명한 반구 위에 사진을 찍은 위치를 작은 카메라로 나타낸 3D 그림', yaw: .45, pitch: .4, dist: 13, fov: .42, target: [0, 1.16, 0], radius: 5, sun: [.4, 1, .5], aspect: 1.6 });
+    if (!st) return null;
+    var RAD = 2.75, CY = .45, N = 60, g = [], rd = rand(5), i, k;
+    put(g, cyl(3.15, 3.15, .12, 48, hex('#a9cc7a')), T(0, -.12, 0)); put(g, cyl(.42, .5, .45, 16, hex('#c8693f')), T(0, 0, 0)); put(g, cyl(.45, .45, .03, 16, hex('#6b4a32')), T(0, .44, 0));
+    put(g, tomato(rd, 9), M(T(0, .45, 0), S(1.15))); var base = st.mesh(g);
+    g = []; function arc(f, n, a, b) { for (var j = 0; j < n; j++) { var p = f(a + (b - a) * j / n), q = f(a + (b - a) * (j + 1) / n), d = sub(q, p), l = Math.hypot(d[0], d[1], d[2]); put(g, cyl(.012, .012, l, 4), M(T(p[0], p[1], p[2]), RY(Math.atan2(-d[2], d[0])), RZ(-Math.acos(clamp(d[1] / l, -1, 1))))); } }
+    function at(az, el, r) { return [Math.sin(az) * Math.cos(el) * r, CY + Math.sin(el) * r, Math.cos(az) * Math.cos(el) * r]; }
+    for (i = 0; i < 8; i++) (function (az) { arc(function (e) { return at(az, e, RAD); }, 10, 0, Math.PI / 2); })(i * Math.PI / 4);
+    [.02, .5, 1].forEach(function (e) { arc(function (a) { return at(a, e, RAD); }, 36, 0, Math.PI * 2); }); var dome = st.mesh(g);
+    g = []; put(g, box(.34, .23, .15), T(0, 0, 0)); put(g, box(.13, .07, .1), T(0, .15, 0)); put(g, cyl(.085, .1, .13, 12, hex('#2b3340')), M(T(0, 0, -.06), RX(-Math.PI / 2))); var cam = st.mesh(g), rod = st.mesh(cyl(.022, .022, 1, 6));
+    var SUN = hex('#ffc62e'), CLOUD = hex('#b9c4d6'), EVE = hex('#8a6cf0'), sets = [[], []];
+    for (i = 0; i < N; i++) {
+      sets[0].push([-.05 + (i % 10 - 4.5) * .125 + (rd() - .5) * .07, .16 + Math.floor(i / 10) * .14 + (rd() - .5) * .06, SUN]);
+      sets[1].push([i * 2.39996, Math.asin(.06 + .9 * (i + .5) / N), [SUN, CLOUD, EVE][i % 3]]);
+    }
+    // 새 사진: 저녁에 찍은 사진 한 장의 바로 옆 자리
+    var near = sets[1].filter(function (p) { return p[2] === EVE; }).map(function (p) { return [Math.abs(Math.atan2(Math.sin(p[0] - 1.55), Math.cos(p[0] - 1.55))) + Math.abs(p[1] - .4), p]; }).sort(function (a, b) { return a[0] - b[0]; })[0][1];
+    var NEW = [near[0] + .17, near[1] + .05], cur = -1, test = false, pop = 0, tp = 0, lab = st.label('🌙 새 사진', [0, 0, 0], 'val');
+    function link(a, b, c, e) { var d = sub(b, a), l = Math.hypot(d[0], d[1], d[2]); if (l > .01) st.draw(rod, M(T(a[0], a[1], a[2]), RY(Math.atan2(-d[2], d[0])), RZ(-Math.acos(clamp(d[1] / l, -1, 1))), S(1, l, 1)), { c: c, emit: e, cast: false }); }
+    st.frame = function (dt) {
+      var busy = false; if (cur >= 0 && pop < 1) { pop = reduced ? 1 : Math.min(1, pop + dt / 1.3); busy = true; }
+      if (tp !== (test ? 1 : 0)) { tp = test ? (reduced ? 1 : Math.min(1, tp + dt * 2)) : 0; busy = true; }
+      st.draw(base); st.draw(dome, null, { c: hex('#5d7fb8'), a: .5, cast: false });
+      if (cur >= 0) sets[cur].forEach(function (p, i) { var u = clamp(pop * 2 - i / N, 0, 1); u = 1 - Math.pow(1 - u, 3); if (u > .02) st.draw(cam, M(T(0, CY, 0), RY(p[0]), RX(-p[1]), T(0, 0, RAD * u), S(.3 + .45 * u)), { c: p[2], emit: .25 }); });
+      lab.on = test && tp > .5; var q = at(NEW[0], NEW[1], RAD + .3); lab.at = [q[0], q[1] + .3, q[2]];
+      if (tp > 0) {
+        st.draw(cam, M(T(0, CY, 0), RY(NEW[0]), RX(-NEW[1]), T(0, 0, RAD + .3 + (1 - tp) * 2), S(1.35)), { c: hex('#e0265e'), emit: .35 });
+        if (cur >= 0 && tp === 1) sets[cur].map(function (p) { var a = at(p[0], p[1], RAD), d = sub(a, q); return [Math.hypot(d[0], d[1], d[2]), a]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 3).forEach(function (x) { link(q, x[1], x[0] < 1.7 ? hex('#12a150') : hex('#e0265e'), .8); });
+      }
+      return busy;
+    };
+    return { set: function (i) { if (i !== cur) pop = 0; cur = i; test = false; tp = 0; st.wake(); }, test: function () { test = true; st.wake(); }, stage: st };
+  }
+
+  /* =========================================================
+     14회차: 컬러 사진 = 빨강·초록·파랑 숫자 세 장
+     ========================================================= */
+  var PIC = {
+    art: ['bbbbbggbbbbb', 'bbbgbggbgbbb', 'bbbbggggbbbb', 'bbrrgrrgrrbb', 'brhrrrrrrrrb', 'rhhrrrrrrrrr', 'rhrrrrrrrrrr', 'rrrrrrrrrrrd', 'rrrrrrrrrrdd', 'brrrrrrrrddb', 'bbrrrrrdddbb', 'bbbrrdddbbbb'],
+    col: { b: [190, 220, 245], g: [70, 160, 75], r: [214, 52, 46], h: [245, 140, 125], d: [165, 30, 35] },
+    at: function (y, x) { return PIC.col[PIC.art[y][x]]; },
+    tint: function (v, k) { if (k < 0) return v.map(function (n) { return n / 255; }); var c = [.05, .05, .05]; c[k] = .1 + .9 * v[k] / 255; if (k === 2) c[1] = .3 * v[2] / 255; return c; }
+  };
+  function rgb(host) {
+    var o = { label: '토마토 사진이 빨강, 초록, 파랑 숫자 판 세 장으로 나뉘는 3D 그림', yaw: -.72, pitch: .2, yawLim: .7, dist: 15.5, fov: .42, target: [0, 0, 0], radius: 6, sun: [-.3, 1, 1], aspect: 1.7 }, st = Stage(host, o);
+    if (!st) return null; st.yaw = -.25; // 겹쳐 있을 때는 정면에 가깝게
+    var P = .27, X = function (x) { return (x - 5.5) * P; }, Y = function (y) { return (5.5 - y) * P; };
+    var sheet = [-1, 0, 1, 2].map(function (k) { var g = []; put(g, box(12 * P + .1, 12 * P + .1, .05, k < 0 ? W1 : [.12, .13, .18]), T(0, 0, -.05)); PIC.art.forEach(function (r, y) { for (var x = 0; x < 12; x++) put(g, box(P * .93, P * .93, .06, PIC.tint(PIC.at(y, x), k)), T(X(x), Y(y), 0)); }); return st.mesh(g); });
+    var g = []; [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(function (d) { put(g, box(d[0] ? .05 : P + .1, d[1] ? .05 : P + .1, .1), T(d[0] * (P / 2 + .03), d[1] * (P / 2 + .03), .03)); }); var ring = st.mesh(g), cube = st.mesh(box(1, 1, 1));
+    var names = ['원본', '빨강', '초록', '파랑'].map(function (n, i) { return st.label(n, [0, 0, 0], i ? '' : 'mini'); }), vals = [0, 1, 2].map(function () { return st.label('', [0, 0, 0], 'mini'); });
+    ['', '#c0263a', '#1c7a3a', '#1f5fd0'].forEach(function (c, i) { if (c) { names[i].el.style.background = c; vals[i - 1].el.style.background = c; } });
+    var sep = 0, goal = 0, sel = null;
+    st.frame = function (dt) {
+      var d = goal - sep, busy = Math.abs(d) > .002, was = sep; sep = busy && !reduced ? sep + d * (1 - Math.exp(-dt * 5)) : goal; st.yaw -= (sep - was) * .47; o.dist = 9.4 + 4.8 * sep;
+      var Z = [-3.15, -1.05, 1.05, 3.15].map(function (z) { return z * sep; });
+      sheet.forEach(function (m, i) { if (i && sep < .03) return; st.draw(m, T(0, 0, sep < .03 ? 0 : Z[i]), { emit: .75 }); });
+      names.forEach(function (l, i) { l.on = sep > .6; l.at = [0, 6 * P + .12, Z[i]]; });
+      if (sel) {
+        var x = X(sel[1]), y = Y(sel[0]), v = PIC.at(sel[0], sel[1]);
+        Z.forEach(function (z, i) { if (!i || sep > .03) st.draw(ring, T(x, y, z), { c: W1, emit: 1, cast: false }); });
+        if (sep > .1) st.draw(cube, M(T(x, y, 0), S(.03, .03, 6.3 * sep)), { c: W1, emit: 1, cast: false });
+        vals.forEach(function (l, i) { l.on = sep > .8; l.el.textContent = v[i]; l.at = [x, y + .22, Z[i + 1] + .1]; });
+      } else vals.forEach(function (l) { l.on = false; });
+      return busy;
+    };
+    return { split: function (on) { goal = on ? 1 : 0; st.wake(); }, pick: function (p) { sel = p; st.wake(); }, stage: st };
+  }
+
+  /* =========================================================
+     17회차: 영상 프롬프트의 카메라 움직임과 분위기
+     ========================================================= */
+  function film(host) {
+    var o = { label: '농부가 있는 토마토밭을 줌인, 드론, 고정, 트래킹 카메라로 찍어 보는 3D 장면', yaw: .25, pitch: .16, dist: 12, fov: .6, target: [0, 1, 0], radius: 10, sun: [-.55, .9, .7], aspect: 1.7 }, st = Stage(host, o);
+    if (!st) return null;
+    var g = [], rd = rand(3), i, x;
+    put(g, box(80, .2, 60, hex('#8cc264')), T(0, -.1, -8)); put(g, box(80, .02, 1.7, hex('#dcc296')), T(0, .01, 0));
+    var kinds = [tomato(rd, 6), tomato(rd, 6)];
+    [-1.75, -3.3, -4.85].forEach(function (z) { put(g, box(30, .12, .8, hex('#8a6243')), T(0, .02, z)); for (x = -14; x <= 14; x += .85) put(g, kinds[rd() < .5 ? 0 : 1], M(T(x + rd() * .1, .06, z), RY(rd() * 6), S(.92 + rd() * .22))); });
+    [1.9, 3].forEach(function (z) { put(g, box(30, .1, .7, hex('#8a6243')), T(0, .02, z)); for (x = -14; x <= 14; x += .7) put(g, ball(.24, 7, rd() < .5 ? hex('#7ccf5a') : hex('#5fb84a'), .72), T(x, .14, z)); });
+    for (i = 0; i < 7; i++) put(g, ball(7 + rd() * 3, 14, mix(hex('#5fa653'), hex('#8fbf8a'), rd()), .42), T(-27 + i * 9, -.8, -25 - rd() * 4));
+    for (i = 0; i < 26; i++) { x = -18 + i * 1.45; var s = .9 + rd() * .8; put(g, cyl(.12, .1, .6, 6, hex('#7a5236')), M(T(x, 0, -12 - rd() * 3), S(s))); put(g, cyl(.75, 0, 2, 8, hex('#2f7d46')), M(T(x, .45 * s, -12 - rd() * 3), S(s))); }
+    put(g, box(3.4, 1.9, 2.6, hex('#c94f3d')), T(5.6, .95, -8.6)); [1, -1].forEach(function (k) { put(g, box(3.7, .12, 1.75, hex('#6b4438')), M(T(5.6, 2.35, -8.6 + k * .68), RX(k * .6))); }); put(g, box(1, 1.3, .06, hex('#f4ead8')), T(5.6, .65, -7.28));
+    var land = st.mesh(g);
+    // 농부 (앞 = +z)
+    var skin = hex('#f0c39a'), blue = hex('#3565b8'), straw = hex('#ecc866');
+    g = []; put(g, box(.5, .62, .3, hex('#f2efe6')), T(0, 1.2, 0)); put(g, box(.52, .42, .32, blue), T(0, .98, 0)); put(g, box(.3, .3, .03, blue), T(0, 1.27, .155)); put(g, cyl(.4, .4, .035, 20, straw), T(0, 1.81, 0)); put(g, cyl(.21, .15, .17, 16, straw), T(0, 1.83, 0)); var body = st.mesh(g);
+    g = []; put(g, ball(.19, 14, skin), T(0, 1.72, 0)); [-.07, .07].forEach(function (e) { put(g, ball(.022, 6, hex('#2b2320')), T(e, 1.73, .175)); }); var head = st.mesh(g);
+    g = []; put(g, box(.19, .7, .22, blue), T(0, -.35, 0)); put(g, box(.21, .14, .34, hex('#4a3a2c')), T(0, -.74, .05)); var leg = st.mesh(g);
+    g = []; put(g, box(.13, .5, .15, hex('#f2efe6')), T(0, -.25, 0)); put(g, ball(.08, 8, skin), T(0, -.56, 0)); var arm = st.mesh(g);
+    g = []; put(g, cyl(.24, .29, .24, 14, hex('#b07b45')), T(0, 0, 0)); for (i = 0; i < 9; i++) put(g, ball(.085, 8, hex('#e23b36')), T(Math.sin(i * 2.4) * .06 * Math.sqrt(i), .25, Math.cos(i * 2.4) * .06 * Math.sqrt(i))); var basket = st.mesh(g), sunM = st.mesh(ball(1.1, 18));
+    var MOOD = [{ sun: [1.2, .98, .72], sky: [.5, .47, .5], bg: ['#ffd9a0', '#fff3dc'], disc: '#fff0b8', y: 5.2 }, { sun: [1.2, .56, .3], sky: [.4, .32, .46], bg: ['#6b4f94', '#ff9f63'], disc: '#ff7a3c', y: 3.4 }, { sun: [1.08, 1.02, .92], sky: [.5, .56, .64], bg: ['#63b2ff', '#e2f3ff'], disc: '#fff6cf', y: 8 }];
+    var CAP = ['<b>줌인</b> 다가갈수록 인물에 집중돼요', '<b>드론 샷</b> 하늘에서 넓은 밭을 보여 줘요', '<b>고정</b> 카메라는 그대로, 사람만 움직여요', '<b>트래킹</b> 인물과 나란히 따라가요'];
+    var hud = document.createElement('div'); hud.className = 's3d-hud'; hud.innerHTML = '<span class="rec">● <i>0초</i></span><span class="cap"></span>'; host.appendChild(hud);
+    var sec = hud.querySelector('i'), cap = hud.querySelector('.cap'), shot = 0, mood = 0, tt = 0;
+    function look() { var m = MOOD[mood]; st.sunC = m.sun; st.sky = m.sky; host.style.background = 'linear-gradient(' + m.bg.join(',') + ')'; cap.innerHTML = CAP[shot]; }
+    look();
+    st.frame = function (dt) {
+      tt = reduced ? 3 : (tt + dt) % 6.2; var u = Math.min(1, tt / 5), e = u * u * (3 - 2 * u), walk = shot !== 0, fx = walk ? -4.6 + 9.2 * u : 0, mv = walk && u < 1 && !reduced;
+      if (shot === 0) { o.target = [0, .95 + .5 * e, 0]; o.dist = 14 - 10.2 * e; st.yaw = .3 - .12 * e; st.pitch = .17 - .09 * e; }
+      else if (shot === 1) { o.target = [-3.5 + 7 * u, 0, -1.6]; o.dist = 13; st.yaw = -.15 + .3 * u; st.pitch = 1.12; }
+      else if (shot === 2) { o.target = [0, 1.35, 0]; o.dist = 10.5; st.yaw = 0; st.pitch = .13; }
+      else { o.target = [fx + .3, 1.15, 0]; o.dist = 6.2; st.yaw = .42; st.pitch = .12; }
+      sec.textContent = Math.floor(u * 5) + '초';
+      st.draw(land); st.draw(sunM, T(-9, MOOD[mood].y, -30), { c: hex(MOOD[mood].disc), emit: 1, cast: false }); st.point(-9, MOOD[mood].y, -29, 7, hex(MOOD[mood].disc), .45, 0);
+      var ph = mv ? tt * 6.5 : 0, sw = Math.sin(ph) * .5, bob = mv ? Math.abs(Math.cos(ph)) * .04 : Math.sin(tt * 2) * .008, F = M(T(fx, .02 + bob, 0), RY(walk ? 1.35 : .12));
+      st.draw(body, F); st.draw(head, F, { emit: .5 }); [-1, 1].forEach(function (k) { st.draw(leg, M(F, T(k * .13, .82, 0), RX(k * sw))); st.draw(arm, M(F, T(k * .32, 1.46, 0), RX(-.95), RZ(-k * .22))); }); st.draw(basket, M(F, T(0, .98, .52)));
+      return !reduced;
+    };
+    return { pick: function (key, i) { if (key === 'camera') { shot = i; tt = 0; } else if (key === 'mood') mood = i; else return; look(); st.wake(); }, stage: st };
+  }
+
+  window.S3D = { slope: slope, farm: farm, reservoir: reservoir, conv: conv, net: net, frames: frames, shots: shots, rgb: rgb, film: film, PIC: PIC, SLOPE: SLOPE, CONV: CONV };
 })();

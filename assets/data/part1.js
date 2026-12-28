@@ -604,7 +604,7 @@ window.LESSONS.push(
       ]
     },
     {
-      kicker: 'DATA', title: '데이터 품질과 편향', min: 5,
+      kicker: 'DATA', title: '데이터 품질과 편향', min: 6,
       html:
         '<div class="big-q">Garbage In, Garbage Out<br><span class="small" style="font-weight:600">쓰레기를 넣으면 쓰레기가 나온다 — 모델은 학습 데이터에 담긴 것 이상을 배우지 못한다</span></div>' +
         '<div class="cards c2">' +
@@ -612,14 +612,20 @@ window.LESSONS.push(
         '<div class="card"><span class="ic">🏷️</span><h4>라벨 정확도</h4><p>정답 표시(라벨)가 정확한가</p></div>' +
         '<div class="card"><span class="ic">🌈</span><h4>대표성</h4><p>실제 사용 환경을 골고루 담았는가</p></div>' +
         '<div class="card"><span class="ic">🗓️</span><h4>최신성</h4><p>시간이 지나 달라진 상황을 반영하는가</p></div></div>',
-      widget: {
-        type: 'reveal', cols: 1, hint: '눌러서 무엇이 문제였는지 확인 👆',
+      widget: [{
+        type: 'shots', title: '📷 60장을 어디에서 찍었을까요?', test: '🌙 저녁에 옆에서 찍은 새 사진 넣어 보기',
+        intro: '병해 진단 앱을 만들려고 토마토 사진을 60장 모아요. 두 가지 방법을 눌러 비교해 보세요.',
+        sets: [
+          { name: '☀️ 맑은 낮, 앞에서만', text: '60장이 <b>한쪽에 몰려</b> 있어요. 나머지 방향과 날씨는 텅 비어 있어요.', test: '비슷한 사진이 <b>멀리</b> 있어요. 배운 적 없는 상황이라 <b>틀리기 쉬워요</b>. 장수가 아니라 대표성이 문제예요.' },
+          { name: '🌦️ 여러 방향·날씨', text: '똑같이 60장이지만 <b>골고루</b> 퍼져 있어요. (노랑 = 맑은 낮, 회색 = 흐린 날, 보라 = 저녁)', test: '가까운 곳에 <b>비슷한 사진</b>이 있어요. 처음 보는 사진도 <b>맞힐 가능성</b>이 커져요.' }
+        ]
+      }, {
+        type: 'reveal', left: true, after: true, cols: 2, hint: '눌러서 무엇이 문제였는지 확인 👆',
         items: [
           { icon: '🐺', front: '늑대와 허스키를 구분하는 분류기', back: '늑대 사진이 모두 눈 배경이었더니, 모델이 동물이 아니라 <b>배경의 눈</b>을 보고 판정했어요. → 우연히 함께 나타난 것을 단서로 삼는 <b>지름길 학습</b>' },
-          { icon: '💼', front: '이력서를 평가하는 채용 AI', back: '아마존의 시험용 채용 AI가 10년간 받은, 대부분 남성이 낸 이력서로 학습해 여성 지원자를 불리하게 평가했고, 결국 폐기됐어요. → 과거의 치우친 현실이 데이터에 담긴 <b>역사적 편향</b>' },
-          { icon: '🌙', front: '맑은 낮 사진만 학습한 병해 진단 앱', back: '흐린 날·저녁 사진에서 오진이 늘어요. → 학습 환경과 사용 환경이 다른 문제. 실제 사용 조건을 데이터에 담아야 해요.' }
+          { icon: '💼', front: '이력서를 평가하는 채용 AI', back: '아마존의 시험용 채용 AI가 10년간 받은, 대부분 남성이 낸 이력서로 학습해 여성 지원자를 불리하게 평가했고, 결국 폐기됐어요. → 과거의 치우친 현실이 데이터에 담긴 <b>역사적 편향</b>' }
         ]
-      }
+      }]
     },
     {
       kicker: 'PRACTICE', title: '라벨링 체험과 일치율', min: 7,

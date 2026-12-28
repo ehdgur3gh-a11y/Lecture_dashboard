@@ -355,6 +355,23 @@
     return box;
   };
 
+  /* --- 데이터의 대표성: 사진을 찍은 위치 --- */
+  W.shots = function (w) {
+    var box = el('div', 'w w-shots'), cur = -1;
+    box.innerHTML = '<div class="w-title">' + w.title + '</div><div class="s3d s3d-shots" data-o="view"></div><div class="btn-row" data-tap="사진 모으기">' + w.sets.map(function (s, i) { return '<button type="button" class="chip-btn" data-i="' + i + '">' + s.name + '</button>'; }).join('') +
+      '</div><div class="btn-row"><button type="button" class="btn" data-act="test" data-tap="새 사진 시험" disabled>' + w.test + '</button></div><div class="result" data-o="read" aria-live="polite">' + w.intro + '</div>';
+    var host = box.querySelector('[data-o=view]'), read = box.querySelector('[data-o=read]'), go = box.querySelector('[data-act=test]'), btns = qsa('[data-i]', box), sc = window.S3D && S3D.shots(host);
+    function flat(t) { // 3D가 안 되는 기기: 위에서 내려다본 평면 그림
+      host.classList.add('flat'); var d = '';
+      for (var i = 0; cur >= 0 && i < 24; i++) { var a = cur ? i / 24 * 6.283 : 1.2 + i / 24 * .8, r = 74 + (i % 3) * 9; d += '<circle cx="' + (200 + Math.cos(a) * r) + '" cy="' + (105 + Math.sin(a) * r) + '" r="5" fill="' + (cur ? ['#e0a800', '#8f9bb3', '#7a5cf0'][i % 3] : '#e0a800') + '"/>'; }
+      host.innerHTML = '<svg viewBox="0 0 400 210" role="img" aria-label="위에서 본 촬영 위치"><circle cx="200" cy="105" r="98" fill="none" stroke="#8aa0c8" stroke-dasharray="4 4"/><text x="200" y="118" font-size="38" text-anchor="middle">🍅</text>' + d + (t ? '<circle cx="306" cy="80" r="9" fill="#e0265e"/><text x="320" y="85" font-size="13" font-weight="700" fill="#c81e3c">새 사진</text>' : '') + '</svg>';
+    }
+    if (!sc) flat();
+    btns.forEach(function (b, i) { b.addEventListener('click', function () { cur = i; go.disabled = false; btns.forEach(function (x) { x.classList.toggle('on', x === b); }); read.innerHTML = w.sets[i].text; if (sc) sc.set(i); else flat(); }); });
+    go.addEventListener('click', function () { read.innerHTML = w.sets[cur].test; if (sc) sc.test(); else flat(true); });
+    return box;
+  };
+
   /* --- 영상 = 사진 묶음 --- */
   W.frames = function (w) {
     var box = el('div', 'w w-frames');
@@ -563,13 +580,33 @@
   };
 
   /* --- 픽셀 그리기 --- */
+  function colorPart(box, C) {
+    box.querySelector('.px-wrap').classList.add('has-color');
+    var host = box.querySelector('[data-o=rgb]'), txt = box.querySelector('[data-o=rgbtxt]'), btn = box.querySelector('[data-act=split]'), chips = qsa('[data-c]', box), sc = window.S3D && S3D.rgb(host), on = false, cur = -1;
+    function flat() { // 3D가 안 되는 기기: 평면으로 나란히
+      if (!window.S3D) { host.style.display = 'none'; return; }
+      host.classList.add('flat');
+      host.innerHTML = '<svg viewBox="0 0 400 130" role="img" aria-label="토마토 사진과 빨강·초록·파랑 세 장">' + (on ? [-1, 0, 1, 2] : [-1]).map(function (k, j) {
+        var x0 = on ? 8 + j * 98 : 155; return S3D.PIC.art.map(function (r, y) { return r.split('').map(function (_, x) { return '<rect x="' + (x0 + x * 7.5) + '" y="' + (8 + y * 7.5) + '" width="7.2" height="7.2" fill="rgb(' + S3D.PIC.tint(S3D.PIC.at(y, x), k).map(function (v) { return Math.round(v * 255); }) + ')"/>'; }).join(''); }).join('') +
+          (cur >= 0 ? '<rect x="' + (x0 + C[cur].p[1] * 7.5 - 1) + '" y="' + (7 + C[cur].p[0] * 7.5) + '" width="9.2" height="9.2" fill="none" stroke="#fff" stroke-width="2"/>' : '') + '<text x="' + (x0 + 45) + '" y="116" font-size="13" font-weight="700" text-anchor="middle" fill="#172033">' + ['원본', '빨강', '초록', '파랑'][j] + '</text>'; }).join('') + '</svg>';
+    }
+    function show() {
+      btn.textContent = on ? '다시 겹치기' : '세 장으로 나누기'; chips.forEach(function (b, i) { b.classList.toggle('on', i === cur); });
+      if (sc) { sc.split(on); sc.pick(cur < 0 ? null : C[cur].p); } else flat();
+      txt.innerHTML = cur >= 0 ? C[cur].t : on ? '밝은 칸일수록 그 색의 숫자가 커요. 점 하나를 골라 숫자 세 개를 확인해 보세요.' : '토마토 사진도 숫자예요. <b>세 장으로 나누기</b>를 눌러 보세요.';
+    }
+    btn.addEventListener('click', function () { on = !on; if (!on) cur = -1; show(); });
+    chips.forEach(function (b, i) { b.addEventListener('click', function () { cur = i; on = true; show(); }); });
+    show();
+  }
   W.pixel = function (w) {
     var N = 12, T = w.templates || {};
     var grid = new Array(N * N).fill(0), showNums = true;
     var box = el('div', 'w');
     box.innerHTML = '<div class="px-wrap"><div class="col"><div class="px-grid" data-tap="칸 눌러 그리기">' + grid.map(function (_, i) { return '<i data-p="' + i + '"></i>'; }).join('') + '</div>' +
       '<div class="btn-row" data-tap="예시 불러오기">' + Object.keys(T).map(function (k) { return '<button type="button" class="chip-btn" data-tpl="' + k + '">' + k + '</button>'; }).join('') + '<button type="button" class="chip-btn" data-act="clear">🧽 지우기</button></div></div>' +
-      '<div class="col"><div class="px-nums"></div><div class="guess"></div></div></div>';
+      '<div class="col"><div class="px-nums"></div><div class="guess"></div></div>' + (w.color ? '<div class="col px-color"><div class="w-title">🎨 컬러 사진 = 숫자 세 장</div><div class="s3d s3d-rgb" data-o="rgb"></div><div class="btn-row" data-tap="컬러 사진 나누기"><button type="button" class="btn" data-act="split"></button>' + w.color.map(function (c, i) { return '<button type="button" class="chip-btn" data-c="' + i + '">' + c.n + '</button>'; }).join('') + '</div><div class="result" data-o="rgbtxt" aria-live="polite"></div></div>' : '') + '</div>';
+    if (w.color) colorPart(box, w.color);
     var cells = qsa('.px-grid i', box), drawing = false, val = 1;
     function sim(k) { var t = T[k].join(''), inter = 0, uni = 0; for (var i = 0; i < N * N; i++) { var a = grid[i], b = t[i] === '#' ? 1 : 0; if (a && b) inter++; if (a || b) uni++; } return uni ? inter / uni : 0; }
     function render() {
@@ -677,7 +714,7 @@
         var f = w.fields.find(function (x) { return x.key === k; }); return f ? '<mark>' + f.options[sel[k]] + '</mark>' : '';
       });
     }
-    qsa('[data-k]', box).forEach(function (b) { b.addEventListener('click', function () { sel[b.dataset.k] = +b.dataset.i; render(); }); });
+    qsa('[data-k]', box).forEach(function (b) { b.addEventListener('click', function () { sel[b.dataset.k] = +b.dataset.i; render(); box.dispatchEvent(new CustomEvent('ai-pick', { bubbles: true, detail: { key: b.dataset.k, i: +b.dataset.i } })); }); });
     box.querySelector('[data-act=copy]').addEventListener('click', function () {
       var txt = box.querySelector('.pf-out').textContent, msg = box.querySelector('[data-o=msg]');
       function done(ok) { msg.textContent = ok ? '복사 완료! AI 채팅창에 붙여 넣으세요.' : '복사가 막혀 있어요. 글자를 드래그해서 복사하세요.'; }
@@ -1183,8 +1220,9 @@
     qsa('[data-scene]', body).forEach(function (h) {
       var sc = window.S3D && S3D[h.dataset.scene] && S3D[h.dataset.scene](h);
       if (!sc) { h.classList.add('flat'); return; }
-      qsa('svg', h).forEach(function (x) { x.remove(); });
-      body.addEventListener('ai-step', function (e) { sc.step(e.detail); });
+      qsa('svg, .fb', h).forEach(function (x) { x.remove(); });
+      if (sc.step) body.addEventListener('ai-step', function (e) { sc.step(e.detail); });
+      if (sc.pick) body.addEventListener('ai-pick', function (e) { sc.pick(e.detail.key, e.detail.i); });
     });
     // 누르는 곳 번호 + 따라 해보기 바
     var taps = qsa('[data-tap]', sec);
