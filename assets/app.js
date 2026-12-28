@@ -416,7 +416,7 @@
     var cur = 'under', showTest = false;
     var box = el('div', 'w');
     box.innerHTML = '<div class="btn-row" data-tap="모델 고르기">' + Object.keys(models).map(function (k) { return '<button type="button" class="chip-btn" data-m="' + k + '">' + models[k].name + '</button>'; }).join('') + '</div>' +
-      '<div class="nn-grid" style="grid-template-columns:1.4fr 1fr"><svg class="fit-svg" viewBox="0 0 400 230"></svg><div class="ctrl-list">' +
+      '<div class="nn-grid fit-grid"><svg class="fit-svg" viewBox="0 0 400 230"></svg><div class="ctrl-list">' +
       '<button type="button" class="btn" data-act="test" data-tap="새 데이터 보기">🧪 새 데이터(검증) 보기</button>' +
       '<div class="err-bars"><div class="err-row"><span>● 학습 오차</span><span class="bar"><i data-o="tr"></i></span><b data-o="trv"></b></div>' +
       '<div class="err-row"><span>◆ 새 데이터 오차</span><span class="bar"><i data-o="te"></i></span><b data-o="tev"></b></div></div>' +
@@ -848,7 +848,7 @@
       var peak = Math.max.apply(null, r.mid), hpk = Math.max.apply(null, r.hi), mn = Math.min.apply(null, r.mid), lmn = Math.min.apply(null, r.lo), a = [];
       if (hpk >= 100 && s.rain > 0) {
         var goal = Math.max(40, R(s.lvl - (r.top - 88)));
-        a.push(['🚨', '홍수 대비 · 사전 방류 권고', '예측 최고 ' + R(Math.min(peak, 118)) + '% (최악 ' + R(hpk) + '%). 비가 오기 전에 저수율을 약 ' + goal + '%까지 미리 낮춰 빈 공간을 확보하세요.' + (r.top - (s.lvl - goal) >= 100 ? ' 그래도 넘칠 수 있으니 비가 오는 동안에도 방류가 필요해요.' : ''), 'alert']);
+        a.push(['🚨', '홍수 대비 · 사전 방류 권고', '예측 최고 ' + R(Math.min(peak, 118)) + '% (최악 ' + R(hpk) + '%). ' + (goal < s.lvl ? '비가 오기 전에 저수율을 약 ' + goal + '%까지 미리 낮춰 빈 공간을 확보하세요.' : '지금은 저수율이 낮지만 비가 아주 많이 와요. 물 높이를 계속 보며 넘치기 전에 방류하세요.') + (goal < s.lvl && r.top - (s.lvl - goal) >= 100 ? ' 그래도 넘칠 수 있으니 비가 오는 동안에도 방류가 필요해요.' : ''), 'alert']);
         a.push(['📢', '하류 지역에 방류 사전 알림', '갑작스러운 방류는 하류 농경지·마을 침수 위험이 있어요.', '']);
       } else if (peak >= 90) a.push(['⚠️', '수위 상승 주의 · 방류 준비', '예측 최고 ' + R(peak) + '%. 제방과 물넘이(여수로)를 점검하고 예보를 계속 확인하세요.', '']);
       if (mn < 20 || lmn < 12) a.push(['🚨', '심각 가뭄 대비 · 비상 용수 확보', '예측 최저 ' + R(mn) + '% (최악 ' + R(lmn) + '%). 관정·하천 양수 등 대체 용수를 준비하고, 급수 순서(작물 우선순위)를 정하세요.', 'alert']);
@@ -1140,10 +1140,11 @@
     wake();
     // 읽기 모드에서 현재 보이는 슬라이드 추적
     if ('IntersectionObserver' in window) {
+      // 화면 위에서 30% 높이의 선에 걸린 슬라이드 = 지금 보는 슬라이드 (휴대폰의 긴 슬라이드도 잡힘)
       var io = new IntersectionObserver(function (ents) {
         if (document.body.classList.contains('present')) return;
         ents.forEach(function (en) { if (en.isIntersecting) cur = wraps.indexOf(en.target); });
-      }, { threshold: 0.55 });
+      }, { rootMargin: '-30% 0px -69% 0px' });
       wraps.forEach(function (w) { io.observe(w); });
     }
     // 주소의 #s번호를 바꾸거나 링크로 들어와도 그 슬라이드로 이동
@@ -1151,11 +1152,32 @@
       var m = location.hash.match(/^#s(\d+)$/); if (!m) return;
       if (document.body.classList.contains('present')) go(+m[1] - 1);
     });
+    toTop(function () {
+      cur = 0;
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    });
     // 시작 위치
     var h = location.hash.match(/^#s(\d+)/);
     if (h) cur = Math.min(total, +h[1]) - 1;
     if (params.get('mode') === 'present') setPresent(true);
     else if (h) setTimeout(function () { wraps[cur].scrollIntoView({ block: 'start' }); }, 50);
+  }
+
+  /* 휴대폰·태블릿 읽기 화면: 조금 내려가면 나타나는 '맨 위로' 버튼 (수업 모드·인쇄에서는 숨김) */
+  function toTop(onTop) {
+    var b = el('button', 'to-top', '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    b.type = 'button'; b.title = '맨 위로'; b.setAttribute('aria-label', '맨 위로 올라가기');
+    document.body.appendChild(b);
+    function show() { b.classList.toggle('show', window.pageYOffset > window.innerHeight * 0.8); }
+    window.addEventListener('scroll', show, { passive: true });
+    window.addEventListener('resize', show);
+    b.addEventListener('click', function () {
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (onTop) onTop();
+      b.blur();
+      window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
+    show();
   }
 
   function guideLabel(on) { return '👆<span class="t"> 클릭 안내</span> ' + (on ? 'ON' : 'OFF'); }
@@ -1293,7 +1315,7 @@
       wrap.appendChild(sec);
     });
     root.appendChild(wrap);
-    root.appendChild(el('footer', 'footer', COURSE.footer || ''));
+    root.appendChild(el('footer', 'footer', COURSE.footer || '')); toTop();
   }
 
   document.addEventListener('DOMContentLoaded', function () {

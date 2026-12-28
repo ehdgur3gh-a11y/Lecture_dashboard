@@ -395,7 +395,7 @@ window.LESSONS.push(
     {
       kicker: 'VIDEO', title: '영상으로 보는 네덜란드 스마트팜', min: 4, minText: '약 4분 (영상)',
       html:
-        '<p class="lead">축구장 65배 크기의 온실을 10명이 수확해요. <b>누가 온실을 조절하는지</b> 찾아보세요.</p>' +
+        '<p class="lead">축구장 65배 크기의 온실에서 10명이 수확을 해요. <b>누가 온실을 조절하는지</b> 찾아보세요.</p>' +
         '<p class="muted small" style="margin:0">출처: KBS 「신농업혁명 스마트팜」(2018) · 26:13~29:38 구간</p>',
       layout: 'split-r',
       widget: [
@@ -1007,7 +1007,7 @@ window.LESSONS.push(
       kicker: 'FIX-UP', title: '점검 결과 고치고 다시 배포하기', min: 10,
       html:
         '<p class="lead">점검에서 찾은 문제를 <b>지금 바로</b> 고쳐요. 앞에서 만든 <span class="hl">안내 구역</span>도 함께 붙여 넣어요.</p>' +
-        '<div class="callout warn">다시 올릴 때도 파일 이름은 <b>index.html</b> 그대로 두고, 이미지 이름을 바꿨다면 코드 속 경로도 함께 바꿔요. 이미 커밋한 개인정보는 이력에 남아요. 심각하면 파일을 내 컴퓨터에 저장한 뒤 저장소를 지우고, 같은 이름으로 새로 만들어 Pages를 다시 켜요.</div>' +
+        '<div class="callout warn">다시 올릴 때도 파일 이름은 <b>index.html</b> 그대로 두고, 이미지 이름을 바꿨다면 코드 속 경로도 함께 바꿔요. 이미 커밋한 개인정보는 이력에 남아요. 심각하면 파일을 내 컴퓨터에 저장해 개인정보를 지운 뒤, 저장소를 삭제하고(Settings 맨 아래 <b>Delete this repository</b>) 같은 이름으로 새로 만들어 Pages를 다시 켜요.</div>' +
         '<div class="callout ok">고친 뒤에는 다음 장에서 방문자의 눈으로 <b>최종 점검</b>해요.</div>',
       widget: {
         type: 'steps', intro: '걸린 곳이 많으면 개인정보 → 출처 → AI 표시 순으로 급한 것부터 고쳐요.',
@@ -1097,7 +1097,7 @@ window.LESSONS.push(
     {
       kicker: 'ORDER', title: '발표 순서 정하기', min: 2,
       html:
-        '<p class="lead">오른쪽 칸에 <b>수강생 전체</b>를 이름이나 번호로 한 줄에 하나씩 적고 [순서 섞기]를 눌러요. 앞에서부터 인원표만큼 <b>오늘</b>, 나머지는 <b>27회차</b>에 발표해요. 결과는 사진으로 남겨 두세요.</p>' +
+        '<p class="lead">순서 정하기 칸에 <b>수강생 전체</b>를 이름이나 번호로 한 줄에 하나씩 적고 [순서 섞기]를 눌러요. 앞에서부터 인원표만큼 <b>오늘</b>, 나머지는 <b>27회차</b>에 발표해요. 결과는 사진으로 남겨 두세요.</p>' +
         '<div class="panel"><h3>📋 발표 전 체크</h3><ul><li>내 <b>웹사이트 주소</b> 열어 두기 (휴대폰 화면도 준비)</li><li>보여 줄 구역·AI 결과물 순서 정하기</li><li>인터넷이 안 될 때를 대비한 화면 캡처</li></ul></div>' +
         '<div class="callout">청중은 평가표를 열어 두고, 발표마다 근거를 묻는 질문을 하나씩 준비해요.</div>',
       widget: { type: 'picker', names: ['1번', '2번', '3번', '4번', '5번', '6번', '7번', '8번', '9번', '10번'] }
