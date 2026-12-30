@@ -882,60 +882,186 @@
     return box;
   };
 
-  /* --- 발표 타이머 --- */
-  W.timer = function (w) {
-    var total = (w.def || (w.minutes || [5])[0]) * 60, left = total, t = null;
-    var box = el('div', 'w');
-    box.innerHTML = '<div class="btn-row" data-tap="발표 시간 고르기">' + (w.minutes || [3, 5, 7, 10]).map(function (m) { return '<button type="button" class="chip-btn" data-m="' + m + '">' + m + '분</button>'; }).join('') + '</div>' +
-      '<div class="timer-face">00:00</div><div class="btn-row"><button class="btn" type="button" data-act="go" data-tap="시작 / 멈춤">▶ 시작</button><button class="btn ghost" type="button" data-act="reset">↺ 다시</button><span class="small muted">1분 남으면 주황색, 끝나면 빨간색으로 바뀌어요.</span></div>';
-    var face = box.querySelector('.timer-face'), go = box.querySelector('[data-act=go]');
-    function fmt(s) { var m = Math.floor(Math.abs(s) / 60), x = Math.abs(s) % 60; return (s < 0 ? '+' : '') + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
-    function render() {
-      face.textContent = left <= 0 ? '시간 종료 ' + fmt(left) : fmt(left);
-      face.className = 'timer-face' + (left <= 0 ? ' end' : left <= 60 ? ' soon' : '');
-      qsa('[data-m]', box).forEach(function (b) { b.classList.toggle('on', +b.dataset.m * 60 === total); });
-    }
-    function stop() { clearInterval(t); t = null; go.textContent = '▶ 시작'; }
-    go.addEventListener('click', function () {
-      if (t) return stop();
-      go.textContent = '⏸ 멈춤';
-      t = setInterval(function () { left--; render(); }, 1000);
+  /* 지우거나 덮어쓰는 버튼: 한 번 더 눌러야 실행 */
+  function twice(btn, ask, fn) {
+    var t = null, label;
+    btn.addEventListener('click', function () {
+      if (t) { clearTimeout(t); t = null; btn.innerHTML = label; fn(); return; }
+      label = btn.innerHTML; btn.innerHTML = ask;
+      t = setTimeout(function () { t = null; btn.innerHTML = label; }, 4000);
     });
-    box.querySelector('[data-act=reset]').addEventListener('click', function () { stop(); left = total; render(); });
-    qsa('[data-m]', box).forEach(function (b) { b.addEventListener('click', function () { stop(); total = left = +b.dataset.m * 60; render(); }); });
+  }
+  function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+
+  /* --- 발표 타이머 (작은 창으로 띄우기 + 알림음) --- */
+  W.timer = function (w) {
+    var mins = w.minutes || [3, 5, 7, 10], total = (w.def || mins[0]) * 60, left = total, endAt = 0, tick = null;
+    var sound = store.get('ai-timer-sound', true), ac = null, tones = [], pop = null, views = [];
+    function now() { return endAt ? Math.ceil((endAt - Date.now()) / 1000) || 0 : left; }   // 시각으로 계산 → 다른 창을 보고 있어도 정확함
+    function fmt(s) { var m = Math.floor(Math.abs(s) / 60), x = Math.abs(s) % 60; return (s < 0 ? '+' : '') + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+    // 알림음은 시작할 때 미리 예약함 → 학생 사이트를 보는 동안에도 제때 울림
+    function tone(after, freq, len) {
+      var o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + Math.max(0, after);
+      o.frequency.value = freq; o.connect(g); g.connect(ac.destination);
+      g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.35, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+      o.start(at); o.stop(at + len + 0.05); tones.push(o);
+    }
+    function hush() { tones.forEach(function (o) { try { o.stop(); o.disconnect(); } catch (e) { } }); tones = []; }
+    function ready() {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!ac && AC) { try { ac = new AC(); } catch (e) { } }
+      if (ac && ac.state === 'suspended') ac.resume().catch(function () { });
+      return !!ac;
+    }
+    function plan() {
+      hush();
+      if (!sound || !endAt || !ready()) return;
+      var r = (endAt - Date.now()) / 1000;
+      if (total > 60 && r > 60) tone(r - 60, 660, 0.5);
+      if (r > 0) [0, 0.45, 0.9].forEach(function (d) { tone(r + d, 880, 0.35); });
+    }
+    function stop() { left = now(); endAt = 0; clearInterval(tick); tick = null; hush(); }
+    function act(name, m) {
+      if (name === 'go') {
+        if (endAt) stop();
+        else { endAt = Date.now() + left * 1000; tick = setInterval(render, 250); plan(); }
+      } else if (name === 'reset') { stop(); left = total; }
+      else if (name === 'min') { stop(); total = left = m * 60; }
+      else if (name === 'sound') { sound = !sound; store.set('ai-timer-sound', sound); if (sound) { plan(); if (ready()) tone(0, 660, 0.4); } else hush(); }
+      else if (name === 'pop') return popup();
+      render();
+    }
+    function render() {
+      var s = now();
+      views.forEach(function (v) {
+        var f = v.querySelector('.timer-face'), txt = s <= 0 ? '시간 종료 ' + fmt(s) : fmt(s);
+        if (f.textContent !== txt) f.textContent = txt;
+        f.className = 'timer-face' + (s <= 0 ? ' end' : s <= 60 ? ' soon' : '');
+        qsa('[data-m]', v).forEach(function (b) { b.classList.toggle('on', +b.dataset.m * 60 === total); });
+        v.querySelector('[data-act=go]').textContent = endAt ? '⏸ 멈춤' : '▶ 시작';
+        var so = v.querySelector('[data-act=sound]'), po = v.querySelector('[data-act=pop]');
+        if (so) so.textContent = sound ? '🔔 소리 켜짐' : '🔕 소리 꺼짐';
+        if (po) po.textContent = pop ? '🗗 작은 창 닫기' : '🗗 작은 창 띄우기';
+      });
+    }
+    function wire(v) {
+      v.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) act(b.dataset.m ? 'min' : b.dataset.act, +b.dataset.m); });
+      views.push(v);
+    }
+    var chips = mins.map(function (m) { return '<button type="button" class="chip-btn" data-m="' + m + '">' + m + '분</button>'; }).join('');
+    var box = el('div', 'w w-timer');
+    box.innerHTML = '<div class="btn-row tm-top"><div class="btn-row" data-tap="발표 시간 고르기">' + chips + '</div><button class="btn ghost" type="button" data-act="pop" data-tap="작은 창 띄우기"></button></div>' +
+      '<div class="timer-face">00:00</div><div class="btn-row"><button class="btn" type="button" data-act="go" data-tap="시작 / 멈춤">▶ 시작</button><button class="btn ghost" type="button" data-act="reset">↺ 처음부터</button><button class="btn ghost" type="button" data-act="sound"></button></div>' +
+      '<p class="small muted timer-note">1분 남으면 주황색, 끝나면 빨간색으로 바뀌고 알림음이 울려요.</p>';
+    wire(box);
+    var note = box.querySelector('.timer-note');
+    // 작은 창: 크롬·엣지는 다른 창 위에 계속 떠 있는 창, 그 밖의 브라우저는 일반 작은 창
+    function mount(x, floating) {
+      pop = x;
+      x.document.title = '발표 타이머'; x.document.documentElement.lang = 'ko';
+      x.document.head.appendChild(el('style', '', '*{box-sizing:border-box}body{margin:0;padding:10px;font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#172033;background:#fff;height:100vh;overflow:hidden}' +
+        '.mini{height:100%;display:flex;flex-direction:column;gap:8px}.timer-face{flex:1;min-height:0;display:grid;place-items:center;text-align:center;font-weight:900;font-size:min(24vw,40vh);line-height:1.1;font-variant-numeric:tabular-nums;border-radius:12px;background:#f6f8fd}' +
+        '.timer-face.soon{color:#a85d00;background:#fff3dc}.timer-face.end{color:#fff;background:#c9333a;font-size:min(13vw,30vh)}.row{display:flex;gap:6px;justify-content:center}' +
+        'button{font:inherit;font-weight:700;font-size:14px;min-height:34px;padding:4px 10px;border:1px solid #cfd6e4;border-radius:9px;background:#fff;color:inherit;cursor:pointer;white-space:nowrap}button.on{background:#172033;color:#fff;border-color:#172033}button.go{background:#c4500e;border-color:#c4500e;color:#fff}'));
+      var v = el('div', 'mini', '<div class="timer-face"></div><div class="row">' + chips + '<button type="button" class="go" data-act="go"></button></div>');
+      x.document.body.innerHTML = ''; x.document.body.appendChild(v); wire(v);
+      x.setInterval(render, 250);
+      x.addEventListener('pagehide', function () { pop = null; views = views.filter(function (k) { return k !== v; }); render(); });
+      note.innerHTML = floating ? '작은 창은 학생 사이트를 띄워도 <b>계속 위에 떠 있어요</b>. 이 페이지는 닫지 말고 새 탭에서 사이트를 여세요.'
+        : '이 브라우저에서는 작은 창이 다른 창 뒤로 가려질 수 있어요. 크롬이나 엣지에서는 계속 위에 떠 있어요.';
+      render();
+    }
+    function popup() {
+      if (pop) { pop.close(); return; }
+      function plain() {
+        var x = null; try { x = window.open('', 'ai-timer', 'popup,width=380,height=250'); } catch (e) { }
+        if (x) mount(x, false); else note.textContent = '작은 창을 열지 못했어요. 크롬이나 엣지에서 열거나, 팝업 차단을 풀어 주세요. 알림음은 그대로 울려요.';
+      }
+      var P = window.documentPictureInPicture;
+      if (P && P.requestWindow) P.requestWindow({ width: 380, height: 230 }).then(function (x) { mount(x, true); }, plain);
+      else plain();
+    }
+    window.addEventListener('pagehide', function () { if (pop) pop.close(); });
     render();
     return box;
   };
 
-  /* --- 발표 순서 뽑기 --- */
+  /* --- 발표 순서 뽑기 (이 기기에 저장, 26·27회차가 함께 씀) --- */
   W.picker = function (w) {
+    var KEY = 'ai-order', s = store.get(KEY, null) || { names: null, order: [] };
     var box = el('div', 'w');
-    box.innerHTML = '<div class="w-title">🎲 발표 순서 정하기 (한 줄에 한 명씩)</div><textarea class="pick-in" aria-label="발표자 목록">' + (w.names || ['1번', '2번', '3번', '4번', '5번', '6번']).join('\n') + '</textarea>' +
-      '<div class="btn-row"><button class="btn" type="button" data-act="go" data-tap="순서 섞기">🔀 순서 섞기</button></div><ol class="pick-list"></ol>';
-    box.querySelector('[data-act=go]').addEventListener('click', function () {
-      var a = box.querySelector('textarea').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    box.innerHTML = '<div class="w-title">🎲 발표 순서 정하기 (한 줄에 한 명씩)</div><textarea class="pick-in" aria-label="발표자 목록"></textarea>' +
+      '<div class="btn-row"><button class="btn" type="button" data-act="go" data-tap="' + (w.tap || '순서 섞기') + '">🔀 순서 섞기</button><button class="btn ghost sm" type="button" data-act="clear">🗑 저장 지우기</button><span class="small muted" data-o="st"></span></div><ol class="pick-list"></ol>';
+    var ta = box.querySelector('textarea'), list = box.querySelector('.pick-list'), go = box.querySelector('[data-act=go]'), clr = box.querySelector('[data-act=clear]');
+    var base = (w.names || ['1번', '2번', '3번', '4번', '5번', '6번']).join('\n');
+    function save() { store.set(KEY, s); }
+    function render(anim) {
+      list.innerHTML = s.order.map(function (o, i) {
+        return '<li' + (anim ? ' class="pop" style="animation-delay:' + Math.min(i * 0.12, 2) + 's"' : '') + '><button type="button" data-i="' + i + '" class="' + (o.d ? 'done' : '') + '" aria-pressed="' + !!o.d + '" title="발표가 끝나면 누르기"><span>' + (o.d ? '✓' : i + 1) + '</span>' + esc(o.n) + '</button></li>';
+      }).join('');
+      var n = s.order.filter(function (o) { return o.d; }).length;
+      box.querySelector('[data-o=st]').textContent = s.order.length ? '끝난 사람은 이름을 눌러 ✓ · ' + n + ' / ' + s.order.length + '명 완료' : '';
+      clr.hidden = !s.order.length && s.names === null;
+    }
+    function shuffle() {
+      var a = ta.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      // 이미 발표한 사람은 앞에 그대로 두고 나머지만 섞음
+      var done = s.order.filter(function (o) { var k = o.d ? a.indexOf(o.n) : -1; if (k >= 0) a.splice(k, 1); return k >= 0; });
       for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
-      box.querySelector('.pick-list').innerHTML = a.map(function (n, i) { return '<li style="animation-delay:' + i * 0.12 + 's"><span>' + (i + 1) + '</span>' + n.replace(/</g, '&lt;') + '</li>'; }).join('');
+      s.names = ta.value; s.order = done.concat(a.map(function (n) { return { n: n, d: 0 }; })); save(); render(true);
+    }
+    ta.value = s.names === null ? base : s.names;
+    ta.addEventListener('input', function () { s.names = ta.value; save(); clr.hidden = false; });
+    // 순서가 이미 있으면 실수로 바뀌지 않게 한 번 더 물어봄
+    var sure = null;
+    go.addEventListener('click', function () {
+      if (s.order.length && !sure) { go.textContent = '한 번 더 누르면 다시 섞어요'; sure = setTimeout(function () { sure = null; go.textContent = '🔀 순서 섞기'; }, 4000); return; }
+      clearTimeout(sure); sure = null; go.textContent = '🔀 순서 섞기'; shuffle();
     });
+    twice(clr, '한 번 더 누르면 지워요', function () { try { localStorage.removeItem(KEY); } catch (e) { } s = { names: null, order: [] }; ta.value = base; render(); });
+    list.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var o = s.order[+b.dataset.i]; o.d = o.d ? 0 : 1; save(); render(); });
+    render();
     return box;
   };
 
-  /* --- 동료 평가표 --- */
+  /* --- 동료 평가표 / 스스로 점검표 (이 기기에 저장) --- */
   W.rubric = function (w) {
-    var sc = w.items.map(function () { return 0; });
-    var box = el('div', 'w');
+    var KEY = w.self ? 'ai-self' : 'ai-peer', zero = function () { return w.items.map(function () { return 0; }); };
+    var s = store.get(KEY, null) || { t: '', sc: zero(), log: [] };
+    if (!s.sc || s.sc.length !== w.items.length) s.sc = zero();
+    var box = el('div', 'w'), sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); }, full = w.items.length * 5;
     box.innerHTML = (w.self ? '' : '<div class="btn-row"><b>발표자</b><input class="team-in" type="text" placeholder="예: 7번 또는 이름" aria-label="평가할 발표자"></div>') + '<div class="col" style="gap:.4em">' +
       w.items.map(function (it, i) {
         return '<div class="rub-row"' + (i === 0 ? ' data-tap="별 눌러 점수 주기"' : '') + '><p>' + it.t + (it.d ? '<small>' + it.d + '</small>' : '') + '</p><div class="stars" data-i="' + i + '">' +
           [1, 2, 3, 4, 5].map(function (v) { return '<button type="button" data-v="' + v + '" aria-label="' + v + '점">★</button>'; }).join('') + '</div></div>';
-      }).join('') + '</div><div class="rub-total"><span>총점</span><span><b data-o="sum">0</b> / ' + w.items.length * 5 + '</span></div>' +
-      '<div class="btn-row"><button class="btn ghost sm" type="button" data-act="reset">' + (w.self ? '다시 점검하기 (초기화)' : '다음 발표자 평가 (초기화)') + '</button></div>';
+      }).join('') + '</div><div class="rub-total"><span>총점</span><span><b data-o="sum">0</b> / ' + full + '</span></div>' +
+      '<div class="btn-row">' + (w.self ? '<button class="btn ghost sm" type="button" data-act="reset">다시 점검하기 (초기화)</button>'
+        : '<button class="btn sm" type="button" data-act="save" data-tap="저장하고 다음 사람">💾 저장하고 다음 발표자</button><button class="btn ghost sm" type="button" data-act="clear">🗑 기록 지우기</button>') + '<span class="small muted" data-o="msg"></span></div>' +
+      (w.self ? '' : '<div class="rub-log" aria-label="저장한 평가"></div>');
+    var team = box.querySelector('.team-in'), log = box.querySelector('.rub-log'), msg = box.querySelector('[data-o=msg]');
+    function save() { store.set(KEY, s); }
     function render() {
-      qsa('.stars', box).forEach(function (s) { var i = +s.dataset.i; qsa('button', s).forEach(function (b) { b.classList.toggle('on', +b.dataset.v <= sc[i]); }); });
-      box.querySelector('[data-o=sum]').textContent = sc.reduce(function (a, b) { return a + b; }, 0);
+      qsa('.stars', box).forEach(function (r) { var i = +r.dataset.i; qsa('button', r).forEach(function (b) { b.classList.toggle('on', +b.dataset.v <= s.sc[i]); }); });
+      box.querySelector('[data-o=sum]').textContent = sum(s.sc);
+      if (!log) return;
+      log.innerHTML = s.log.map(function (r, i) { return '<button type="button" data-i="' + i + '" title="눌러서 다시 보기">' + esc(r.t) + ' <b>' + sum(r.sc) + '</b></button>'; }).join('');
+      box.querySelector('[data-act=clear]').hidden = !s.log.length;
     }
-    qsa('.stars button', box).forEach(function (b) { b.addEventListener('click', function () { sc[+b.parentNode.dataset.i] = +b.dataset.v; render(); }); });
-    box.querySelector('[data-act=reset]').addEventListener('click', function () { sc = sc.map(function () { return 0; }); var t = box.querySelector('.team-in'); if (t) t.value = ''; render(); });
+    if (team) { team.value = s.t; team.addEventListener('input', function () { s.t = team.value; save(); }); }
+    qsa('.stars button', box).forEach(function (b) { b.addEventListener('click', function () { s.sc[+b.parentNode.dataset.i] = +b.dataset.v; msg.textContent = ''; save(); render(); }); });
+    if (w.self) box.querySelector('[data-act=reset]').addEventListener('click', function () { s.sc = zero(); save(); render(); });
+    else {
+      box.querySelector('[data-act=save]').addEventListener('click', function () {
+        if (!sum(s.sc)) { msg.textContent = '별을 먼저 눌러 주세요.'; return; }
+        var name = s.t.trim() || (s.log.length + 1) + '번째 발표', old = s.log.findIndex(function (r) { return r.t === name; });
+        var rec = { t: name, sc: s.sc };
+        if (old >= 0) s.log[old] = rec; else s.log.push(rec);
+        s.t = ''; team.value = ''; s.sc = zero(); msg.textContent = name + ' 저장했어요.'; save(); render();
+      });
+      log.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var r = s.log[+b.dataset.i]; s.t = team.value = r.t; s.sc = r.sc.slice(); msg.textContent = '고친 뒤 저장하면 바뀌어요.'; save(); render(); });
+      twice(box.querySelector('[data-act=clear]'), '한 번 더 누르면 지워요', function () { s.log = []; msg.textContent = ''; save(); render(); });
+    }
+    render();
     return box;
   };
 
@@ -1160,7 +1286,7 @@
     var h = location.hash.match(/^#s(\d+)/);
     if (h) cur = Math.min(total, +h[1]) - 1;
     if (params.get('mode') === 'present') setPresent(true);
-    else if (h) setTimeout(function () { wraps[cur].scrollIntoView({ block: 'start' }); }, 50);
+    else if (h) setTimeout(function () { wraps[cur].scrollIntoView({ behavior: 'instant', block: 'start' }); }, 50);
   }
 
   /* 휴대폰·태블릿 읽기 화면: 조금 내려가면 나타나는 '맨 위로' 버튼 (수업 모드·인쇄에서는 숨김) */
@@ -1301,6 +1427,7 @@
         }).join('') + '</div></details>';
       root.appendChild(sch);
     }
+    root.appendChild(todoSection());
     var wrap = el('main', 'parts');
     (COURSE.parts || []).forEach(function (p) {
       var sec = el('section', 'part-sec');
@@ -1316,6 +1443,37 @@
     });
     root.appendChild(wrap);
     root.appendChild(el('footer', 'footer', COURSE.footer || '')); toTop();
+  }
+
+  /* 첫 화면: 과제·준비물 모아보기 + 웹사이트 준비 체크리스트 (체크 표시는 이 기기에만 저장) */
+  function todoSection() {
+    var sec = el('section', 'todo'), nx = nextClass(), hw = LESSONS.filter(function (l) { return l.homework; });
+    function due(l) { var i = LESSONS.indexOf(l), n = LESSONS[i + 1]; return n ? dateOf(n.n) : ''; }
+    var now = nx && hw.find(function (l) { var n = LESSONS[LESSONS.indexOf(l) + 1]; return n && n.n === nx[3]; });
+    function row(key, id, on, head, body, link) {
+      return '<li class="' + (on ? 'done' : '') + '"><label><input type="checkbox" data-k="' + key + '" data-id="' + id + '"' + (on ? ' checked' : '') + '><span>' + head + body + '</span></label>' + link + '</li>';
+    }
+    var a = store.get('ai-hw', {}), c = store.get('ai-ready', {}), ready = COURSE.checklist || [];
+    sec.innerHTML = '<details><summary>📌 과제·준비물 모아보기 <span class="cnt" data-c="ai-hw"></span>' + (now ? '<span class="nx-link">다음 수업(' + nx[1] + ')까지: ' + now.n + '회차 과제</span>' : '') + '</summary><ul class="todo-list">' +
+      hw.map(function (l) {
+        return row('ai-hw', l.n, a[l.n], '<b class="th">' + l.n + '회차 과제' + (due(l) ? ' <small>' + due(l) + ' 수업까지</small>' : '') + (l === now ? ' <em>지금 할 일</em>' : '') + '</b>', '<span class="tb">' + l.homework + '</span>',
+          '<a href="lesson.html?n=' + l.n + '" aria-label="' + l.n + '회차 수업 열기">수업 보기</a>');
+      }).join('') + '</ul></details>' +
+      '<details><summary>🎒 내 웹사이트 준비 체크리스트 <span class="cnt" data-c="ai-ready"></span></summary>' +
+      '<div class="todo-top"><a class="btn sm" href="' + COURSE.example + '" target="_blank" rel="noopener">🌐 선생님이 만든 사이트 보기</a><a class="btn ghost sm" href="starter/index.html" download="index.html">📥 시작 파일 내려받기</a></div>' +
+      '<ul class="todo-list">' + ready.map(function (r) {
+        return row('ai-ready', r.id, c[r.id], '<b class="th">' + r.t + (r.opt ? ' <em class="sel">선택</em>' : '') + '</b>', '<span class="tb">' + r.d + '</span>', '<a href="lesson.html?n=' + r.n + '#s' + r.s + '" aria-label="' + r.n + '-' + r.s + ' 슬라이드 열기">' + r.n + '-' + r.s + ' 보기</a>');
+      }).join('') + '</ul></details><p class="todo-note">체크 표시는 지금 쓰는 기기에만 저장돼요. 학생마다 자기 노트북이나 휴대폰에서 쓰세요.</p>';
+    function count() {
+      qsa('.cnt', sec).forEach(function (x) { var b = qsa('input[data-k="' + x.dataset.c + '"]', sec); x.textContent = b.filter(function (i) { return i.checked; }).length + ' / ' + b.length; });
+    }
+    sec.addEventListener('change', function (e) {
+      var i = e.target, m = store.get(i.dataset.k, {});
+      if (i.checked) m[i.dataset.id] = 1; else delete m[i.dataset.id];
+      store.set(i.dataset.k, m); i.closest('li').classList.toggle('done', i.checked); count();
+    });
+    count();
+    return sec;
   }
 
   document.addEventListener('DOMContentLoaded', function () {

@@ -51,7 +51,8 @@ window.LESSONS.push(
         '<div class="cards c2">' +
         '<div class="card"><span class="ic">🌐</span><h4>결과물</h4><p>1인 1사이트(<b>GitHub Pages</b>: 웹사이트를 무료로 공개해 주는 서비스) + 수업에서 만든 <b>AI 결과물</b> 1개 이상(분석 그래프·이미지·모델 등)</p></div>' +
         '<div class="card"><span class="ic">📋</span><h4>평가 항목</h4><p>① 문제와 근거 ② AI 사용 공개(도구·프롬프트=AI에게 보낸 요청 글) ③ AI 결과 확인 ④ 웹사이트 완성도(접속·구성·휴대폰) ⑤ 한계와 전달</p></div></div>' +
-        '<div class="callout ok">이 수업 사이트도 같은 방법으로 만들었어요. 만드는 법은 20~21회차에 다뤄요. 매 회차 “내 웹사이트에 넣을 것”을 <b>아이디어 노트</b>(공책이나 휴대폰 메모장)에 모아 두세요.</div>',
+        '<div class="btn-row"><a class="btn sm" href="' + window.COURSE.example + '" target="_blank" rel="noopener" data-tap="예시 사이트 보기">🌐 선생님이 만든 사이트 보기</a><span class="small">농업·수자원 논문을 찾아 주는 사이트예요. 여러분은 <b>한 페이지</b>면 충분해요.</span></div>' +
+        '<div class="callout ok">만드는 법은 20~21회차에 다뤄요. 매 회차 “내 웹사이트에 넣을 것”을 <b>아이디어 노트</b>(공책이나 휴대폰 메모장)에 모아 두세요.</div>',
       widget: {
         type: 'timeline', tap: '회차 누르기', intro: '단계를 눌러 회차별 진행 내용을 확인하세요.',
         items: [
@@ -68,7 +69,8 @@ window.LESSONS.push(
       kicker: 'Q&A', title: '질의응답과 다음 시간 준비', min: 4,
       html:
         '<p class="lead">궁금한 점을 묻고, 다음 시간 준비 사항을 확인해요.</p>' +
-        '<div class="panel"><h3>📌 2회차 준비</h3><p style="margin:0">① 생성형 AI 챗봇 계정 만들기(ChatGPT·Claude·Gemini 중 1개 이상, 무료 플랜으로 시작 가능)<br>② 노트북(또는 태블릿) 지참<br>③ 2회차에는 수업 중 EBS 다큐 <b>「AI 사피엔스」 1부</b>(약 34분)를 보고 내 생각을 정리해요.</p></div>',
+        '<div class="panel"><h3>📌 2회차 준비</h3><p style="margin:0">① 생성형 AI 챗봇 계정 만들기(ChatGPT·Claude·Gemini 중 1개 이상, 무료 플랜으로 시작 가능)<br>② 노트북(또는 태블릿) 지참<br>③ 2회차에는 수업 중 EBS 다큐 <b>「AI 사피엔스」 1부</b>(약 34분)를 보고 내 생각을 정리해요.</p></div>' +
+        '<div class="callout">과제와 준비물은 수업 사이트 <b>첫 화면</b>의 <b>📌 과제·준비물 모아보기</b>에서 언제든 다시 볼 수 있어요.</div>',
       widget: {
         type: 'reveal', cols: 2, hint: '눌러서 답 보기 👆',
         items: [

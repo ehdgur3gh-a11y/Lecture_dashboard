@@ -7,6 +7,7 @@
 ```
 index.html            전체 회차 대시보드 (첫 화면)
 lesson.html           수업 페이지 (lesson.html?n=1 ~ 27)
+starter/index.html    학생용 시작 파일 (5개 구역이 나뉘어 있고 [ ] 칸만 채우면 되는 한 페이지 사이트)
 assets/style.css      디자인 (PC·태블릿·모바일 대응)
 assets/app.js         슬라이드 엔진 + 실습 위젯
 assets/scene3d.js     3D 장면 (5-4 사진 찍은 위치, 6-6 신경망, 7-6 경사 하강법, 14-3 색 세 장, 14-5 합성곱, 16-3 영상 = 사진 묶음, 17-4 영상 장면·카메라, 22-4 스마트팜 온실, 22-7 저수지) — 외부 라이브러리 없이 WebGL2
@@ -26,6 +27,8 @@ assets/data/
 | 클릭 안내 번호 켜기/끄기 | 상단 **👆 클릭 안내** 또는 `G` 키 |
 | 특정 슬라이드 바로 열기 | `lesson.html?n=4#s5` (4회차 5번째 장) |
 | 수업 모드로 바로 열기 | `lesson.html?n=4&mode=present` |
+| 발표 타이머 (26·27회차) | **작은 창 띄우기**를 누르고 새 탭에서 학생 사이트를 열기 · 크롬·엣지에서는 계속 위에 떠 있음 · 1분 남았을 때와 끝날 때 알림음 |
+| 발표 순서·평가 점수 | 쓰던 컴퓨터의 브라우저에 저장됨 · 여러 사람이 쓰는 컴퓨터라면 끝난 뒤 **저장 지우기**, **기록 지우기** |
 | 휴대폰·태블릿 | 수업 모드에서 화면을 좌우로 밀어서 넘기기 |
 
 ### 타임리 페이지에 캡처할 때
@@ -39,6 +42,7 @@ assets/data/
 - 각 회차의 글·퀴즈·카드는 `assets/data/partX.js`에 있습니다. 작은따옴표(`'`) 안의 글자만 바꾸면 됩니다.
 - 영상: 2~25회차에 한 편씩 있습니다(첫 시간과 발표하는 26·27회차는 없음). 2~5회차는 `part1.js`, 6~11회차는 `part2.js`, 12~19회차는 `part3.js`, 20~25회차는 `part4.js`의 `type: 'video', url: '...'` 부분의 유튜브 주소를 바꾸면 됩니다.
   - 긴 영상의 일부만 보여 줄 때는 주소 옆의 `start: 252, end: 537`처럼 시작과 끝을 **초**로 적습니다(4분 12초 = 252). 영상을 통째로 보여 주려면 두 값을 지웁니다.
+- 과제·준비물 모아보기(첫 화면)는 각 회차의 `homework` 글을 그대로 모아 보여 줍니다. 준비 체크리스트와 예시 사이트 주소는 `course.js`의 `checklist`, `example`에서 고칩니다.
 - 발표자 이름: `part4.js`의 `type: 'picker', names: [...]`.
 - **파일을 고친 뒤 다시 올릴 때**는 `index.html`, `lesson.html`의 `?v=1`을 `?v=2`처럼 숫자를 올려 주세요. 학생 브라우저에 예전 파일이 남아 있는 것을 막아 줍니다.
 
@@ -47,7 +51,7 @@ assets/data/
 1. github.com에 로그인 → 오른쪽 위 **+ → New repository**
 2. 저장소 이름 입력(예: `ai-class`) → **Public** 선택 → **Create repository**
 3. **uploading an existing file** 링크(또는 Add file → Upload files) 클릭
-4. 이 폴더 안의 `index.html`, `lesson.html`, `README.md`, `.nojekyll`, `assets` 폴더를 통째로 끌어다 놓기 → **Commit changes**
+4. 이 폴더 안의 `index.html`, `lesson.html`, `README.md`, `.nojekyll`, `assets`·`starter` 폴더를 통째로 끌어다 놓기 → **Commit changes**
 5. 저장소 **Settings → Pages** → Source: **Deploy from a branch** → Branch: **main**, 폴더 **/(root)** → **Save**
 6. 1~2분 뒤 `https://아이디.github.io/ai-class/` 로 접속
 

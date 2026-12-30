@@ -255,7 +255,7 @@ window.LESSONS.push(
         steps: [
           { icon: '👤', title: '로그인', body: 'github.com에 로그인해요. (계정이 없으면 지금 가입하고 <b>메일함에서 이메일 인증</b>까지 마쳐야 저장소를 만들 수 있어요. 아이디가 주소에 들어가니 실명·학번은 피해요)' },
           { icon: '📦', title: '저장소 만들기', body: '오른쪽 위 <b>+ → New repository</b> → 이름 입력(예: my-page) → <b>Public</b> 선택 → Create repository' },
-          { icon: '⬆️', title: '파일 올리고 커밋', body: '빈 저장소 화면의 <b>uploading an existing file</b> 링크(또는 <b>Add file → Upload files</b>) → <b>index.html</b> 끌어다 놓기 → 커밋 메시지를 “첫 화면 시안 추가”처럼 변경 내용이 드러나게 쓰고 <b>Commit changes</b>' },
+          { icon: '⬆️', title: '파일 올리고 커밋', body: '빈 저장소 화면의 <b>uploading an existing file</b> 링크(또는 <b>Add file → Upload files</b>) → <b>index.html</b> 끌어다 놓기(시안을 안 가져왔으면 <a href="starter/index.html" download="index.html">시작 파일</a>로 연습해요) → 커밋 메시지를 “첫 화면 시안 추가”처럼 변경 내용이 드러나게 쓰고 <b>Commit changes</b>' },
           { icon: '⚙️', title: 'Pages 켜기', body: '<b>Settings → Pages</b> → Source: Deploy from a branch → Branch: <b>main</b>, 폴더: <b>/(root)</b> → Save' },
           { icon: '🎉', title: '접속·이력 확인', body: '1~2분 뒤 Pages 화면에 표시되는 주소로 접속해요. 저장소의 <b>Commits</b> 목록에서 방금 만든 커밋 이력도 확인해요.' }
         ]
@@ -288,7 +288,7 @@ window.LESSONS.push(
         '<div class="box" style="background:var(--pc-soft)">🤖 AI로 해결<small>AI 결과물 ★ 1개 이상</small></div><span class="arr">→</span>' +
         '<div class="box">⚠️ 한계·배운 점<small>AI가 틀린 점, 고민한 점</small></div><span class="arr">→</span>' +
         '<div class="box">👤 만든 사람<small>이름(별명)·한 줄 소개</small></div></div>' +
-        '<div class="callout">AI 결과물 옆에는 <b>어떤 AI로, 어떤 프롬프트로</b> 만들었는지 한두 줄 함께 적어요. 발표 때 그대로 설명 자료가 돼요.</div>',
+        '<div class="callout">AI 결과물 옆에는 <b>어떤 AI로, 어떤 프롬프트로</b> 만들었는지 한두 줄 함께 적어요. 발표 때 그대로 설명 자료가 돼요. 5개 구역을 미리 나눠 둔 <a href="starter/index.html" target="_blank" rel="noopener"><b>시작 파일 미리 보기</b></a></div>',
       layout: 'stack',
       widget: {
         type: 'reveal', cols: 4, hint: '눌러서 넣는 방법 보기 👆',
@@ -305,12 +305,13 @@ window.LESSONS.push(
       html:
         '<p class="lead">이제 각자 <span class="hl">프로젝트 사이트</span>를 만들어요. 앞에서 연습한 순서를 그대로 반복하면 돼요.</p>' +
         '<div class="panel"><h3>✅ 오늘 수업 안에 끝낼 것</h3><ul><li>5개 구역이 보이는 <b>index.html</b> 초안 (내용은 아직 빈칸이어도 OK)</li><li>GitHub Pages <b>공개 주소</b>가 내 휴대폰에서도 열림</li><li>내 사이트 주소를 노트에 적어 두기</li></ul></div>' +
+        '<div class="panel"><h3>🧩 막히면 시작 파일로</h3><p class="small" style="margin:0 0 .5em">5개 구역이 이미 나뉘어 있어요. <b>[ ] 칸</b>만 내 내용으로 바꾸면 돼요.</p><a class="btn sm" href="starter/index.html" download="index.html">📥 시작 파일 내려받기</a></div>' +
         '<div class="callout warn">이미지 파일 이름은 <b>영어·숫자</b>로, 코드 속 이름과 <b>대소문자까지 똑같이</b> 맞춰요. GitHub Pages는 대소문자를 구분하므로, 다르면 그림이 표시되지 않아요.</div>',
       widget: {
         type: 'steps', intro: '각자 내 계정으로 진행해요. 막히면 화면을 캡처해 AI에게 묻거나 손을 들어 질문하세요.',
         steps: [
           { icon: '📦', title: '내 저장소 만들기', body: '내 계정에서 <b>New repository</b> → 이름 예: <code>smartfarm-site</code> → <b>Public</b> → Create' },
-          { icon: '🧩', title: 'AI로 초안 만들기', body: '지난 시간 고른 <b>첫 화면 시안</b>을 AI에게 붙여 넣고, “이 아래에 <b>문제·AI로 해결·한계·만든 사람</b> 구역을 이어서 만들고, <b>합친 전체 코드</b>를 줘”라고 요청해요. 올리기 전에 편집기(20-4)에서 확인해요. (내 그림은 편집기에서 안 보이는 것이 정상이에요)' },
+          { icon: '🧩', title: 'AI로 초안 만들기', body: '지난 시간 고른 <b>첫 화면 시안</b>을 AI에게 붙여 넣고, “이 아래에 <b>문제·AI로 해결·한계·만든 사람</b> 구역을 이어서 만들고, <b>합친 전체 코드</b>를 줘”라고 요청해요. 올리기 전에 편집기(20-4)에서 확인해요. (내 그림은 편집기에서 안 보이는 것이 정상이에요)<br><b>시작 파일을 쓴다면</b>: 내려받은 파일을 메모장으로 열어 전체를 복사하고, 내 주제·문제와 함께 AI에게 주며 “<b>[ ] 칸을 내 내용으로 채운 전체 코드</b>를 줘”라고 요청해요.' },
           { icon: '⬆️', title: '올리고 Pages 켜기', body: 'index.html과 이미지 파일을 함께 업로드 → 의미 있는 커밋 메시지로 Commit → <b>Settings → Pages</b> → main, /(root) → Save' },
           { icon: '📱', title: '휴대폰 확인', body: '1~2분 뒤 공개 주소를 휴대폰으로 열어 봐요. 깨진 곳은 위치와 증상을 구체적으로 적어 AI에게 수정을 요청해요.' },
           { icon: '🔄', title: '방문자처럼 확인', body: '브라우저의 <b>시크릿 창</b>에서도 주소를 열어 봐요. GitHub에 로그인하지 않은 상태에서 열려야 누구나 볼 수 있게 배포된 거예요.' }
@@ -1097,14 +1098,14 @@ window.LESSONS.push(
     {
       kicker: 'ORDER', title: '발표 순서 정하기', min: 2,
       html:
-        '<p class="lead">순서 정하기 칸에 <b>수강생 전체</b>를 이름이나 번호로 한 줄에 하나씩 적고 [순서 섞기]를 눌러요. 앞에서부터 인원표만큼 <b>오늘</b>, 나머지는 <b>27회차</b>에 발표해요. 결과는 사진으로 남겨 두세요.</p>' +
+        '<p class="lead">순서 정하기 칸에 <b>수강생 전체</b>를 이름이나 번호로 한 줄에 하나씩 적고 [순서 섞기]를 눌러요. 앞에서부터 인원표만큼 <b>오늘</b>, 나머지는 <b>27회차</b>에 발표해요. 순서는 이 컴퓨터에 저장되고, 발표가 끝난 사람은 <b>이름을 눌러 ✓</b> 표시해요. 만약을 위해 사진도 한 장 찍어 두세요.</p>' +
         '<div class="panel"><h3>📋 발표 전 체크</h3><ul><li>내 <b>웹사이트 주소</b> 열어 두기 (휴대폰 화면도 준비)</li><li>보여 줄 구역·AI 결과물 순서 정하기</li><li>인터넷이 안 될 때를 대비한 화면 캡처</li></ul></div>' +
         '<div class="callout">청중은 평가표를 열어 두고, 발표마다 근거를 묻는 질문을 하나씩 준비해요.</div>',
       widget: { type: 'picker', names: ['1번', '2번', '3번', '4번', '5번', '6번', '7번', '8번', '9번', '10번'] }
     },
     {
       kicker: 'TIMER', title: '발표 타이머', min: 55, minText: '약 55분 (개인 시연 + 질문)',
-      html: '<p class="small" style="margin:0">시연 시작과 함께 [시작]을 누르세요(기본 3분, 인원표에 맞춰 2~4분 선택). 시연이 끝나면 <b>[1분]</b>을 고르고 <b>[시작]</b>을 눌러 질문 시간을 재요. 다음 발표자 차례에는 <b>시연 시간을 다시 고른 뒤</b> [시작]을 눌러요. 다음 발표자는 질문 시간에 <b>미리 주소를 열어</b> 두세요.</p>',
+      html: '<p class="small" style="margin:0"><b>준비</b>: [작은 창 띄우기]를 누르고 새 탭에서 발표자의 사이트를 열어요. 크롬·엣지에서는 타이머가 사이트 위에 계속 떠 있어요.<br><b>시연</b>: 시간을 고르고 [시작]을 눌러요(기본 3분, 인원표에 맞춰 2~4분). <b>질문</b>: [1분]을 고르고 [시작]을 눌러요. 다음 발표자는 이때 <b>미리 주소를 준비</b>해요.</p>',
       layout: 'stack',
       widget: { type: 'timer', minutes: [1, 2, 3, 4], def: 3 }
     },
@@ -1113,7 +1114,7 @@ window.LESSONS.push(
       html:
         '<p class="lead">각 항목을 <b>별 1~5개</b>로 평가해요. 발표뿐 아니라 <span class="hl">웹사이트 자체</span>도 함께 보고, 왜 그 점수인지 한마디 붙여요.</p>' +
         '<div class="panel"><h3>💬 피드백 한 줄 쓰기</h3><ul><li>👍 강점: “○○ 구역 차트에 출처가 있어서 문제가 얼마나 큰지 잘 보였다”</li><li>💡 제안: “AI가 쓴 숫자를 어떤 자료로 확인했는지 한 줄 추가하면 좋겠다”</li></ul></div>' +
-        '<div class="callout">점수와 한 줄은 <b>종이에 적어</b> 발표자에게 전해요. [다음 발표자 평가]를 누르면 별이 지워지니 먼저 옮겨 적어요.</div>',
+        '<div class="callout">점수와 한 줄은 <b>종이에 적어</b> 발표자에게 전해요. 옮겨 적은 뒤 [저장하고 다음 발표자]를 누르면 점수가 <b>이 기기에 남아</b>, 상을 뽑을 때 다시 볼 수 있어요.</div>',
       widget: { type: 'rubric', items: window.__RUBRIC_WEB }
     },
     {
@@ -1158,12 +1159,12 @@ window.LESSONS.push(
       kicker: 'ORDER', title: '2부 발표 순서', min: 2,
       html:
         '<p class="lead">1부와 같은 방식으로 <b>내 웹사이트를 열어 시연</b>해요: <b>문제 → AI 활용 → 결과물 → 한계 → 배운 점</b> (1인당 시간도 1부와 같아요)</p>' +
-        '<div class="panel"><h3>📋 오늘의 진행</h3><ol><li>1부에서 정한 순서 확인하기 (다시 섞어도 돼요)</li><li>개인 시연 + 질의응답 + 동료 평가</li><li>상 뽑기</li><li>한 학기 돌아보기</li></ol></div>',
-      widget: { type: 'picker', names: ['11번', '12번', '13번', '14번', '15번', '16번', '17번', '18번', '19번', '20번'] }
+        '<div class="panel"><h3>📋 오늘의 진행</h3><ol><li>1부에서 정한 순서 확인하기 (같은 컴퓨터라면 그대로 나와요. 안 나오면 1부 때 찍은 사진을 보고 이름을 순서대로 적어요)</li><li>개인 시연 + 질의응답 + 동료 평가</li><li>상 뽑기</li><li>한 학기 돌아보기</li></ol></div>',
+      widget: { type: 'picker', tap: '순서 확인하기 (없으면 섞기)', names: ['11번', '12번', '13번', '14번', '15번', '16번', '17번', '18번', '19번', '20번'] }
     },
     {
       kicker: 'TIMER', title: '발표 타이머', min: 45, minText: '약 45분 (개인 시연 + 질문)',
-      html: '<p class="small" style="margin:0">시연 시작과 함께 [시작]을 누르세요(기본 3분, 1부와 같은 시간). 시연이 끝나면 <b>[1분]</b>을 고르고 <b>[시작]</b>을 눌러 질문 시간을 재요. 다음 발표자 차례에는 <b>시연 시간을 다시 고른 뒤</b> [시작]을 눌러요.</p>',
+      html: '<p class="small" style="margin:0"><b>준비</b>: [작은 창 띄우기]를 누르고 새 탭에서 발표자의 사이트를 열어요. 크롬·엣지에서는 타이머가 사이트 위에 계속 떠 있어요.<br><b>시연</b>: 시간을 고르고 [시작]을 눌러요(기본 3분, 1부와 같은 시간). <b>질문</b>: [1분]을 고르고 [시작]을 눌러요. 다음 발표자는 이때 <b>미리 주소를 준비</b>해요.</p>',
       layout: 'stack',
       widget: { type: 'timer', minutes: [1, 2, 3, 4], def: 3 }
     },
@@ -1171,8 +1172,8 @@ window.LESSONS.push(
       kicker: 'PEER REVIEW', title: '동료 평가표', minText: '발표 중',
       html:
         '<p class="lead">1부와 같은 기준으로 <b>발표와 웹사이트</b>를 함께 평가해요.</p>' +
-        '<div class="panel"><h3>💬 피드백 한 줄 쓰기</h3><ul><li>👍 강점 하나 — 어느 항목에서, 무엇이 좋았는지</li><li>💡 개선점 하나 — 어디를, 어떻게 고치면 좋을지</li></ul><p class="small" style="margin:.4em 0 0">종이에 적어 발표자에게 전해요. 별은 다음 사람으로 넘어가면 지워져요.</p></div>' +
-        '<div class="callout ok">🏆 발표가 모두 끝나면 <b>“AI 활용상”, “아이디어상”, “웹사이트상”</b>을 함께 뽑아요. 추천할 때는 이유를 한 문장으로 말해요.</div>',
+        '<div class="panel"><h3>💬 피드백 한 줄 쓰기</h3><ul><li>👍 강점 하나 — 어느 항목에서, 무엇이 좋았는지</li><li>💡 개선점 하나 — 어디를, 어떻게 고치면 좋을지</li></ul><p class="small" style="margin:.4em 0 0">종이에 적어 발표자에게 전해요. 점수는 [저장하고 다음 발표자]를 누르면 이 기기에 남아요.</p></div>' +
+        '<div class="callout ok">🏆 발표가 모두 끝나면 <b>“AI 활용상”, “아이디어상”, “웹사이트상”</b>을 함께 뽑아요. 추천할 때는 이유를 한 문장으로 말해요. 저장한 점수를 참고하세요.</div>',
       widget: { type: 'rubric', items: window.__RUBRIC_WEB }
     },
     {

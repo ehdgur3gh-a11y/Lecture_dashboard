@@ -482,8 +482,16 @@ input[type="range"] { width: 100%; accent-color: var(--pc); }
 .timer-face.soon { color: var(--warn); }
 .timer-face.end { color: #fff; background: var(--no); border-color: var(--no); }
 .pick-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8em, 1fr)); gap: .4em; }
-.pick-list li { background: var(--surface); border: 1.5px solid var(--line); border-radius: .6em; padding: .4em .7em; font-weight: 800; display: flex; gap: .5em; align-items: center; animation: popIn .35s both; }
-.pick-list li span { color: #fff; background: var(--pc); border-radius: 50%; width: 1.6em; height: 1.6em; display: grid; place-items: center; font-size: .85em; flex: none; }
+.pick-list button { width: 100%; height: 100%; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: .6em; padding: .4em .7em; font-weight: 800; display: flex; gap: .5em; align-items: center; }
+.pick-list button:hover { border-color: var(--pc); }
+.pick-list li.pop { animation: popIn .35s both; }
+.pick-list button span { color: #fff; background: var(--pc); border-radius: 50%; width: 1.6em; height: 1.6em; display: grid; place-items: center; font-size: .85em; flex: none; }
+.pick-list button.done { color: var(--muted); background: var(--surface-2); text-decoration: line-through; } .pick-list button.done span { background: #1c7a3f; }
+.rub-log { display: flex; flex-wrap: wrap; gap: .35em; max-height: 4.6em; overflow: auto; }
+.rub-log button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .15em .7em; font-size: .85em; }
+.rub-log button:hover { border-color: var(--pc); } .rub-log b { color: var(--pc); }
+.w-timer .timer-note { margin: 0; } .tm-top { gap: .5em 1.4em; }
+a.btn { text-decoration: none; }
 @keyframes popIn { from { opacity: 0; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: none; } }
 .pick-in:has(~ .pick-list li) { min-height: 0; height: 4.2em; }
 .pick-in { width: 100%; min-height: 10em; border: 1.5px solid var(--line); border-radius: .6em; padding: .5em .7em; background: var(--surface); resize: vertical; }
@@ -797,3 +805,24 @@ body.present .to-top, body:has(textarea:focus, input[type="text"]:focus) .to-top
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 @media print { .to-top { display: none !important; } }
 .w-reveal code, .st-detail code, li code, p code { overflow-wrap: anywhere; }
+
+/* ===== 첫 화면: 과제 모아보기 · 준비 체크리스트 ===== */
+.todo { width: min(1200px, 100%); margin: 10px auto 0; padding: 0 16px; display: grid; gap: 10px; grid-template-columns: 1fr 1fr; align-items: start; }
+.todo details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.todo summary { cursor: pointer; font-weight: 800; font-size: 17px; }
+.todo .cnt { font-size: 13px; font-weight: 800; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 2px 9px; margin-left: 4px; white-space: nowrap; }
+.todo-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.todo-list li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; background: var(--surface-2); border-radius: 10px; padding: 9px 12px; }
+.todo-list label { display: grid; grid-template-columns: auto 1fr; gap: 10px; cursor: pointer; align-items: start; }
+.todo-list input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--primary); cursor: pointer; }
+.todo-list .th { display: block; font-size: 15px; }
+.todo-list .th small { font-weight: 600; color: var(--ink-2); font-size: 13px; margin-left: 4px; }
+.todo-list .th em { font-style: normal; font-size: 12px; font-weight: 800; color: #fff; background: #c81e52; border-radius: 999px; padding: 1px 8px; }
+.todo-list .th em.sel { color: var(--ink-2); background: #e6eaf3; }
+.todo-list .tb { display: block; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.todo-list li > a { font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none; white-space: nowrap; padding: 3px 0; }
+.todo-list li > a:hover { text-decoration: underline; }
+.todo-list li.done .th { text-decoration: line-through; color: var(--ink-2); }
+.todo-top { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 16px; }
+.todo-note { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 859px) { .todo { grid-template-columns: 1fr; } .todo-list input { width: 24px; height: 24px; } .todo-list li > a { padding: 6px 0; } }

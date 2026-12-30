@@ -1005,7 +1005,8 @@ window.LESSONS.push(
         '<div class="card"><span class="ic">🤖</span><h4>AI 결과물 1개 이상</h4><p>분석 그래프 · AI 이미지·영상 · 자동화 아이디어 등</p></div>' +
         '<div class="card"><span class="ic">👤</span><h4>개인 프로젝트</h4><p>1인 1사이트 · 내 GitHub 계정으로 공개 · 모든 단계를 각자 진행</p></div>' +
         '<div class="card"><span class="ic">⭐</span><h4>평가 기준</h4><p>문제와 근거 · AI 사용 공개 · AI 결과 확인 · 웹사이트 완성도 · 한계와 전달</p></div></div>' +
-        '<p class="small" style="margin:0"><b>💡 주제 예시</b>: 스마트팜 물 주기 알림 소개 사이트 · 지역 농산물 직거래 홍보 사이트 · 급식 잔반 데이터 분석 사이트</p>',
+        '<p class="small" style="margin:0"><b>💡 주제 예시</b>: 스마트팜 물 주기 알림 소개 · 지역 농산물 직거래 홍보 · 학생식당 잔반 데이터 분석</p>' +
+        '<div class="btn-row"><a class="btn sm" href="' + window.COURSE.example + '" target="_blank" rel="noopener" data-tap="예시 사이트 보기">🌐 선생님이 만든 사이트 보기</a><span class="small">첫 화면에서 무엇을 하는 사이트인지 바로 보이는지, <b>자료 출처</b>를 어디에 적었는지 찾아보세요.</span></div>',
       widget: {
         type: 'timeline', tap: '일정 누르기', intro: '회차를 눌러 그때까지 해야 할 일을 확인하세요.',
         items: [
